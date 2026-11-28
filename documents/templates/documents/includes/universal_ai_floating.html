@@ -1,0 +1,522 @@
+<style>
+    .universal-ai-float {
+        position: fixed;
+        right: 28px;
+        bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 26px;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 8px 24px rgba(79, 70, 229, 0.36);
+        z-index: 9999;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.2s ease;
+        animation: aiGlow 2.6s ease-in-out infinite;
+    }
+
+    .universal-ai-float:hover,
+    .universal-ai-float:focus-visible {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 12px 30px rgba(79, 70, 229, 0.5);
+        color: #ffffff;
+        animation: none;
+        outline: none;
+    }
+
+    .universal-ai-float:focus-visible {
+        box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #6d28d9, 0 12px 30px rgba(79, 70, 229, 0.5);
+    }
+
+    .universal-ai-float:active {
+        transform: translateY(-1px) scale(0.96);
+    }
+
+    @keyframes aiGlow {
+        0%, 100% { box-shadow: 0 6px 22px rgba(79, 70, 229, 0.30); }
+        50% { box-shadow: 0 8px 30px rgba(124, 58, 237, 0.65); }
+    }
+
+    .universal-ai-panel {
+        position: fixed;
+        right: 28px;
+        bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+        width: 380px;
+        max-width: calc(100vw - 32px);
+        height: 520px;
+        max-height: calc(100vh - 132px);
+        background: #ffffff;
+        border: 1px solid #e5eaf1;
+        border-radius: 16px;
+        box-shadow: 0 14px 46px rgba(15, 23, 42, 0.18);
+        z-index: 9998;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .universal-ai-panel.open {
+        display: flex;
+    }
+
+    .universal-ai-header {
+        background: linear-gradient(135deg, #14213d 0%, #4f46e5 100%);
+        color: #ffffff;
+        padding: 16px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .universal-ai-header h3 {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    .universal-ai-header p {
+        font-size: 11px;
+        margin-top: 4px;
+        color: #dbeafe;
+        opacity: 0.92;
+    }
+
+    .universal-ai-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .universal-ai-expand {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 5px 9px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.14);
+        transition: background 0.15s;
+    }
+
+    .universal-ai-expand:hover {
+        background: rgba(255, 255, 255, 0.24);
+    }
+
+    .universal-ai-close {
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        font-size: 24px;
+        line-height: 1;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+    .universal-ai-close:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+
+    .universal-ai-messages {
+        flex: 1;
+        padding: 16px;
+        overflow-y: auto;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .universal-ai-welcome {
+        background: #ffffff;
+        border: 1px solid #e5eaf1;
+        padding: 13px 14px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: #475569;
+    }
+
+    .universal-ai-msg {
+        max-width: 88%;
+        padding: 11px 13px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        line-height: 1.6;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .universal-ai-msg.user {
+        align-self: flex-end;
+        background: #2563eb;
+        color: #ffffff;
+        border-bottom-right-radius: 4px;
+    }
+
+    .universal-ai-msg.assistant {
+        align-self: flex-start;
+        background: #ffffff;
+        color: #172033;
+        border: 1px solid #e5eaf1;
+        border-bottom-left-radius: 4px;
+    }
+
+    .universal-ai-msg.loading {
+        color: #64748b;
+        font-style: italic;
+    }
+
+    .universal-ai-sources {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #edf2f7;
+    }
+
+    .universal-ai-source-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        text-decoration: none;
+        background: #ede9fe;
+        color: #6d28d9;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .universal-ai-source-chip:hover {
+        background: #ddd6fe;
+    }
+
+    .universal-ai-input-area {
+        padding: 12px;
+        border-top: 1px solid #e5eaf1;
+        background: #ffffff;
+    }
+
+    .universal-ai-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .universal-ai-form textarea {
+        flex: 1;
+        resize: none;
+        height: 44px;
+        max-height: 100px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        padding: 11px 12px;
+        font-size: 12.5px;
+        line-height: 1.4;
+        color: #172033;
+        outline: none;
+        font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .universal-ai-form textarea:focus {
+        border-color: #2563eb;
+    }
+
+    .universal-ai-send {
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-radius: 9px;
+        background: #6d28d9;
+        color: #ffffff;
+        cursor: pointer;
+        font-size: 17px;
+        flex-shrink: 0;
+        transition: background 0.15s, opacity 0.15s;
+    }
+
+    .universal-ai-send:hover:not(:disabled) {
+        background: #5b21b6;
+    }
+
+    .universal-ai-send:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .universal-ai-float {
+            animation: none;
+            transition: none;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .universal-ai-panel {
+            width: calc(100% - 24px);
+            right: 12px;
+            bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+            height: min(500px, 70vh);
+        }
+
+        .universal-ai-float {
+            right: 18px;
+            bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+            width: 56px;
+            height: 56px;
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="universal-ai-panel"
+     id="universalAiPanel"
+     role="dialog"
+     aria-label="Universal AI Assistant"
+     aria-hidden="true">
+
+    <div class="universal-ai-header">
+        <div>
+            <h3>✦ Universal AI Assistant</h3>
+            <p>Search across all your uploaded PDFs</p>
+        </div>
+
+        <div class="universal-ai-header-actions">
+            <a href="{% url 'universal_ai' %}"
+               class="universal-ai-expand"
+               title="Open full Universal AI page">
+                Full View ↗
+            </a>
+            <button type="button"
+                    class="universal-ai-close"
+                    id="universalAiClose"
+                    aria-label="Close Universal AI">
+                ×
+            </button>
+        </div>
+    </div>
+
+    <div class="universal-ai-messages" id="universalAiMessages">
+        <div class="universal-ai-welcome">
+            <strong>Hello!</strong><br>
+            Ask anything about your uploaded PDF documents.
+            I'll search across your entire document library.
+        </div>
+    </div>
+
+    <div class="universal-ai-input-area">
+        <form class="universal-ai-form"
+              id="universalAiForm"
+              method="POST"
+              action="{% url 'universal_ai' %}">
+            {% csrf_token %}
+            <textarea
+                id="universalAiQuestion"
+                name="question"
+                placeholder="Ask about your documents..."
+                required></textarea>
+
+            <button type="submit"
+                    class="universal-ai-send"
+                    id="universalAiSend"
+                    aria-label="Send question">
+                ➤
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<button type="button"
+        class="universal-ai-float"
+        id="universalAiToggle"
+        aria-label="Open Universal AI"
+        aria-expanded="false"
+        aria-controls="universalAiPanel">
+    <span aria-hidden="true">✦</span>
+</button>
+
+<script>
+(function () {
+    const toggle = document.getElementById("universalAiToggle");
+    const panel = document.getElementById("universalAiPanel");
+    const closeBtn = document.getElementById("universalAiClose");
+    const form = document.getElementById("universalAiForm");
+    const questionInput = document.getElementById("universalAiQuestion");
+    const sendBtn = document.getElementById("universalAiSend");
+    const messagesEl = document.getElementById("universalAiMessages");
+
+    if (!toggle || !panel || !closeBtn || !form || !questionInput || !sendBtn || !messagesEl) {
+        return;
+    }
+
+    const fullPageUrl = form.getAttribute("action") || "/universal-ai/";
+
+    function getCsrfToken() {
+        const inputToken = form.querySelector('input[name="csrfmiddlewaretoken"]');
+        if (inputToken && inputToken.value) {
+            return inputToken.value;
+        }
+        const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
+        return match ? decodeURIComponent(match[1]) : "";
+    }
+
+    function setPanelOpen(isOpen) {
+        panel.classList.toggle("open", isOpen);
+        panel.setAttribute("aria-hidden", String(!isOpen));
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+            setTimeout(function () {
+                questionInput.focus();
+            }, 50);
+        }
+    }
+
+    function appendMessage(role, text, options) {
+        const opts = options || {};
+        const bubble = document.createElement("div");
+        bubble.className = "universal-ai-msg " + role + (opts.loading ? " loading" : "");
+        bubble.textContent = text;
+
+        if (Array.isArray(opts.sources) && opts.sources.length > 0) {
+            const sourcesWrap = document.createElement("div");
+            sourcesWrap.className = "universal-ai-sources";
+
+            opts.sources.forEach(function (src) {
+                if (!src || !src.document_id) return;
+                const link = document.createElement("a");
+                const pageHash = src.page ? "#page=" + encodeURIComponent(src.page) : "";
+                link.href = "/documents/" + encodeURIComponent(src.document_id) + "/view/" + pageHash;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.className = "universal-ai-source-chip";
+                const docLabel = src.document_title || src.document || "PDF";
+                link.textContent = "📄 " + docLabel + (src.page ? " · p." + src.page : "");
+                sourcesWrap.appendChild(link);
+            });
+
+            if (sourcesWrap.childNodes.length > 0) {
+                bubble.appendChild(sourcesWrap);
+            }
+        }
+
+        if (opts.fallbackUrl) {
+            const fallbackLink = document.createElement("a");
+            fallbackLink.href = opts.fallbackUrl;
+            fallbackLink.className = "universal-ai-source-chip";
+            fallbackLink.style.marginTop = "8px";
+            fallbackLink.style.display = "inline-block";
+            fallbackLink.textContent = "Open Full Universal AI Page ↗";
+            bubble.appendChild(document.createElement("br"));
+            bubble.appendChild(fallbackLink);
+        }
+
+        messagesEl.appendChild(bubble);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return bubble;
+    }
+
+    toggle.addEventListener("click", function () {
+        setPanelOpen(!panel.classList.contains("open"));
+    });
+
+    closeBtn.addEventListener("click", function () {
+        setPanelOpen(false);
+        toggle.focus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && panel.classList.contains("open")) {
+            setPanelOpen(false);
+            toggle.focus();
+        }
+    });
+
+    questionInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            if (questionInput.value.trim()) {
+                form.requestSubmit ? form.requestSubmit() : form.submit();
+            }
+        }
+    });
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const question = questionInput.value.trim();
+        if (!question) return;
+
+        appendMessage("user", question);
+        questionInput.value = "";
+        questionInput.focus();
+
+        sendBtn.disabled = true;
+        const pendingBubble = appendMessage("assistant", "Searching across your PDFs...", { loading: true });
+
+        try {
+            const body = new URLSearchParams();
+            body.append("question", question);
+
+            const response = await fetch(fullPageUrl, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                    "X-CSRFToken": getCsrfToken(),
+                    "X-Requested-With": "XMLHttpRequest",
+                    "Accept": "application/json, text/html;q=0.9"
+                },
+                body: body.toString()
+            });
+
+            const contentType = (response.headers.get("content-type") || "").toLowerCase();
+            pendingBubble.remove();
+
+            if (contentType.includes("application/json")) {
+                const data = await response.json();
+                if (!response.ok) {
+                    appendMessage("assistant", data.error || "Could not complete your request.");
+                    return;
+                }
+                appendMessage("assistant", data.answer || "No answer returned.", {
+                    sources: data.sources || []
+                });
+            } else {
+                appendMessage(
+                    "assistant",
+                    "Your question was received. View the full conversation and sources in Universal AI:",
+                    { fallbackUrl: fullPageUrl }
+                );
+            }
+        } catch (err) {
+            pendingBubble.remove();
+            appendMessage(
+                "assistant",
+                "Network error while querying Universal AI. You can also ask directly on the full page:",
+                { fallbackUrl: fullPageUrl }
+            );
+        } finally {
+            sendBtn.disabled = false;
+        }
+    });
+})();
+</script>

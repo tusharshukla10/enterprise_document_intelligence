@@ -1,0 +1,487 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload PDF | EDIS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 245px;
+            background: #14213d;
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-heading {
+            color: #8998b3;
+            font-size: 11px;
+            padding: 0 12px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c6d0e1;
+            padding: 13px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #263b61;
+            color: white;
+        }
+
+        .nav-links a.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        /* Main */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            margin-bottom: 32px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #8993a5;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .upload-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .upload-card {
+            background: white;
+            padding: 32px;
+            border: 1px solid #e9edf3;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(20, 33, 61, 0.04);
+        }
+
+        .upload-heading {
+            margin-bottom: 24px;
+        }
+
+        .upload-heading h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .upload-heading p {
+            font-size: 13px;
+            color: #8993a5;
+            line-height: 1.6;
+        }
+
+        /* Django form styling */
+
+        .upload-form p {
+            margin-bottom: 22px;
+        }
+
+        .upload-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        .upload-form input:not([type="file"]),
+        .upload-form textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #f8fafc;
+            color: #172033;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .upload-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .upload-form input:focus,
+        .upload-form textarea:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .upload-form input[type="file"] {
+            width: 100%;
+            padding: 18px;
+            border: 2px dashed #bfdbfe;
+            background: #f8faff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12.5px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .upload-form input[type="file"]:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .upload-form .helptext {
+            display: block;
+            font-size: 11.5px;
+            color: #8993a5;
+            margin-top: 7px;
+        }
+
+        .upload-form ul.errorlist {
+            color: #dc2626;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 10px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            list-style: none;
+            margin-bottom: 8px;
+        }
+
+        .upload-form .errorlist li {
+            margin-bottom: 3px;
+        }
+
+        .file-preview {
+            display: none;
+            margin-top: 10px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            font-size: 12.5px;
+            color: #334155;
+        }
+
+        .file-preview.size-warning {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #b91c1c;
+        }
+
+        /* Requirements */
+
+        .requirements {
+            background: #f0f6ff;
+            border: 1px solid #dbeafe;
+            padding: 18px 20px;
+            border-radius: 9px;
+            margin-bottom: 26px;
+        }
+
+        .requirements h3 {
+            font-size: 13px;
+            margin-bottom: 10px;
+            color: #1e40af;
+        }
+
+        .requirements ul {
+            padding-left: 18px;
+            color: #475569;
+            font-size: 12.5px;
+            line-height: 1.85;
+        }
+
+        /* Buttons */
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            border: none;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .primary-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secondary-btn {
+            background: #eef1f6;
+            color: #46546a;
+        }
+
+        .secondary-btn:hover {
+            background: #e2e8f0;
+        }
+
+        @media(max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .main {
+                padding: 22px 16px;
+            }
+
+            .upload-card {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-actions .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="brand">EDI<span>S</span></div>
+
+        <p class="nav-heading">Workspace</p>
+
+        <nav class="nav-links">
+
+            <a href="{% url 'home' %}">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'document_list' %}">
+                ▤ My Documents
+            </a>
+
+            <a href="{% url 'upload' %}" class="active">
+                ＋ Upload PDF
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Upload Document</h1>
+
+            <p class="subtitle">
+                Add your PDF documents to your secure workspace and index pages automatically.
+            </p>
+        </header>
+
+        <div class="upload-container">
+
+            <section class="upload-card">
+
+                <div class="upload-heading">
+                    <h2>Upload a new PDF</h2>
+
+                    <p>
+                        Provide document details and select a PDF file. EDIS extracts page text automatically after upload.
+                    </p>
+                </div>
+
+                <!-- File Requirements -->
+
+                <div class="requirements">
+
+                    <h3>Upload Requirements</h3>
+
+                    <ul>
+                        <li>Only <strong>.pdf</strong> files are accepted.</li>
+                        <li>Maximum file size: <strong>5 MB</strong>.</li>
+                        <li>Provide a clear, descriptive document title.</li>
+                        <li>Uploaded files are private to your account.</li>
+                    </ul>
+
+                </div>
+
+                <!-- Django Upload Form -->
+
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="upload-form"
+                    id="uploadForm">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <div class="file-preview" id="filePreview"></div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn primary-btn" id="submitBtn">
+                            Upload &amp; Index PDF
+                        </button>
+
+                        <a href="{% url 'document_list' %}"
+                           class="btn secondary-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const fileInput = document.querySelector('#uploadForm input[type="file"]');
+    const filePreview = document.getElementById('filePreview');
+    const uploadForm = document.getElementById('uploadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const maxBytes = 5 * 1024 * 1024;
+
+    if (fileInput && filePreview) {
+        fileInput.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) {
+                filePreview.style.display = 'none';
+                filePreview.textContent = '';
+                filePreview.classList.remove('size-warning');
+                return;
+            }
+
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            filePreview.style.display = 'block';
+
+            if (file.size > maxBytes) {
+                filePreview.classList.add('size-warning');
+                filePreview.textContent = `Selected: ${file.name} (${sizeMB} MB) — Exceeds the 5 MB limit.`;
+            } else {
+                filePreview.classList.remove('size-warning');
+                filePreview.textContent = `Selected: ${file.name} (${sizeMB} MB) — Ready to upload.`;
+            }
+        });
+    }
+
+    if (uploadForm && submitBtn) {
+        uploadForm.addEventListener('submit', function () {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Uploading & Extracting...';
+        });
+    }
+</script>
+
+{% include 'documents/includes/universal_ai_floating.html' %}
+</body>
+</html>

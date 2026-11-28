@@ -1,0 +1,537 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Content Search | EDIS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 245px;
+            background: #14213d;
+            color: #ffffff;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-heading {
+            color: #8998b3;
+            font-size: 11px;
+            padding: 0 12px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c6d0e1;
+            padding: 13px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #263b61;
+            color: #ffffff;
+        }
+
+        .nav-links a.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        /* Main */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Search Form */
+
+        .search-section {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid #e9edf3;
+            margin-bottom: 28px;
+        }
+
+        .search-section form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-section input[type="text"] {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px 14px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #172033;
+            outline: none;
+        }
+
+        .search-section input[type="date"],
+        .search-section select {
+            padding: 13px 12px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #ffffff;
+            color: #172033;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .search-section input:focus,
+        .search-section select:focus {
+            border-color: #2563eb;
+        }
+
+        /* Results */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 12.5px;
+            margin-top: 4px;
+        }
+
+        .section-heading span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .document-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e9edf3;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: #bfdbfe;
+            transform: translateY(-2px);
+        }
+
+        .file-icon {
+            width: 44px;
+            height: 44px;
+            background: #fee2e2;
+            color: #dc2626;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .page-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .match-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .snippet {
+            font-size: 13px;
+            line-height: 1.75;
+            color: #475569;
+            background: #f8fafc;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .snippet mark {
+            background: #fef08a;
+            color: #854d0e;
+            font-weight: 700;
+            padding: 1px 3px;
+            border-radius: 3px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-top: 1px solid #edf0f5;
+            padding-top: 14px;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .view {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .download {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #e9edf3;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* Pagination */
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin: 28px 0;
+            flex-wrap: wrap;
+        }
+
+        .pagination span {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .search-section form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-section button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">EDI<span>S</span></div>
+
+            <p class="nav-heading">Workspace</p>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">▦ Dashboard</a>
+                <a href="{% url 'document_list' %}">▤ My Documents</a>
+                <a href="{% url 'upload' %}">＋ Upload PDF</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1>PDF Content Search</h1>
+                    <p class="subtitle">Search extracted text inside your uploaded PDF pages and jump to exact page numbers.</p>
+                </div>
+
+                <a href="{% url 'document_list' %}" class="btn">← My Documents</a>
+            </header>
+
+            <!-- Search Controls -->
+            <section class="search-section">
+                <form method="GET" action="">
+                    <input type="text" name="q" value="{{ query }}" placeholder="Search text inside PDF pages..."
+                        aria-label="Search PDF page contents" required>
+
+                    <input type="date" name="from_date" value="{{ from_date }}" aria-label="From date">
+
+                    <input type="date" name="to_date" value="{{ to_date }}" aria-label="To date">
+
+                    <select name="mode" aria-label="Search mode">
+                        <option value="all" {% if search_mode == 'all' %}selected{% endif %}>All Keywords</option>
+                        <option value="exact" {% if search_mode == 'exact' %}selected{% endif %}>Exact Phrase</option>
+                    </select>
+
+                    <select name="document" aria-label="Filter by document">
+                        <option value="">All Documents</option>
+                        {% for doc in documents %}
+                            <option value="{{ doc.id }}" {% if selected_document_id == doc.id|stringformat:"s" %}selected{% endif %}>
+                                {{ doc.title }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="sort" aria-label="Sort search results">
+                        <option value="relevance" {% if sort_by == 'relevance' %}selected{% endif %}>Most Relevant</option>
+                        <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+                        <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest First</option>
+                    </select>
+
+                    <button type="submit" class="btn">Search Pages</button>
+                </form>
+            </section>
+
+            {% if query %}
+            <section>
+                <div class="section-heading">
+                    <div>
+                        <h2>Matching PDF Pages</h2>
+                        <p>Page text matches for "{{ query }}"</p>
+                    </div>
+                    <span>{{ page_results|length }} matching pages</span>
+                </div>
+
+                <div class="document-grid">
+                    {% for page in page_obj %}
+                    <article class="card">
+                        <div class="file-icon">PDF</div>
+                        <h3 class="card-title">{{ page.document.title }}</h3>
+
+                        <div class="result-meta">
+                            <span class="page-badge">Page {{ page.page_number }}</span>
+                            <span class="match-badge">Match Found</span>
+                        </div>
+
+                        <p class="snippet">{{ page.highlighted_snippet|safe }}</p>
+
+                        <div class="actions">
+                            <a href="{% url 'view_document' page.document.id %}#page={{ page.page_number }}"
+                                class="action-btn view">
+                                Open Page {{ page.page_number }}
+                            </a>
+                            <a href="{% url 'download_document' page.document.id %}"
+                                class="action-btn download">
+                                Download
+                            </a>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="empty-state">
+                        <h3>No Matching PDF Pages Found</h3>
+                        <p>No extracted page content matched "{{ query }}" with the active filters.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% if page_obj.has_other_pages %}
+                <div class="pagination">
+                    {% if page_obj.has_previous %}
+                    <a href="?q={{ query|urlencode }}&mode={{ search_mode }}&document={{ selected_document_id }}&from_date={{ from_date }}&to_date={{ to_date }}&sort={{ sort_by }}&page={{ page_obj.previous_page_number }}"
+                        class="btn">
+                        Previous
+                    </a>
+                    {% endif %}
+
+                    <span>
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+                    <a href="?q={{ query|urlencode }}&mode={{ search_mode }}&document={{ selected_document_id }}&from_date={{ from_date }}&to_date={{ to_date }}&sort={{ sort_by }}&page={{ page_obj.next_page_number }}"
+                        class="btn">
+                        Next
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </section>
+            {% else %}
+            <div class="empty-state">
+                <h3>Enter a Search Query</h3>
+                <p>Type keywords or an exact phrase above to search inside extracted PDF page text.</p>
+            </div>
+            {% endif %}
+
+        </main>
+
+    </div>
+
+    {% include 'documents/includes/universal_ai_floating.html' %}
+</body>
+
+</html>

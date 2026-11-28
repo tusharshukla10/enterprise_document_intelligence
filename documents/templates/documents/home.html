@@ -1,0 +1,799 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDIS | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 255px;
+            background: #14213d;
+            color: #ffffff;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-heading {
+            color: #8998b3;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0 12px;
+            margin-bottom: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        .nav-group {
+            margin-bottom: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            color: #c6d0e1;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #263b61;
+            color: #ffffff;
+        }
+
+        .nav-links a.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .user-card {
+            border-top: 1px solid #344563;
+            padding: 20px 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            background: #2563eb;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-info small {
+            color: #9baac2;
+            font-size: 11px;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #c6d0e1;
+            font-family: inherit;
+            font-size: 13px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #263b61;
+            color: #ffffff;
+        }
+
+        /* Main content */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .workspace-pill {
+            color: #334155;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .btn {
+            padding: 11px 17px;
+            border-radius: 7px;
+            border: none;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Welcome section */
+
+        .welcome {
+            background: linear-gradient(115deg, #14213d 0%, #1d4ed8 65%, #3b82f6 100%);
+            color: #ffffff;
+            padding: 28px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-text {
+            max-width: 460px;
+        }
+
+        .welcome h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            color: #e0eaff;
+            line-height: 1.5;
+        }
+
+        .quick-search-box {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .quick-search-btn {
+            padding: 11px 16px;
+            border-radius: 8px;
+            border: none;
+            background: #ffffff;
+            color: #14213d;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .quick-search-btn:hover {
+            background: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        /* Statistics */
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid #e9edf3;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #bfdbfe;
+            transform: translateY(-2px);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .stat-icon {
+            font-size: 22px;
+        }
+
+        .status-badge {
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        /* Content sections */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e9edf3;
+            border-radius: 10px;
+            padding: 23px;
+            min-width: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .panel-header h3 {
+            font-size: 15px;
+        }
+
+        .view-all {
+            text-decoration: none;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* Documents table */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            color: #8993a5;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 12px 8px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        td {
+            font-size: 12.5px;
+            padding: 15px 8px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .file-link {
+            font-weight: 600;
+            color: #172033;
+            text-decoration: none;
+        }
+
+        .file-link:hover {
+            color: #2563eb;
+        }
+
+        .file-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 34px 12px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* Quick actions */
+
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            border: 1px solid #edf0f5;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #273449;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        }
+
+        .action:hover {
+            background: #f5f8ff;
+            border-color: #bfdbfe;
+            transform: translateX(2px);
+        }
+
+        .action-icon {
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .action strong {
+            font-size: 13px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .action small {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 1000px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                width: 205px;
+            }
+
+            .main {
+                padding: 25px 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .nav-heading,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .quick-search-box {
+                width: 100%;
+            }
+
+            .quick-search-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                EDI<span>S</span>
+            </div>
+
+            <div class="nav-group">
+                <p class="nav-heading">Workspace</p>
+
+                <nav class="nav-links">
+                    <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>
+                        ▦ Dashboard
+                    </a>
+
+                    <a href="{% url 'document_list' %}" {% if request.resolver_match.url_name == 'document_list' %}class="active"{% endif %}>
+                        ▤ My Documents
+                    </a>
+
+                    <a href="{% url 'upload' %}" {% if request.resolver_match.url_name == 'upload' %}class="active"{% endif %}>
+                        ＋ Upload PDF
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group">
+                <p class="nav-heading">Search &amp; Discovery</p>
+
+                <nav class="nav-links">
+                    <a href="{% url 'document_search' %}" {% if request.resolver_match.url_name == 'document_search' %}class="active"{% endif %}>
+                        🔎 Document Search
+                    </a>
+
+                    <a href="{% url 'pdf_content_search' %}" {% if request.resolver_match.url_name == 'pdf_content_search' %}class="active"{% endif %}>
+                        📄 PDF Content Search
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="user-card">
+                    <div class="avatar">
+                        {{ request.user.username|first|upper }}
+                    </div>
+
+                    <div class="user-info">
+                        <p>{{ request.user.username }}</p>
+                        <small>Account</small>
+                    </div>
+                </div>
+
+                <div style="margin-top: 14px;">
+                    <form method="POST" action="{% url 'logout' %}" style="margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">
+                            ↪ Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">
+                        Manage, search, and explore your PDF workspace.
+                    </p>
+                </div>
+
+                <div class="top-actions">
+                    <span class="workspace-pill">
+                        PostgreSQL Workspace
+                    </span>
+
+                    <a href="{% url 'upload' %}" class="btn">
+                        + Upload Document
+                    </a>
+                </div>
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome">
+
+                <div class="welcome-text">
+                    <h2>
+                        Welcome back, {{ request.user.username }}!
+                    </h2>
+
+                    <p>
+                        Manage your documents and explore powerful search
+                        capabilities across your PDF workspace.
+                    </p>
+                </div>
+
+                <div class="quick-search-box">
+
+                    <a href="{% url 'document_search' %}"
+                       class="quick-search-btn"
+                       style="text-decoration:none; text-align:center;">
+
+                        🔎 Search Documents
+
+                    </a>
+
+                    <a href="{% url 'pdf_content_search' %}"
+                       class="quick-search-btn"
+                       style="text-decoration:none; text-align:center;">
+
+                        📄 Search Inside PDFs
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <h3 class="section-title">Overview</h3>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">📁</span>
+                    </div>
+                    <p class="stat-label">Total Documents</p>
+                    <h2 class="stat-number">{{ total_documents|default:0 }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">📄</span>
+                    </div>
+                    <p class="stat-label">Recent Documents</p>
+                    <h2 class="stat-number">{{ recent_documents|length }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">⚡</span>
+                        <span class="status-badge">Online</span>
+                    </div>
+                    <p class="stat-label">Workspace Status</p>
+                    <h2 class="stat-number" style="font-size: 20px;">
+                        Active
+                    </h2>
+                </div>
+
+            </section>
+
+
+            <!-- Recent documents and actions -->
+            <section class="content-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h3>Recent Documents</h3>
+
+                        <a href="{% url 'document_list' %}" class="view-all">
+                            View all →
+                        </a>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>DOCUMENT</th>
+                                    <th>UPLOADED</th>
+                                    <th>TYPE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for document in recent_documents %}
+                                <tr>
+                                    <td>
+                                        <a href="{% url 'view_document' document.id %}" class="file-link">
+                                            {{ document.title }}
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        {{ document.uploaded_at|date:"d M Y" }}
+                                    </td>
+
+                                    <td>
+                                        <span class="file-badge">PDF</span>
+                                    </td>
+                                </tr>
+
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="empty-state">
+                                        No documents uploaded yet.
+                                        <br><br>
+                                        <a href="{% url 'upload' %}" class="btn">Upload Your First PDF</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+
+                <!-- Quick actions -->
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <a href="{% url 'upload' %}" class="action">
+                            <span class="action-icon">📤</span>
+                            <div>
+                                <strong>Upload PDF</strong>
+                                <small>Add a new document &amp; extract pages</small>
+                            </div>
+                        </a>
+
+                        <a href="{% url 'document_list' %}" class="action">
+                            <span class="action-icon">📚</span>
+                            <div>
+                                <strong>Browse Documents</strong>
+                                <small>Manage, edit, or download PDFs</small>
+                            </div>
+                        </a>
+
+                        <a href="{% url 'document_search' %}" class="action">
+                            <span class="action-icon">🔎</span>
+                            <div>
+                                <strong>Document Search</strong>
+                                <small>Search document titles and descriptions</small>
+                            </div>
+                        </a>
+
+                        <a href="{% url 'pdf_content_search' %}" class="action">
+                            <span class="action-icon">📄</span>
+                            <div>
+                                <strong>PDF Content Search</strong>
+                                <small>Find keywords inside uploaded PDF pages</small>
+                            </div>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    {% include 'documents/includes/universal_ai_floating.html' %}
+</body>
+
+</html>

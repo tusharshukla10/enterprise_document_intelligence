@@ -1,0 +1,570 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Document | EDIS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 245px;
+            background: #14213d;
+            color: #ffffff;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-heading {
+            color: #8998b3;
+            font-size: 11px;
+            padding: 0 12px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c6d0e1;
+            padding: 13px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #263b61;
+            color: #ffffff;
+        }
+
+        .nav-links a.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        /* Main */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 13.5px;
+            margin-top: 6px;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #dce2ec;
+            padding: 11px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        /* Edit Card */
+
+        .edit-card {
+            max-width: 720px;
+            background: #ffffff;
+            border: 1px solid #e9edf3;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(20, 33, 61, 0.05);
+        }
+
+        .card-header-strip {
+            background: #f8fafc;
+            border-bottom: 1px solid #edf0f5;
+            padding: 18px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-header-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #172033;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .doc-pill {
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            max-width: 340px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-body {
+            padding: 28px;
+        }
+
+        .info-banner {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+
+        .info-banner strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .replace-alert {
+            display: none;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        .replace-alert.visible {
+            display: block;
+        }
+
+        .error-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .char-counter {
+            font-size: 11.5px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: #172033;
+            background: #f8fafc;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .form-group input[type="file"] {
+            padding: 10px 12px;
+            cursor: pointer;
+        }
+
+        .form-group textarea {
+            min-height: 115px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 11.5px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .field-error {
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 6px;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f5;
+            flex-wrap: wrap;
+        }
+
+        .action-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s, opacity 0.2s;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-cancel {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #f1f5f9;
+            color: #172033;
+        }
+
+        .status-hint {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .card-header-strip,
+            .card-body {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .action-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary,
+            .btn-cancel {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">EDI<span>S</span></div>
+
+            <p class="nav-heading">Workspace</p>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">▦ Dashboard</a>
+                <a href="{% url 'document_list' %}" class="active">▤ My Documents</a>
+                <a href="{% url 'upload' %}">＋ Upload PDF</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Edit Document</h1>
+                    <p class="subtitle">Modify document metadata or replace the stored PDF file.</p>
+                </div>
+
+                <a href="{% url 'document_list' %}" class="btn-secondary">← Back to Documents</a>
+            </header>
+
+            <section class="edit-card">
+
+                <div class="card-header-strip">
+                    <span class="card-header-title">Document Configuration</span>
+                    {% if form.instance.title %}
+                    <span class="doc-pill" title="{{ form.instance.title }}">
+                        {{ form.instance.title }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="card-body">
+
+                    <div class="info-banner">
+                        <span>ℹ</span>
+                        <div>
+                            <strong>Metadata &amp; Index Behavior</strong>
+                            Title and description updates apply immediately. Uploading a replacement PDF (up to 5 MB) automatically refreshes extracted page text for search.
+                        </div>
+                    </div>
+
+                    {% if form.non_field_errors %}
+                    <div class="error-box">
+                        {% for error in form.non_field_errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" enctype="multipart/form-data" id="editDocumentForm">
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {% if field.name == 'title' %}
+                                <span class="char-counter" id="titleCounter">0 chars</span>
+                                {% endif %}
+                            </div>
+
+                            {{ field }}
+
+                            {% if field.field.widget.input_type == 'file' %}
+                            <div class="replace-alert" id="replaceAlert">
+                                <strong>Replacement file selected:</strong> <span id="selectedFileName"></span><br>
+                                Saving will replace the current file and re-extract pages from this PDF.
+                            </div>
+                            {% endif %}
+
+                            {% if field.help_text %}
+                            <div class="help-text">{{ field.help_text|safe }}</div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                {% for error in field.errors %}
+                                <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+
+                        <div class="form-actions">
+                            <span class="status-hint" id="formStatusHint">
+                                Changes apply to your personal workspace only.
+                            </span>
+
+                            <div class="action-group">
+                                <a href="{% url 'document_list' %}" class="btn-cancel">Cancel</a>
+                                <button type="submit" class="btn-primary" id="saveChangesBtn">Save Changes</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        const titleInput = document.querySelector('#editDocumentForm input[type="text"]');
+        const titleCounter = document.getElementById("titleCounter");
+        const fileInput = document.querySelector('#editDocumentForm input[type="file"]');
+        const replaceAlert = document.getElementById("replaceAlert");
+        const selectedFileName = document.getElementById("selectedFileName");
+        const editForm = document.getElementById("editDocumentForm");
+        const saveBtn = document.getElementById("saveChangesBtn");
+
+        function updateTitleCounter() {
+            if (titleInput && titleCounter) {
+                const len = titleInput.value.length;
+                titleCounter.textContent = len + (len === 1 ? " char" : " chars");
+            }
+        }
+
+        if (titleInput) {
+            updateTitleCounter();
+            titleInput.addEventListener("input", updateTitleCounter);
+        }
+
+        if (fileInput && replaceAlert && selectedFileName) {
+            fileInput.addEventListener("change", function () {
+                if (this.files && this.files.length > 0) {
+                    selectedFileName.textContent = this.files[0].name;
+                    replaceAlert.classList.add("visible");
+                } else {
+                    selectedFileName.textContent = "";
+                    replaceAlert.classList.remove("visible");
+                }
+            });
+        }
+
+        if (editForm && saveBtn) {
+            editForm.addEventListener("submit", function () {
+                saveBtn.disabled = true;
+                saveBtn.textContent = "Saving...";
+            });
+        }
+    </script>
+
+{% include 'documents/includes/universal_ai_floating.html' %}
+</body>
+
+
+</html>

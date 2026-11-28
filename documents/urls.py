@@ -1,0 +1,18 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name = 'home'),
+    path('upload/', views.upload_document, name = 'upload'),
+    path('documents/', views.document_list, name = 'document_list'),
+    path('documents/<int:document_id>/delete/', views.document_delete, name='document_delete'),
+    path('documents/<int:document_id>/download/', views.download_document, name='download_document'),
+    path('documents/<int:document_id>/view/', views.view_document, name='view_document'),
+    path('documents/<int:document_id>/edit/', views.edit_document, name='edit_document'),
+    path('document-search/', views.document_search, name='document_search'),
+    path('pdf-content-search/', views.pdf_content_search, name='pdf_content_search'),
+    path('documents/bulk-document-delete/', views.bulk_document_delete, name='bulk_document_delete'),
+    path('documents/<int:document_id>/ask/', views.ask_document, name='ask_document'),
+    path('universal-ai/', views.universal_ai, name='universal_ai'),
+
+]

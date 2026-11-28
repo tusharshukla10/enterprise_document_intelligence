@@ -1,0 +1,579 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal AI | EDIS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --navy: #14213d;
+            --background: #f5f7fb;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e5eaf1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button,
+        textarea {
+            font: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 250px;
+            background: var(--navy);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 42px;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-group {
+            margin-bottom: 24px;
+        }
+
+        .nav-heading {
+            color: #8fa0bd;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 0 12px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c6d0e1;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #263b61;
+            color: white;
+        }
+
+        .nav-links a.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 18px 12px 0;
+            color: #8fa0bd;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* Main */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 34px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: white;
+            color: #334155;
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .chat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .question-form textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+
+        .question-form textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .ask-btn {
+            margin-top: 15px;
+            background: #6d28d9;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.15s;
+        }
+
+        .ask-btn:hover {
+            background: #5b21b6;
+        }
+
+        .ask-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .answer {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f5f3ff;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .answer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .answer h3 {
+            font-size: 15px;
+        }
+
+        .copy-btn {
+            background: white;
+            color: #4c1d95;
+            border: 1px solid #ddd6fe;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: #ede9fe;
+        }
+
+        .sources {
+            margin-top: 20px;
+        }
+
+        .sources h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .source-link {
+            display: inline-block;
+            margin: 8px 8px 0 0;
+            padding: 10px 14px;
+            background: #ede9fe;
+            color: #6d28d9;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .source-link:hover {
+            background: #ddd6fe;
+        }
+
+        .history-btn {
+            background: #ede9fe;
+            color: #6d28d9;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .history-btn:hover {
+            background: #ddd6fe;
+        }
+
+        .chat-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .chat-question {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+        }
+
+        .chat-answer {
+            background: #f5f3ff;
+            padding: 12px;
+            border-radius: 8px;
+            line-height: 1.7;
+            font-size: 13.5px;
+        }
+
+        .chat-item small {
+            display: block;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 11.5px;
+        }
+
+        .history-section {
+            margin-top: 25px;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            .chat-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">EDI<span>S</span></div>
+
+        <div class="nav-group">
+            <p class="nav-heading">Workspace</p>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">▦ &nbsp; Dashboard</a>
+                <a href="{% url 'document_list' %}">▤ &nbsp; My Documents</a>
+                <a href="{% url 'upload' %}">＋ &nbsp; Upload PDF</a>
+            </nav>
+        </div>
+
+        <div class="nav-group">
+            <p class="nav-heading">Search &amp; Intelligence</p>
+
+            <nav class="nav-links">
+                <a href="{% url 'document_search' %}">⌕ &nbsp; Document Search</a>
+                <a href="{% url 'pdf_content_search' %}">▧ &nbsp; PDF Content Search</a>
+                <a href="{% url 'universal_ai' %}" class="active">✦ &nbsp; Universal AI</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            Enterprise Document<br>
+            Intelligence System
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1 class="page-title">✨ Universal AI Assistant</h1>
+                <p class="subtitle">Ask questions across all your uploaded PDF documents.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="{% url 'pdf_content_search' %}" class="btn-secondary">▧ PDF Content Search</a>
+                <a href="{% url 'document_list' %}" class="btn-secondary">← My Documents</a>
+            </div>
+
+        </header>
+
+        <div class="chat-card">
+
+            <form method="POST" action="{% url 'universal_ai' %}" class="question-form" id="universalForm">
+
+                {% csrf_token %}
+
+                <textarea
+                    name="question"
+                    placeholder="Ask anything about your uploaded documents..."
+                    required>{{ question }}</textarea>
+
+                <button type="submit" class="ask-btn" id="askBtn">
+                    Ask Universal AI
+                </button>
+
+            </form>
+
+            {% if answer %}
+
+            <div class="answer">
+
+                <div class="answer-top">
+                    <h3>AI Answer</h3>
+                    <button type="button" id="copyBtn" class="copy-btn">Copy Answer</button>
+                </div>
+
+                <p id="answerBody">{{ answer|linebreaksbr }}</p>
+
+                {% if sources %}
+
+                <div class="sources">
+
+                    <h3>Sources</h3>
+
+                    {% for source in sources %}
+
+                    <a
+                        href="{% url 'view_document' source.document_id %}#page={{ source.page }}"
+                        target="_blank"
+                        class="source-link">
+
+                        📄 {{ source.document_title|default:source.document|default:"Document" }} - Page {{ source.page }}
+
+                    </a>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="history-section">
+
+            <button
+                type="button"
+                id="historyBtn"
+                class="history-btn"
+                aria-expanded="false"
+                aria-controls="chatHistory">
+
+                🕘 Chat History ({{ chat_history|length }})
+
+            </button>
+
+            <div id="chatHistory" style="display:none;">
+
+                <h2 style="margin-top:20px; font-size:18px;">Previous Conversations</h2>
+
+                {% for chat in chat_history %}
+
+                <div class="chat-item">
+
+                    <div class="chat-question">
+                        <strong>You:</strong>
+                        <p>{{ chat.question }}</p>
+                    </div>
+
+                    <div class="chat-answer">
+                        <strong>AI Assistant:</strong>
+                        <p>{{ chat.answer|linebreaksbr }}</p>
+                    </div>
+
+                    <small>
+                        {{ chat.created_at|date:"d M Y, h:i A" }}
+                    </small>
+
+                </div>
+
+                {% empty %}
+
+                <p style="margin-top:15px; color:#64748b; font-size:13.5px;">
+                    No previous conversations yet.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    (function () {
+        const historyBtn = document.getElementById("historyBtn");
+        const chatHistory = document.getElementById("chatHistory");
+        const universalForm = document.getElementById("universalForm");
+        const askBtn = document.getElementById("askBtn");
+        const copyBtn = document.getElementById("copyBtn");
+        const answerBody = document.getElementById("answerBody");
+        const historyCount = {{ chat_history|length|default:0 }};
+
+        if (historyBtn && chatHistory) {
+            historyBtn.addEventListener("click", function () {
+                const isHidden = chatHistory.style.display === "none";
+                if (isHidden) {
+                    chatHistory.style.display = "block";
+                    historyBtn.setAttribute("aria-expanded", "true");
+                    historyBtn.innerText = "✖ Hide History";
+                } else {
+                    chatHistory.style.display = "none";
+                    historyBtn.setAttribute("aria-expanded", "false");
+                    historyBtn.innerText = `🕘 Chat History (${historyCount})`;
+                }
+            });
+        }
+
+        if (universalForm && askBtn) {
+            universalForm.addEventListener("submit", function () {
+                askBtn.disabled = true;
+                askBtn.innerText = "Searching Documents...";
+            });
+        }
+
+        if (copyBtn && answerBody && navigator.clipboard) {
+            copyBtn.addEventListener("click", async function () {
+                try {
+                    await navigator.clipboard.writeText(answerBody.innerText.trim());
+                    copyBtn.innerText = "Copied!";
+                    setTimeout(function () {
+                        copyBtn.innerText = "Copy Answer";
+                    }, 1500);
+                } catch (err) {
+                    copyBtn.innerText = "Copy Failed";
+                }
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>

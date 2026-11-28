@@ -1,0 +1,1551 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Documents | EDIS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --navy: #14213d;
+            --background: #f5f7fb;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #718096;
+            --border: #e5eaf1;
+            --danger: #dc2626;
+            --success: #0f766e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 250px;
+            background: var(--navy);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 45px;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-heading {
+            color: #8fa0bd;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 0 12px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c6d0e1;
+            padding: 13px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #263b61;
+            color: white;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 18px 12px 0;
+            color: #8fa0bd;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* Main area */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 34px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            background: var(--primary);
+            color: white;
+            padding: 11px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--primary);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            color: #334155;
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-share {
+            background: #0f766e;
+            color: white;
+            border: 1px solid #0f766e;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-share:hover {
+            background: #115e59;
+        }
+
+        .btn-share:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+            border: 1px solid #dc2626;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-danger:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 230px));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 22px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 11px;
+        }
+
+        .stat-value {
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* Filter bar */
+
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 17px;
+            margin-bottom: 24px;
+        }
+
+        .filter-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            outline: none;
+            font-size: 12px;
+            color: var(--text);
+            background: #fff;
+        }
+
+        .search-input:focus,
+        .filter-form select:focus {
+            border-color: var(--primary);
+        }
+
+        .filter-form select {
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Selection toolbar */
+
+        .share-toolbar {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin-bottom: 24px;
+        }
+
+        .share-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .select-all-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .selection-count {
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: auto;
+        }
+
+        .share-status {
+            display: block;
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .doc-checkbox {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Document section */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Table */
+
+        .table-container {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .document-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .document-table thead {
+            background: #f8fafc;
+        }
+
+        .document-table th {
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 15px 17px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .document-table td {
+            padding: 16px 17px;
+            border-bottom: 1px solid #edf0f5;
+            vertical-align: middle;
+        }
+
+        .document-table tbody tr {
+            transition: background 0.15s;
+        }
+
+        .document-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .document-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .document-row.selected {
+            background: #eff6ff;
+        }
+
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 220px;
+        }
+
+        .file-icon {
+            width: 42px;
+            height: 46px;
+            border-radius: 7px;
+            background: #fee2e2;
+            color: #dc2626;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .document-name {
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            margin-bottom: 5px;
+        }
+
+        .document-description {
+            color: #94a3b8;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .date-text {
+            color: #64748b;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .file-type {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            background: #fff1f2;
+            color: #be123c;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            min-width: 190px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            border: none;
+            padding: 7px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .view {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .view:hover {
+            background: #bfdbfe;
+        }
+
+        .ask-ai {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .ask-ai:hover {
+            background: #ddd6fe;
+        }
+
+        .download {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .download:hover {
+            background: #bbf7d0;
+        }
+
+        .edit {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .edit:hover {
+            background: #e2e8f0;
+        }
+
+        .delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .delete:hover {
+            background: #fecaca;
+        }
+
+        .delete-form {
+            margin: 0;
+        }
+
+        /* Empty state */
+
+        .empty-state {
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 17px;
+            border-radius: 14px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Pagination */
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .pagination span {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 950px) {
+            .main {
+                padding: 25px 20px;
+            }
+
+            .sidebar {
+                width: 220px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar-actions {
+                width: 100%;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                width: 100%;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .document-table {
+                min-width: 850px;
+            }
+
+            .share-controls {
+                align-items: flex-start;
+            }
+
+            .selection-count {
+                width: 100%;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="brand">EDI<span>S</span></div>
+
+        <p class="nav-heading">Workspace</p>
+
+        <nav class="nav-links">
+
+            <a href="{% url 'home' %}">
+                ▦ &nbsp; Dashboard
+            </a>
+
+            <a href="{% url 'document_list' %}" class="active">
+                ▤ &nbsp; My Documents
+            </a>
+
+            <a href="{% url 'upload' %}">
+                ＋ &nbsp; Upload PDF
+            </a>
+
+            <a href="{% url 'document_search' %}">
+                ⌕ &nbsp; Document Search
+            </a>
+
+            <a href="{% url 'pdf_content_search' %}">
+                ▧ &nbsp; PDF Content Search
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            Enterprise Document<br>
+            Intelligence System
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div>
+                <h1 class="page-title">My Documents</h1>
+
+                <p class="subtitle">
+                    Manage, organize and access your PDF documents.
+                </p>
+            </div>
+
+            <div class="topbar-actions">
+
+                {% if selection_mode %}
+
+                    <a href="{% url 'document_list' %}?sort={{ sort_by }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}"
+                       class="btn-secondary">
+                        Exit Selection Mode
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'document_list' %}?mode=select&amp;sort={{ sort_by }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}"
+                       class="btn-secondary">
+                        Select Documents
+                    </a>
+
+                {% endif %}
+
+                <a href="{% url 'upload' %}" class="btn">
+                    + Upload New PDF
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <p class="stat-label">Total Documents</p>
+
+                <h2 class="stat-value">{{ total_count }}</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search and Filter -->
+
+        <section class="filter-bar">
+
+            <form method="GET"
+                  action="{% url 'document_list' %}"
+                  class="filter-form">
+
+                {% if selection_mode %}
+                    <input type="hidden" name="mode" value="select">
+                {% endif %}
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    class="search-input"
+                    placeholder="Search by document title or description..."
+                    aria-label="Search documents">
+
+                <select name="sort"
+                        aria-label="Sort documents"
+                        onchange="this.form.submit()">
+
+                    <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>
+                        Oldest First
+                    </option>
+
+                    <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>
+                        Newest First
+                    </option>
+
+                    <option value="Title(A-Z)" {% if sort_by == 'Title(A-Z)' %}selected{% endif %}>
+                        Title (A-Z)
+                    </option>
+
+                    <option value="Title(Z-A)" {% if sort_by == 'Title(Z-A)' %}selected{% endif %}>
+                        Title (Z-A)
+                    </option>
+
+                </select>
+
+                <button type="submit" class="btn">
+                    Search
+                </button>
+
+                {% if query %}
+
+                    <a href="{% url 'document_list' %}?sort={{ sort_by }}{% if selection_mode %}&amp;mode=select{% endif %}"
+                       class="btn-secondary">
+                        Clear
+                    </a>
+
+                {% endif %}
+
+            </form>
+
+        </section>
+
+
+        <!-- Selection Toolbar -->
+
+        {% if selection_mode %}
+
+        <section class="share-toolbar" aria-label="Bulk document actions">
+
+            <div class="share-controls">
+
+                <label class="select-all-label">
+
+                    <input
+                        type="checkbox"
+                        id="selectAllDocs"
+                        class="doc-checkbox">
+
+                    Select All Documents
+
+                </label>
+
+                <span class="selection-count" id="selectionCount">
+                    0 PDFs selected
+                </span>
+
+                <button
+                    type="button"
+                    id="shareSelectedBtn"
+                    class="btn-share"
+                    disabled>
+
+                    Share Selected
+
+                </button>
+
+                <button
+                    type="button"
+                    id="deleteSelectedBtn"
+                    class="btn-danger"
+                    disabled>
+
+                    Delete Selected
+
+                </button>
+
+                <button
+                    type="button"
+                    id="clearSelectionBtn"
+                    class="btn-secondary"
+                    disabled>
+
+                    Clear Selection
+
+                </button>
+
+            </div>
+
+            <span class="share-status" id="shareStatus">
+                Select documents to share them through your device's available sharing options or delete them in bulk.
+            </span>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- Hidden Bulk Delete Form -->
+
+        {% if selection_mode %}
+
+        <form
+            id="bulkDeleteForm"
+            method="POST"
+            action="{% url 'bulk_document_delete' %}"
+            style="display: none;">
+
+            {% csrf_token %}
+
+        </form>
+
+        {% endif %}
+
+
+        <!-- Document Table -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <h2>
+                    {% if query %}
+                        Search Results
+                    {% else %}
+                        All Documents
+                    {% endif %}
+                </h2>
+
+                <span>
+                    {{ total_count }} documents
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="document-table">
+
+                    <thead>
+
+                        <tr>
+
+                            {% if selection_mode %}
+                                <th style="width: 45px;">Select</th>
+                            {% endif %}
+
+                            <th>Document</th>
+
+                            <th>Uploaded Date</th>
+
+                            <th>File Type</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="documentTableBody">
+
+                        {% for document in documents %}
+
+                        <tr
+                            class="document-row"
+                            data-doc-id="{{ document.id }}"
+                            data-title="{{ document.title|escape }}"
+                            data-file-url="{{ document.file.url }}"
+                            data-filename="{{ document.title|slugify|default:'document' }}-{{ document.id }}.pdf">
+
+                            {% if selection_mode %}
+
+                            <td>
+
+                                <input
+                                    type="checkbox"
+                                    class="doc-checkbox doc-select-checkbox"
+                                    value="{{ document.id }}"
+                                    aria-label="Select {{ document.title }}">
+
+                            </td>
+
+                            {% endif %}
+
+
+                            <!-- Document Details -->
+
+                            <td>
+
+                                <div class="document-info">
+
+                                    <div class="file-icon">
+                                        PDF
+                                    </div>
+
+                                    <div>
+
+                                        <h3 class="document-name">
+                                            {{ document.title }}
+                                        </h3>
+
+                                        <p class="document-description">
+                                            {{ document.description|default:"No description available."|truncatechars:90 }}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Upload Date -->
+
+                            <td>
+
+                                <span class="date-text">
+                                    {{ document.uploaded_at|date:"d M Y" }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- File Type -->
+
+                            <td>
+
+                                <span class="file-type">
+                                    PDF DOCUMENT
+                                </span>
+
+                            </td>
+
+
+                            <!-- Actions -->
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <a
+                                        href="{% url 'view_document' document.id %}"
+                                        class="action-btn view">
+
+                                        View
+
+                                    </a>
+
+                                    <a
+                                        href="{% url 'ask_document' document.id %}"
+                                        class="action-btn ask-ai">
+
+                                        ✨ Ask AI
+
+                                    </a>
+
+                                    <a
+                                        href="{% url 'download_document' document.id %}"
+                                        class="action-btn download">
+
+                                        Download
+
+                                    </a>
+
+                                    <a
+                                        href="{% url 'edit_document' document.id %}"
+                                        class="action-btn edit">
+
+                                        Edit
+
+                                    </a>
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'document_delete' document.id %}"
+                                        class="delete-form"
+                                        onsubmit="return confirm('Are you sure you want to delete this document?');">
+
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="action-btn delete">
+
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="{% if selection_mode %}5{% else %}4{% endif %}">
+
+                                <div class="empty-state">
+
+                                    <div class="empty-icon">
+                                        PDF
+                                    </div>
+
+                                    {% if query %}
+
+                                        <h3>No Matching Documents</h3>
+
+                                        <p>
+                                            No documents matched "{{ query }}" in title or description.
+                                        </p>
+
+                                        <a
+                                            href="{% url 'document_list' %}?sort={{ sort_by }}{% if selection_mode %}&amp;mode=select{% endif %}"
+                                            class="btn-secondary">
+
+                                            Clear Filter
+
+                                        </a>
+
+                                    {% else %}
+
+                                        <h3>No Documents Yet</h3>
+
+                                        <p>
+                                            You haven't uploaded any PDF documents.
+                                        </p>
+
+                                        <a href="{% url 'upload' %}" class="btn">
+                                            Upload Your First PDF
+                                        </a>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Pagination -->
+
+            {% if page_obj and page_obj.has_other_pages %}
+
+            <div class="pagination">
+
+                {% if page_obj.has_previous %}
+
+                    <a
+                        href="?page={{ page_obj.previous_page_number }}&amp;sort={{ sort_by }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}{% if selection_mode %}&amp;mode=select{% endif %}"
+                        class="btn-secondary">
+
+                        Previous
+
+                    </a>
+
+                {% endif %}
+
+
+                <span>
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+
+
+                {% if page_obj.has_next %}
+
+                    <a
+                        href="?page={{ page_obj.next_page_number }}&amp;sort={{ sort_by }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}{% if selection_mode %}&amp;mode=select{% endif %}"
+                        class="btn-secondary">
+
+                        Next
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script>
+
+(function () {
+
+    const checkboxes = Array.from(
+        document.querySelectorAll('.doc-select-checkbox')
+    );
+
+    const selectAllBox = document.getElementById('selectAllDocs');
+
+    const selectionCountEl = document.getElementById('selectionCount');
+
+    const shareSelectedBtn = document.getElementById('shareSelectedBtn');
+
+    const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+
+    const clearSelectionBtn = document.getElementById('clearSelectionBtn');
+
+    const shareStatusEl = document.getElementById('shareStatus');
+
+    const bulkDeleteForm = document.getElementById('bulkDeleteForm');
+
+
+    function getSelectedRows() {
+
+        return checkboxes
+
+            .filter((checkbox) => checkbox.checked)
+
+            .map((checkbox) => checkbox.closest('.document-row'))
+
+            .filter(Boolean);
+
+    }
+
+
+    function syncSelectionUI() {
+
+        const selectedRows = getSelectedRows();
+
+        const count = selectedRows.length;
+
+
+        checkboxes.forEach((checkbox) => {
+
+            const row = checkbox.closest('.document-row');
+
+            if (row) {
+
+                row.classList.toggle('selected', checkbox.checked);
+
+            }
+
+        });
+
+
+        if (selectionCountEl) {
+
+            selectionCountEl.textContent =
+                count === 1
+                    ? '1 PDF selected'
+                    : `${count} PDFs selected`;
+
+        }
+
+
+        if (shareSelectedBtn) {
+            shareSelectedBtn.disabled = count === 0;
+        }
+
+        if (deleteSelectedBtn) {
+            deleteSelectedBtn.disabled = count === 0;
+        }
+
+        if (clearSelectionBtn) {
+            clearSelectionBtn.disabled = count === 0;
+        }
+
+
+        if (selectAllBox) {
+
+            selectAllBox.checked =
+                checkboxes.length > 0 && count === checkboxes.length;
+
+            selectAllBox.indeterminate =
+                count > 0 && count < checkboxes.length;
+
+        }
+
+    }
+
+
+    async function buildPdfFiles(rows) {
+
+        return Promise.all(
+            rows.map(async (row) => {
+
+                const fileUrl = row.dataset.fileUrl;
+
+                const rawFilename =
+                    row.dataset.filename ||
+                    `document-${row.dataset.docId}.pdf`;
+
+                const filename = rawFilename.toLowerCase().endsWith('.pdf')
+                    ? rawFilename
+                    : `${rawFilename}.pdf`;
+
+
+                const response = await fetch(fileUrl, {
+                    credentials: 'same-origin'
+                });
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        `Failed to load ${filename} (HTTP ${response.status})`
+                    );
+
+                }
+
+
+                const blob = await response.blob();
+
+                const pdfBlob = blob.type === 'application/pdf'
+                    ? blob
+                    : new Blob([blob], { type: 'application/pdf' });
+
+
+                return new File(
+                    [pdfBlob],
+                    filename,
+                    { type: 'application/pdf' }
+                );
+
+            })
+        );
+
+    }
+
+
+    checkboxes.forEach((checkbox) => {
+
+        checkbox.addEventListener('change', syncSelectionUI);
+
+    });
+
+
+    if (selectAllBox) {
+
+        selectAllBox.addEventListener('change', () => {
+
+            checkboxes.forEach((checkbox) => {
+
+                checkbox.checked = selectAllBox.checked;
+
+            });
+
+            syncSelectionUI();
+
+        });
+
+    }
+
+
+    if (clearSelectionBtn) {
+
+        clearSelectionBtn.addEventListener('click', () => {
+
+            checkboxes.forEach((checkbox) => {
+
+                checkbox.checked = false;
+
+            });
+
+            syncSelectionUI();
+
+            if (shareStatusEl) {
+                shareStatusEl.textContent = 'Selection cleared.';
+            }
+
+        });
+
+    }
+
+
+    if (deleteSelectedBtn && bulkDeleteForm) {
+
+        deleteSelectedBtn.addEventListener('click', () => {
+
+            const selectedRows = getSelectedRows();
+
+            if (selectedRows.length === 0) {
+                return;
+            }
+
+
+            const confirmed = confirm(
+                `Are you sure you want to permanently delete ${selectedRows.length} selected document(s)?`
+            );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            bulkDeleteForm.querySelectorAll(
+                'input[name="document_ids"]'
+            ).forEach((input) => input.remove());
+
+
+            selectedRows.forEach((row) => {
+
+                const hiddenInput = document.createElement('input');
+
+                hiddenInput.type = 'hidden';
+
+                hiddenInput.name = 'document_ids';
+
+                hiddenInput.value = row.dataset.docId;
+
+                bulkDeleteForm.appendChild(hiddenInput);
+
+            });
+
+
+            deleteSelectedBtn.disabled = true;
+
+            deleteSelectedBtn.textContent = 'Deleting...';
+
+            bulkDeleteForm.submit();
+
+        });
+
+    }
+
+
+    if (shareSelectedBtn) {
+
+        shareSelectedBtn.addEventListener('click', async () => {
+
+            const selectedRows = getSelectedRows();
+
+            if (selectedRows.length === 0) {
+                return;
+            }
+
+
+            if (!navigator.share) {
+
+                shareStatusEl.textContent =
+                    'Native sharing is not supported in this browser. Try a supported browser or device.';
+
+                return;
+
+            }
+
+
+            shareSelectedBtn.disabled = true;
+
+            shareStatusEl.textContent =
+                `Preparing ${selectedRows.length} PDF file(s)...`;
+
+
+            try {
+
+                const files = await buildPdfFiles(selectedRows);
+
+
+                const shareData = {
+
+                    title: selectedRows.length === 1
+                        ? selectedRows[0].dataset.title
+                        : 'Selected PDF Documents',
+
+                    text: selectedRows.length === 1
+                        ? `Sharing ${selectedRows[0].dataset.title}`
+                        : `Sharing ${files.length} PDF documents`,
+
+                    files: files
+
+                };
+
+
+                if (
+                    navigator.canShare &&
+                    !navigator.canShare({ files: files })
+                ) {
+
+                    shareStatusEl.textContent =
+                        'Your browser does not support sharing PDF files directly.';
+
+                    return;
+
+                }
+
+
+                await navigator.share(shareData);
+
+                shareStatusEl.textContent = 'Share operation completed.';
+
+
+            } catch (error) {
+
+                if (error && error.name === 'AbortError') {
+
+                    shareStatusEl.textContent = 'Sharing cancelled.';
+
+                } else {
+
+                    shareStatusEl.textContent =
+                        `Could not share files: ${error.message || error}`;
+
+                }
+
+            } finally {
+
+                syncSelectionUI();
+
+            }
+
+        });
+
+    }
+
+
+    syncSelectionUI();
+
+})();
+
+</script>
+{% include 'documents/includes/universal_ai_floating.html' %}
+
+</body>
+</html>

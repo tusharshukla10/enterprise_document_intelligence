@@ -1,0 +1,422 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$LA0qpE6cSnMXta0LKjQcOy$j/YadA5UMqX6wDgjPFAaFQxqeMekehZgkr8tzE+jdCw=",
+    "last_login": "2026-11-22T04:19:26.195Z",
+    "is_superuser": true,
+    "username": "@tusharshukla",
+    "first_name": "",
+    "last_name": "",
+    "email": "tusharshukla3224@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-21T09:31:18.967Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$GRQJcJg886LGb5emxdBlAN$DkvpY6TTPgZTRHMCVRoTLK+owIHSMdoI4hrL+BkBUec=",
+    "last_login": "2026-11-24T07:24:36.056Z",
+    "is_superuser": false,
+    "username": "tushar_shukla",
+    "first_name": "",
+    "last_name": "",
+    "email": "tusharshukla3224@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-22T04:21:01.518Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "4u9ynefsxc9sfozx4vvubzb6gkk9mwcd",
+  "fields": {
+    "session_data": ".eJxVjDEOAiEQRe9CbQgwSMTS3jOQGWaQVQPJslsZ766bbKHtf-_9l0q4LjWtQ-Y0sTorpw6_G2F-SNsA37Hdus69LfNEelP0Toe-dpbnZXf_DiqO-q2lHIMh5CDBgI3RGRACw654BxaoMBIBFwuWIJdAIAyejTXR-gIn9f4A7uY4Cg:1xVktI:ckl9PyY9GFcZv3FyhJihSxzo3bYLL-Jy8fPzQj-Wlsc",
+    "expire_date": "2026-12-08T07:24:36.087Z"
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 1,
+  "fields": {
+    "title": "resume",
+    "description": "tushar resume",
+    "file": "documents/Tushar_Shukla_Google_Career_Resume.pdf",
+    "uploaded_at": "2026-11-21",
+    "uploaded_by": null
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 4,
+  "fields": {
+    "title": "resume",
+    "description": "tushar resume",
+    "file": "documents/Tushar_Shukla_Google_Career_Resume_2LutCwe.pdf",
+    "uploaded_at": "2026-11-22",
+    "uploaded_by": null
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 5,
+  "fields": {
+    "title": "resume",
+    "description": "tushar resume",
+    "file": "documents/Tushar_Shukla_Google_Career_Resume_Zpam12a.pdf",
+    "uploaded_at": "2026-11-22",
+    "uploaded_by": null
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 10,
+  "fields": {
+    "title": "doc",
+    "description": "#",
+    "file": "documents/DBMS_All_Unit_V_IMP_Question__5_PYQs_Updated_By_EdushineRRSIMT_mdlOaPL.pdf",
+    "uploaded_at": "2026-11-22",
+    "uploaded_by": [
+      "tushar_shukla"
+    ]
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 11,
+  "fields": {
+    "title": "resume",
+    "description": "tushar resume",
+    "file": "documents/Tushar_Shukla_Google_Career_Resume_aroyvRe.pdf",
+    "uploaded_at": "2026-11-22",
+    "uploaded_by": [
+      "tushar_shukla"
+    ]
+  }
+},
+{
+  "model": "documents.document",
+  "pk": 13,
+  "fields": {
+    "title": "something",
+    "description": "....",
+    "file": "documents/DBMS_All_Unit_V_IMP_Question__5_PYQs_Updated_By_EdushineRRSIMT_nn0DS7R.pdf",
+    "uploaded_at": "2026-11-24",
+    "uploaded_by": [
+      "tushar_shukla"
+    ]
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 1,
+  "fields": {
+    "document": 1,
+    "page_number": 1,
+    "extracted_text": "Tushar Shukla\nNew Delhi, India\n•\ntusharshukla3224@gmail.com\n•\n+91 9554013224\n•\nLinkedIn\n•\nGitHub\n•\nLeetCode\nPROFESSIONAL SUMMARY\nAmbitious and results-driven Computer Science undergraduate with a strong analytical foundation in Data Structures,\nAlgorithms, and Object-Oriented Software Design. Experienced in engineering full-stack and RESTful backend architectures\nusing Python, Flask, SQLAlchemy, and relational data stores. Distinguished by rigorous problem-solving discipline (240+\nalgorithmic problems solved across LeetCode and GeeksforGeeks). Seeking a Software Engineering or Backend Development\ninternship to build highly scalable, reliable, and efficient systems aligned with global software engineering standards.\nTECHNICAL SKILLS\nLanguages:\nPython (Advanced), C (Intermediate), SQL\nBackend & Web:\nFlask, RESTful APIs, SQLAlchemy, JSON-based Persistence, Django (Familiar/Learning)\nCore CS:\nData Structures & Algorithms, OOP, Recursion & Backtracking, System Logic, DBMS\nDatabases:\nSQLite, Relational Database Fundamentals, Query Optimization\nTools & OS:\nGit, GitHub, VS Code, Windows, Linux / Unix Environment\nKEY ENGINEERING PROJECTS\nHelpFinder — Social-Cause Ecosystem Platform\nPython, Flask, SQLAlchemy, SQLite, REST\nEngineered a modular social-cause web application featuring decoupled backend services and persistent relational database\nmodels via SQLAlchemy.\nDesigned robust RESTful endpoints for cause aggregation, secure user authentication workflows, profile management, and\ninteractive donation tracking.\nExpense Manager — Modular Financial Operations Suite\nPython, OOP, Flask, JSON Persistence\nArchitected an enterprise-style financial ledger implementing encapsulation, private attributes, custom validators, and accessor\nmethods.\nDeveloped core operational controllers supporting real-time addition, querying, updating, and programmatic budget analytics over\npersistent JSON stores.\nSudoku Validator — Algorithmic Matrix Constraint Solver\nPython, 2D Array Traversal, Set Hashing\nBuilt an optimized $9 \\times 9$ validation engine using hash sets to verify constraint integrity across rows, columns, and $3 \\times\n3$ sub-matrices in $O(n^2)$ time.\nALGORITHMIC PROBLEM SOLVING & CODING PROFILE\nDemonstrates consistent algorithmic aptitude with 240+ problems successfully solved across premier competitive platforms,\nfocusing on clean complexity and efficiency:\nLeetCode (160+ Solved)\nGeeksforGeeks (84+ Solved)\nArrays & Hashing\nRecursion & Backtracking\nSorting & Searching\nTrees & Graphs\nDynamic Programming (Basic)\nEDUCATION & ACADEMIC CREDENTIALS\nIIMT College of Engineering, Greater Noida (AKTU)\nExpected 2028\nBachelor of Technology (B.Tech) in Computer Science & Engineering | CGPA: 7.34 / 10.0\nClass XII (UP Board, 2024): 71.2%  |  Class X (UP Board, 2022): 79.0%\nTushar Shukla • Google Career Submission\nPage 1 of 1\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 127,
+  "fields": {
+    "document": 11,
+    "page_number": 1,
+    "extracted_text": "TUSHAR SHUKLA\nNew Delhi, India | tusharshukla3224@gmail.com | +91 9554013224\nLinkedIn | GitHub | GeeksforGeeks | LeetCode | HackerRank\nPROFILE\nComputer Science undergraduate focused on backend and software development, with hands-on experience building Python\napplications and Flask-based REST APIs. Strong foundation in Data Structures & Algorithms, Object-Oriented Programming,\nSQL/DBMS fundamentals, and problem solving. Currently expanding backend skills through Django and REST API development and\nseeking a Software Engineering or Backend Development internship.\nTECHNICAL SKILLS\nLanguages\nPython (Intermediate), C (Basic), SQL\nBackend\nFlask, Django (learning), REST APIs, Flask-SQLAlchemy\nCore\nData Structures & Algorithms, OOP, Recursion & Backtracking, Problem Solving\nDatabase\nSQLite, SQL, DBMS fundamentals\nTools\nGit, GitHub, VS Code, Windows, Linux\nPROJECTS\nHelpFinder | Python, Flask, SQLAlchemy, SQLite\n• Built a social-cause web application with separate backend and frontend structure.\n• Implemented REST API endpoints for retrieving causes and joining causes, with persistent SQLite data.\n• Implemented user registration/login, cause browsing, joining causes, and donation-related functionality.\nExpense Manager | Python, OOP, Flask, JSON\n• Built an expense-management application using OOP and encapsulation with private attributes, getters, setters, and validation.\n• Implemented add, search, update, delete, and total-expense operations through an ExpenseManager class.\n• Added Flask REST API endpoints and JSON-based persistent storage.\nSudoku Validator | Python\n• Built a 9×9 Sudoku validator using sets to check rows, columns, and 3×3 sub-grids.\n• Applied 2D matrix traversal and constraint-checking logic with O(n²) time complexity.\nCODING PROFILE\n• Solved 160+ problems on LeetCode and 84+ problems on GeeksforGeeks.\n• Focus areas: Arrays, Hashing, Recursion, Sorting, Binary Search, Linked Lists, Trees, Graphs, and basic Dynamic Programming.\nEDUCATION\nB.Tech – Computer Science & Engineering\nIIMT College of Engineering, Greater Noida | Affiliated with Dr. A.P.J. Abdul Kalam Technical University\nExpected 2028 | CGPA: 7.34\nClass XII – 71.2% (2024) – UP Board | Class X – 79% (2022) – UP Board\nCAREER FOCUS\nTarget roles: Software Engineering Intern, Backend Development Intern, and Python/Django Intern. Interested in building reliable\nAPIs, backend services, database-driven applications, and scalable software systems.\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 178,
+  "fields": {
+    "document": 13,
+    "page_number": 1,
+    "extracted_text": "Edushine Classes – RRSIMT \nDBMS(BCS501) \nVery Important Question ( 2024-2025) \nUNIT-I Introduction  \nSHORT ANSWERS: \n 1. Define Instances and schemas of database?  \n2. List the Database Applications?  \n3. List the disadvantages of file processing system?  \n4. Define a) Entity b) Attribute.  \n5. Discuss about Data Manipulation Language?  \n6. List the advantages of DBMS?  \n7. Discuss Data Independence?  \n8. Discuss about Data Definition Language?  \n9. Discuss about Data Manipulation Language?  \n10. Define a) Entity b) Relationship \nLONG ANSWERS: \n1. What is data abstraction? Explain different levels of abstraction. \n2. Explain the difference between database management system (DBMS) \nand file system. \n3. Discuss the architecture of DBMS. What are the types of DBMS \narchitecture? \n4. What are data models? Briefly explain different types of data models. \n5. Describe the classification of database language. Which type of language \nis SQL? \n6. Briefly describe the overall structure of DBMS. \n7. Discuss the candidate key, primary key, super key, composite key, and \nalternate key. \n8. Explain generalization, specialization, and aggregation \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 179,
+  "fields": {
+    "document": 13,
+    "page_number": 2,
+    "extracted_text": "Unit – II Relational Data Model & Languages  \nSHORT ANSWERS:  \n1. What is domain integrity? Give example.  \n2. Define SELECT operation in Relational algebra?  \n3. Discuss about trigger?  \n4. Define UNION operation in Relational algebra? \n5. What is the use of group by clause?  \n6. List the aggregate functions supported by SQL?  \n7. Discuss the basic form of SQL query?  \n8. Define CROSS PRODUCT operation in Relational algebra?  \n9. Define JOIN operation in Relational algebra? \nLONG ANSWERS:  \n1. Explain the following constraints: i. Entity integrity constraint ii. \nReferential integrity constraint iii. Domain constraint \n2. What is relational algebra? Discuss its basic operations. \n3. Write a short note on SQL. Explain various characteristics of SQL. \n4. Describe the operators and their types in SQL. \n5. Write full relation operation in SQL. Explain any one of them. OR Explain \naggregate function in SQL. \n6. Discuss join and its types with a suitable example. \n7. Write the difference between cross join, natural join, left outer join, and \nright outer join with a suitable example. \n8. What is a trigger? Explain different triggers with examples. \n \n \n \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 180,
+  "fields": {
+    "document": 13,
+    "page_number": 3,
+    "extracted_text": "Unit – III Database Design & Normalization  \nSHORT ANSWERS:  \n1. Demonstrate transitive dependency? Give an example?  \n2. Define BCNF?  \n3. Discuss Normalization?  \n4. Define Third Normal Form?  \n5. Explain about Loss less-join dependency?  \n6. Define Second Normal Form?  \n7. Define Armstrong axioms for FD’s?  \n8. Define First Normal Form?  \n9. List different Normal Forms? \nLONG ANSWERS: \n2. What is functional dependency? Explain the procedure of calculating the \ncanonical cover of a given functional dependency set with a suitable \nexample. \n3. A set of FDs for the relation R(A, B, C, D, E, F) is AB → C, C → A, BC → D, \nACD → B, BE → C, EC → FA, CF → BD, D → E. Find a minimum cover for \nthis set of FDs. \n4. Define normal forms. List the definitions of first, second, and third \nnormal forms. Explain BCNF with a suitable example. \n5. Consider the universal relational schema R (A, B, C, D, E, F, G, H, I, J) and \na set of the following functional dependencies. F = {AB → C, A → DE, B → \nF, F → GH, D → IJ} determine the keys for R? Decompose R into 2nd \nnormal form. \n6. Prove that BCNF is stricter than 3NF. \n7. What is MVD and join dependency? Describe. \n8. Describe the Following Term –  \nMultivalued dependency \nTrigger \n9. Describe the Term MVD in the context of DBMS by giving an example. \nDiscuss 4NF & 5NF also. \n \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 181,
+  "fields": {
+    "document": 13,
+    "page_number": 4,
+    "extracted_text": "Unit – IV Transaction Processing Concept  \nSHORT ANSWERS:  \n1. Define Two Phase Commit Protocol?  \n2. Explain about multiple granularity?  \n3. List the properties of transaction?  \n4. Define a Transaction?  \n5. Discuss about View Serializability?  \n6. Explain about remote backup systems?  \n7. Explain about ACID properties?  \n8. Define a checkpoint?  \n9. Discuss about Conflict Serializability? \nLONG ANSWERS:  \n1. List the ACID properties. Explain the usefulness of each property. \n2. Explain transaction state in brief. \n3. Discuss conflict serializability with an example. \n4. Describe serializable schedule. Discuss conflict serializability with a \nsuitable example. \n5. Explain view serializability with an example. \n6. What is a schedule? Define the concept of recoverable, cascaded-less, \nand strict schedules. \n7. Test the serializability of the following schedule: \n \n8. Consider schedules S1S_1S1, S2S_2S2, and S3S_3S3 below. Determine \nwhether each schedule is strict, cascaded-less, recoverable, or non-\nrecoverable. (Determine the strictest recoverability condition that each \nschedule satisfies). \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 182,
+  "fields": {
+    "document": 13,
+    "page_number": 5,
+    "extracted_text": " \n9. Explain log-based recovery. \n10. What do you mean by checkpointing? Explain important types of \ncheckpointing methods. \n11. Discuss the procedure of deadlock detection and recovery in a \ntransaction. \n12. Explain deadlock handling with a suitable example. \n13. What are distributed databases? List advantages and disadvantages of \ndata replication and data fragmentation. Explain with a suitable \nexample, what are the differences in replication and fragmentation \ntransparency? \n14. Explain concurrency control mechanisms performed in distributed \ndatabases. \nUnit – V Concurrency Control Techniques  \nSHORT ANSWERS:  \n1. Define concurrency control. \n2. Write down the main categories of concurrency control. \n3. What do you mean by optimistic concurrency control? \n4. Define locks. \nOR \nWhat is a lock in transaction management? \n5. Define the modes of lock. \n6. List the various levels of locking. \nLONG ANSWERS:  \n1. What is a lock? Explain different types of locks. \n2. Explain two-phase locking technique for concurrency control. \n3. Write the salient features of graph-based locking protocol with a \nsuitable example. \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 183,
+  "fields": {
+    "document": 13,
+    "page_number": 6,
+    "extracted_text": "4. Describe major problems associated with concurrent processing with \nexamples. What is the role of locks in avoiding these problems? \n5. How do optimistic concurrency control techniques differ from other \nconcurrency control techniques? Why are they called validation or \ncertification techniques? Discuss the three phases of an optimistic \nconcurrency control scheme. \n6. Explain timestamp-based protocol and timestamp ordering protocol. \n7. Discuss a two-phase commit (2PC) protocol and time stamp-based \nprotocol with suitable examples. How do the validation-based protocols \ndiffer from 2PC? \n8. Explain validation protocol in concurrency control. \n9. What do you mean by multiple granularity? How is it implemented in a \ntransaction system? \n10. What is multiversion concurrency control? Explain with a timestamping \nprotocol. \n11. What are multiversion schemes of concurrency control? Explain with the \nhelp of an example. Discuss the various performance tradeoffs for \nconcurrency control also. \n12. What do you mean by locking techniques of concurrency control? \nDiscuss the various locking techniques and recovery with concurrent \ntransactions also in detail. \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 184,
+  "fields": {
+    "document": 13,
+    "page_number": 7,
+    "extracted_text": "AKTU_QP20E290QP\n | 23-Feb-2021 09:13:24 | 117.55.242.131\nAKTU_QP20E290QP | 23-Feb-2021 09:13:24 | 117.55.242.131\n \nPrinted Page: 1 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \n1 | P a g e  \n \nBTECH \n(SEM V) THEORY EXAMINATION 2020-21 \nDATABASE MANAGEMENT SYSTEM \nTime: 3 Hours \n \n \n \n \n \n \n \nTotal Marks: 100 \nNote:  1. Attempt all Sections. If require any missing data; then choose suitably. \n \nSECTION A \n1. \nAttempt all questions in brief. \n \n \n \n \n \n2 x 10 = 20 \nQno. \nQuestion \nMarks \nCO \na.  \nWhat is Data Independency in DBMS? \n2 \nCO1 \nb.  \nWrite the difference between DDL and DML. \n2 \nCO1 \nc.  \nWhat are different Integrity Constraints? \n2 \nCO2 \nd.  \nExplain different Features of SQL. \n2 \nCO2 \ne.  \nWhat are advantages of normalization? \n2 \nCO3 \nf.  \nWrite different Inference Rule for Functional Dependency? \n2 \nCO3 \ng.  \nWhat are ACID properties of Transaction? \n2 \nCO4 \nh.  \nWhat are various reasons for transaction failure? \n2 \nCO4 \ni.  \nWhat are Concurrent Transactions? \n2 \nCO5 \nj.  \nWhat is Lock in Transaction Management? \n2 \nCO5 \n \nSECTION B \n2. \nAttempt any three of the following: \n \n \n \n \n3 x 10 = 30 \nQno. \nQuestion \nMarks \nCO \na. \nWhat is ER Diagram? Explain different Components of an ER \nDiagram with thier Notation. Also make an ER Diagram for Employee \nProject Management System. \n10 \nCO1 \nb. \nWhat is Relational Algebra? Explain Different Operations of \nRelational Algebra with Example. \n10 \nCO2 \nc. \n(i) What is highest normal form of the Relation R(W,X,Y,Z) with the \nset F= { WY → XZ,  X →Y } \n \n(ii) Consider a relation R(A,B,C,D,E) with set F= { A→CD, \nC→B,B→AE} What are the prime attributes of this Relation and \nDecompose the given relation in 3NF. \n \n10 \nCO3 \nd. \nExplain the method of testing the serializability. Consider the schedule \nS1 and S2 given below \n \nS1: R1(A),R2(B),W1(A),W2(B) \nS2: R2(B),R1(A),W2(B), W1(A) \n \n Check whether the given schedules are conflict equivalent or not? \n10 \nCO4 \ne. \nExplain the Validation Based protocol for concurrency control. \n10 \nCO5 \n \n \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 185,
+  "fields": {
+    "document": 13,
+    "page_number": 8,
+    "extracted_text": "AKTU_QP20E290QP\n | 23-Feb-2021 09:13:24 | 117.55.242.131\nAKTU_QP20E290QP | 23-Feb-2021 09:13:24 | 117.55.242.131\n \nPrinted Page: 2 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \n2 | P a g e  \n \nSECTION C \n3. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nWhat is Data Abstraction? How the Data Abstraction is achieved in \nDBMS? \n10 \nCO1 \nb. \nExplain the following with example \n(i) \nGeneralization \n(ii) \nSpecialization \n(iii) \nAggregation \n10 \nCO1 \n \n4. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nWhat is Aggregate Function in SQL? Write SQL query for different \nAggregate Function. \n10 \nCO2 \nb. \nExplain Procedure in SQL/PL SQL. \n10 \nCO2 \n \n \n5. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nWhat is Functional Dependency? Explain the procedure of \ncalculating the Canonical Cover of a given Functional Dependency \nSet with suitable example. \n10 \nCO3 \nb. \n(i) Consider the relation R(a,b,c,d) with Set F={a→c,b→d}.  \nDecompose this relation in 2 NF. \n(ii) Explain the Loss Less Decomposition with example. \n10 \nCO3 \n \n6. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nWhat is Conflict Serializable Schedule? Check the given Schedule S1 \nis Conflict Serializable or not? \n \nS1: R1(X), R2(X),R2(Y),W2(Y),R1(Y),W1(X) \n10 \nCO4 \nb. \nExplain Deadlock Handling with Suitable Example \n10 \nCO4 \n \n7. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nExplain Time Stamp Based Concurrency Control technique. \n10 \nCO5 \nb. \nExplain Recovery from Concurrent Transaction. \n10 \nCO5 \n \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 186,
+  "fields": {
+    "document": 13,
+    "page_number": 9,
+    "extracted_text": "QP22O1P_290\n | 03-Jan-2022 08:59:38 | 117.55.242.131\nQP22O1P_290 | 03-Jan-2022 08:59:38 | 117.55.242.131\n \nPrinted Page: 1 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \nB. TECH.  \n(SEM V) THEORY EXAMINATION 2021-22 \nDATABASE MANAGEMENT SYSTEM \nTime: 3 Hours \n \n \n \n \n \n \n \nTotal Marks: 100 \nNote:  1. Attempt all Sections. If require any missing data; then choose suitably. \n \n  \nSECTION A \n1. \nAttempt all questions in brief. \n \n \n \n \n \n2 x 10 = 20 \na.  What is the significance of Physical Data Independence? \nb.  List the four functions of DBA. \nc.  When a relation set is called a recursive relationship set? \nd.  What do you mean by currency with respect to database? \ne.  What is Relational Calculus? \nf.  What is Equi-Join in database? \ng.  What is a CLAUSE in terms of SQL? \nh.  Define the closure of an attribute set. \ni.  When is a transaction Rolled Back? \nj.  List the various levels of locking? \n \nSECTION B \n2. \nAttempt any three of the following: \n \n \n \n \n10 x 3 = 30 \na.  Draw the overall structure of DBMS and explain its various components. \nb.  Which relational algebra operations require the participating tables to be union- \ncompatible? Give the Reason in detail. \nc.  What do you understand by transitive dependencies?  Explain with an example \nany two problems that can arise in the database if transitive dependencies are \npresent in the database. \nd.  List ACID properties of transaction. Explain the usefulness of each. What is \nthe importance of log? \ne.  What do you mean by time stamping protocol for concurrency controlling?  \nDiscuss multi version scheme of concurrency control. \n \nSECTION C \n3. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nWhat are the different types of Data Models in DBMS? Explain them. \n(b) \nState the procedural DML and nonprocedural DML with their differences. \n \n4. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nConsider the following schema for institute library: \nStudent (RollNo, Name, Father_ Name, Branch) \nBook (ISBN, Title, Author, Publisher) \nIssue (RollNo, ISBN, Date-of –Issue) \nWrite the following queries in SQL and relational algebra: \nI. \nList roll number and name of all students of the branch ‘CSE’. \nII. \nFind the name of student who has issued a book published by ‘ABC’    \n            publisher. \nIII. \nList title of all books and their authors issued to a student ‘RAM’. \nIV. \nList title of all books issued on or before December 1, 2020. \nV. \nList all books published by publisher ‘ABC’. \n(b) \nWhat do you mean by trigger? Explain it by a suitable example. \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 187,
+  "fields": {
+    "document": 13,
+    "page_number": 10,
+    "extracted_text": "QP22O1P_290\n | 03-Jan-2022 08:59:38 | 117.55.242.131\nQP22O1P_290 | 03-Jan-2022 08:59:38 | 117.55.242.131\n \nPrinted Page: 2 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \n5. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nDescribe Armstrong’s axioms in detail. What is the role of these rules in \ndatabase development process? \n(b) \nDescribe the term MVD in the context of DBMS by giving an example. Discuss \n4NF and 5NF also. \n \n6. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nDescribe serializable schedule. Discuss conflict serializability with suitable \nexample. \n(b) \nDiscuss the procedure of deadlock detection and recovery in transaction? \n \n7. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nGiven a schedule S for transactions T1 and T2 with set of read and write \noperations,  \n              S: R1(X) R2(X) R2(Y) W2(Y) R1(Y) W1(X).  \nIdentify, whether given schedule is equivalent to serial schedule or not? \n(b) \nDiscuss 2 phase commit (2PC) protocol and time stamp based protocol with \nsuitable example. How the validation based protocols differ from 2PC? \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 188,
+  "fields": {
+    "document": 13,
+    "page_number": 11,
+    "extracted_text": "QP23DP1_290  \n | 12-01-2023 13:23:25 | 117.55.242.132\nQP23DP1_290   | 12-01-2023 13:23:25 | 117.55.242.132\nPrinted Pages: 02 \nSub Code:KCS-501 \n \n \n \nPaper Id:  \n231456 \n \n                                       Roll No.  \n \n \n \n \n \n \n \n \n \n \n \n \n \nB.TECH. \n(SEM V) THEORY EXAMINATION 2022-23 \nDATABASE MANAGEMENT SYSTEM \nTime: 3 Hours \n \n \n \n \n \n \n \nTotal Marks: 100 \nNote:  Attempt all Sections. If you require any missing data, then choose suitably. \n \n \nSECTION A \n1. \nAttempt all questions in brief. \n \n \n \n \n \n  2x10 = 20 \n(a) \nList any four disadvantages of file system approach over database approach. \n(b) \nDifferentiate between physical and logical data independence. \n(c) \nWhat is the difference between DROP and DELETE command? \n(d) \nWhat are different Integrity Constraints? \n(e) \nList all prime and non-prime attributes In Relation R(A,B,C,D,E) with FD set  \nF = {AB→C, B→E, C→D}. \n(f) \nExplain MVD with the help of suitable example. \n(g) \nDiscuss Consistency and Isolation property of a transaction. \n(h) \nDraw a state diagram and discuss the typical states that a transaction goesthrough \nduring execution. \n(i) \nDiscuss Conservative 2PL and Strict 2PL. \n(j) \nDescribe how view serializability is related to conflict serializability. \n \nSECTION B \n2. \nAttempt any three of the following: \n \n \n \n \n  10x3 = 30 \n(a) \nA database is being constructed to keep track of the teams and games of a sport \nleague. A team has a number of players, not all of whom participate in each \ngame. It is desired to keep track of players participating in each game for each \nteam, the positions they play in that game and the result of the game. \n(i)    Design an E-R schema diagram for this application.  \n(ii)   Map the E-R diagram into relational model \n(b) \nWhat are Joins? Discuss all types of Joins with the help of suitable examples. \n(c) \nA set of FDs for the relation R{A, B, C, D, E, F} is AB →C, C → A, BC → \nD,ACD → B, BE → C, EC → FA, CF → BD, D→ E. Find a minimum cover \nforth is set of FDs \n(d) \nWhat is a schedule? Define the concepts of recoverable, cascade less and strict \nschedules, and compare them in terms of their recoverability. \n(e) \nDiscuss the immediate update recovery technique in both single-user and \nmultiuser environments. What are the advantages and disadvantages of \nimmediate update? \n \nSECTION C \n3. \nAttempt any one part of the following: \n \n \n \n \n10x1 = 10 \n(a) \nDescribe the three-schema architecture. Why do we need mappings between \nschema levels? How do different schema definition languages support this \narchitecture? \n(b) \nWhat are the different types of Data Models in DBMS? Explain them. \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 189,
+  "fields": {
+    "document": 13,
+    "page_number": 12,
+    "extracted_text": "QP23DP1_290  \n | 12-01-2023 13:23:25 | 117.55.242.132\nQP23DP1_290   | 12-01-2023 13:23:25 | 117.55.242.132\n4. \nAttempt any one part of the following: \n \n \n \n \n 10 x1 = 10 \n(a) \nConsider the following schema for institute library: \nStudent (RollNo, Name, Father_ Name, Branch) \nBook (ISBN, Title, Author, Publisher) \nIssue (RollNo, ISBN, Date-of –Issue) \nWrite the following queries in SQL and relational algebra: \n(i) List  roll number and name of all students of the branch ‘CSE’. \n(ii) Find the name of student who has issued a book published by ‘ABC’ publisher. \n(iii) List title of all books and their authors issued to a student ‘RAM’. \n(iv)  List title of all books issued on or before December 1, 2020. \n(v)  List all books published by publisher ‘ABC’ \n(b) \nExplain different types of Triggers in SQL/PL SQL. \n \n5. \nAttempt any one part of the following: \n \n \n \n \n  10x1 = 10 \n(a) \nGiven the following set of FDs on schema R (V,W,X,Y,Z) \n{Z→V, W→Y, XY→Z, V→WX}State whether the following decomposition are \nloss-less-join decompositions or not. \n(i) R1=(V,W,X) , R2=(V,Y,Z) \n(ii) R1=(V,W,X),  R2=(X,Y,Z) \n(b) \nConsider the universal relation R = {A, B, C, D, E, F, G, H, I, J} and the set of \nfunctional dependencies F = { {A, B}→{C}, {A}→{D, E}, {B}→{F}, \n{F}→{G,H}, {D}→{I, J} }. What is the key for R? Decompose R into 2NF and \nthen3NF relations. \n \n6. \nAttempt any one part of the following: \n \n \n \n \n  10x1 = 10 \n(a) \nConsider schedules S1, S2, and S3 below. Determine whether each schedule is strict, \ncascade less, recoverable, or non recoverable. (Determine the strictest recoverability \ncondition that each schedule satisfies.) \nS1: r1 (X); r2 (Z); r1 (Z); r3 (X); r3 (Y); w1 (X); c1; w3 (Y); c3; r2 (Y); w2 (Z); w2 \n(Y); c2; \nS2: r1 (X); r2 (Z); r1 (Z); r3 (X); r3 (Y); w1 (X); w3 (Y); r2 (Y); w2 (Z); w2 (Y); \nc1;c2; c3; \nS3: r1 (X); r2 (Z); r3 (X); r1 (Z); r2 (Y); r3 (Y); w1 (X); c1; w2 (Z); w3 (Y); w2 \n(Y);c3; c2; \n(b) \nConsider the three transactions T1, T2, and T3, and the schedules S1 and S2given \nbelow. State whether each schedule is serializable or not. If a schedule is serializable, \nwrite down the equivalent serial schedule(s). \nT1: r1 (X); r1 (Z); w1 (X); \nT2: r2 (Z); r2 (Y); w2 (Z); w2 (Y); \nT3: r3 (X); r3 (Y); w3 (Y); \nS1: r1 (X); r2 (Z); r1 (Z); r3 (X); r3 (Y); w1 (X); w3 (Y); r2 (Y); w2 (Z); w2 (Y); \nS2: r1 (X); r2 (Z); r3 (X); r1 (Z); r2 (Y); r3 (Y); w1 (X); w2 (Z); w3 (Y); w2 (Y); \n \n7. \nAttempt any one part of the following: \n \n \n \n \n  10x1 = 10 \n(a) \nDiscuss the timestamp ordering protocol for concurrency control. How does strict \ntimestamp ordering differ from basic timestamp ordering? \n(b) \nHow do optimistic concurrency control techniques differ from other concurrency \ncontrol techniques? Why they are also called validation or certification techniques? \nDiscuss the typical phases of an optimistic concurrency control method. \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 190,
+  "fields": {
+    "document": 13,
+    "page_number": 13,
+    "extracted_text": "QP24DP1_290\n | 19-01-2024 13:24:14 | 117.55.242.131\nQP24DP1_290 | 19-01-2024 13:24:14 | 117.55.242.131\n \nPrinted Page: 1 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \nBTECH \n(SEM V) THEORY EXAMINATION 2023-24 \nDATA BASE MANAGEMENT SYSTEM \nTIME: 3 HRS                                                                                                                 M.MARKS: 100 \n \n1 | P a g e \n \nNote:  1. Attempt all Sections. If require any missing data; then choose suitably. \nSECTION A \n1. \nAttempt all questions in brief. \n \n \n \n \n \n2 x 10 = 20 \nQ No. \nQuestion \nMarks \nCO \na. \n \nWhat is the concept of keys in database?  \n2 \n1 \nb.  \nWhat is strong & weak entity set? \n2 \n1 \nc. \n \nExplain referential integrity. \n2 \n2 \nd.  \nExplain entity integrity constraints. \n2 \n2 \ne. \n \nWrite different inference rule for functional dependency? \n2 \n3 \nf. \n \nWhy do we normalize database? \n2 \n3 \ng.  \nWhat do you mean by testing of serializability? \n2 \n4 \nh.  \nDefine replication in distributed database. \n2 \n4 \ni. \n \nDefine concurrency control. \n2 \n5 \nj. \n \nDefine exclusive lock. \n2 \n5 \nSECTION B \n2. \nAttempt any three of the following: \n \n \n \n \n \n \na. \nDiscuss three level of abstractions or schemas architecture of DBMS. \n10 \n1 \nb. \nWhat is Aggregate function in SQL? Write SQL query for aggregate function. \n10 \n2 \nc. \nDescribe the following terms: (i) Multivalued dependency (ii) Trigger \n10 \n3 \nd. \nDiscuss the procedure of deadlock detection and recovery in transaction? \n10 \n4 \ne. \nWrite the salient features of graph based locking protocol with suitable example. \n10 \n5 \nSECTION C \n3. \nAttempt any one part of the following: \n \n \n \n \n \na. \nState the procedural DML and nonprocedural DML with their differences. \n10 \n1 \nb. \nDiscuss the role of database administrator & explain the database architecture. \n10 \n1 \n4. \nAttempt any one part of the following: \n \n \n \n \n \na. \nWhat is ER Diagram? Explain different components of an ER Diagram with employee \nproject Management system. \n10 \n2 \nb. \nWrite difference between cross join, Natural join, left outer join and right outer join with \nsuitable example. \n10 \n2 \n5. \nAttempt any one part of the following: \n \n \n \n \n \na. \nWhat is functional dependency? Explain the procedure of calculating the canonical cover of \na given functional dependency set with suitable example. \n10 \n3 \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 191,
+  "fields": {
+    "document": 13,
+    "page_number": 14,
+    "extracted_text": "QP24DP1_290\n | 19-01-2024 13:24:14 | 117.55.242.131\nQP24DP1_290 | 19-01-2024 13:24:14 | 117.55.242.131\n \nPrinted Page: 2 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \nBTECH \n(SEM V) THEORY EXAMINATION 2023-24 \nDATA BASE MANAGEMENT SYSTEM \nTIME: 3 HRS                                                                                                                 M.MARKS: 100 \n \n2 | P a g e \n \nb. \nDescribe the term MVD in the context of DBMS by giving an example. Discuss 4NF and \n5NF also. \n10 \n3 \n6. \nAttempt any one part of the following: \n \n \n \n \n \na. \nWhat is conflict serializable Schedule? Explain the difference between conflict and view \nserializable schedule using suitable example? \n10 \n4 \nb. \nWhat is Log? How is it maintained? Discuss the features of deferred database modification \nand immediate database modification in brief. \n10 \n4 \n7. \nAttempt any one part of the following: \n \n \n \n \n \na. \nDiscuss 2 phase commit (2PC) protocol and time stamp-based protocol with suitable \nexample. How the validation-based protocols differ from 2PC? \n10 \n5 \nb. \nWhat are multi version schemes of concurrency control? Describe with the help of an \nexample. Discuss the various Time stamping protocols for concurrency control also. \n10 \n5 \n \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 192,
+  "fields": {
+    "document": 10,
+    "page_number": 1,
+    "extracted_text": "Edushine Classes – RRSIMT \nDBMS(BCS501) \nVery Important Question ( 2024-2025) \nUNIT-I Introduction  \nSHORT ANSWERS: \n 1. Define Instances and schemas of database?  \n2. List the Database Applications?  \n3. List the disadvantages of file processing system?  \n4. Define a) Entity b) Attribute.  \n5. Discuss about Data Manipulation Language?  \n6. List the advantages of DBMS?  \n7. Discuss Data Independence?  \n8. Discuss about Data Definition Language?  \n9. Discuss about Data Manipulation Language?  \n10. Define a) Entity b) Relationship \nLONG ANSWERS: \n1. What is data abstraction? Explain different levels of abstraction. \n2. Explain the difference between database management system (DBMS) \nand file system. \n3. Discuss the architecture of DBMS. What are the types of DBMS \narchitecture? \n4. What are data models? Briefly explain different types of data models. \n5. Describe the classification of database language. Which type of language \nis SQL? \n6. Briefly describe the overall structure of DBMS. \n7. Discuss the candidate key, primary key, super key, composite key, and \nalternate key. \n8. Explain generalization, specialization, and aggregation \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 193,
+  "fields": {
+    "document": 10,
+    "page_number": 2,
+    "extracted_text": "Unit – II Relational Data Model & Languages  \nSHORT ANSWERS:  \n1. What is domain integrity? Give example.  \n2. Define SELECT operation in Relational algebra?  \n3. Discuss about trigger?  \n4. Define UNION operation in Relational algebra? \n5. What is the use of group by clause?  \n6. List the aggregate functions supported by SQL?  \n7. Discuss the basic form of SQL query?  \n8. Define CROSS PRODUCT operation in Relational algebra?  \n9. Define JOIN operation in Relational algebra? \nLONG ANSWERS:  \n1. Explain the following constraints: i. Entity integrity constraint ii. \nReferential integrity constraint iii. Domain constraint \n2. What is relational algebra? Discuss its basic operations. \n3. Write a short note on SQL. Explain various characteristics of SQL. \n4. Describe the operators and their types in SQL. \n5. Write full relation operation in SQL. Explain any one of them. OR Explain \naggregate function in SQL. \n6. Discuss join and its types with a suitable example. \n7. Write the difference between cross join, natural join, left outer join, and \nright outer join with a suitable example. \n8. What is a trigger? Explain different triggers with examples. \n \n \n \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 194,
+  "fields": {
+    "document": 10,
+    "page_number": 3,
+    "extracted_text": "Unit – III Database Design & Normalization  \nSHORT ANSWERS:  \n1. Demonstrate transitive dependency? Give an example?  \n2. Define BCNF?  \n3. Discuss Normalization?  \n4. Define Third Normal Form?  \n5. Explain about Loss less-join dependency?  \n6. Define Second Normal Form?  \n7. Define Armstrong axioms for FD’s?  \n8. Define First Normal Form?  \n9. List different Normal Forms? \nLONG ANSWERS: \n2. What is functional dependency? Explain the procedure of calculating the \ncanonical cover of a given functional dependency set with a suitable \nexample. \n3. A set of FDs for the relation R(A, B, C, D, E, F) is AB → C, C → A, BC → D, \nACD → B, BE → C, EC → FA, CF → BD, D → E. Find a minimum cover for \nthis set of FDs. \n4. Define normal forms. List the definitions of first, second, and third \nnormal forms. Explain BCNF with a suitable example. \n5. Consider the universal relational schema R (A, B, C, D, E, F, G, H, I, J) and \na set of the following functional dependencies. F = {AB → C, A → DE, B → \nF, F → GH, D → IJ} determine the keys for R? Decompose R into 2nd \nnormal form. \n6. Prove that BCNF is stricter than 3NF. \n7. What is MVD and join dependency? Describe. \n8. Describe the Following Term –  \nMultivalued dependency \nTrigger \n9. Describe the Term MVD in the context of DBMS by giving an example. \nDiscuss 4NF & 5NF also. \n \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 195,
+  "fields": {
+    "document": 10,
+    "page_number": 4,
+    "extracted_text": "Unit – IV Transaction Processing Concept  \nSHORT ANSWERS:  \n1. Define Two Phase Commit Protocol?  \n2. Explain about multiple granularity?  \n3. List the properties of transaction?  \n4. Define a Transaction?  \n5. Discuss about View Serializability?  \n6. Explain about remote backup systems?  \n7. Explain about ACID properties?  \n8. Define a checkpoint?  \n9. Discuss about Conflict Serializability? \nLONG ANSWERS:  \n1. List the ACID properties. Explain the usefulness of each property. \n2. Explain transaction state in brief. \n3. Discuss conflict serializability with an example. \n4. Describe serializable schedule. Discuss conflict serializability with a \nsuitable example. \n5. Explain view serializability with an example. \n6. What is a schedule? Define the concept of recoverable, cascaded-less, \nand strict schedules. \n7. Test the serializability of the following schedule: \n \n8. Consider schedules S1S_1S1, S2S_2S2, and S3S_3S3 below. Determine \nwhether each schedule is strict, cascaded-less, recoverable, or non-\nrecoverable. (Determine the strictest recoverability condition that each \nschedule satisfies). \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 196,
+  "fields": {
+    "document": 10,
+    "page_number": 5,
+    "extracted_text": " \n9. Explain log-based recovery. \n10. What do you mean by checkpointing? Explain important types of \ncheckpointing methods. \n11. Discuss the procedure of deadlock detection and recovery in a \ntransaction. \n12. Explain deadlock handling with a suitable example. \n13. What are distributed databases? List advantages and disadvantages of \ndata replication and data fragmentation. Explain with a suitable \nexample, what are the differences in replication and fragmentation \ntransparency? \n14. Explain concurrency control mechanisms performed in distributed \ndatabases. \nUnit – V Concurrency Control Techniques  \nSHORT ANSWERS:  \n1. Define concurrency control. \n2. Write down the main categories of concurrency control. \n3. What do you mean by optimistic concurrency control? \n4. Define locks. \nOR \nWhat is a lock in transaction management? \n5. Define the modes of lock. \n6. List the various levels of locking. \nLONG ANSWERS:  \n1. What is a lock? Explain different types of locks. \n2. Explain two-phase locking technique for concurrency control. \n3. Write the salient features of graph-based locking protocol with a \nsuitable example. \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 197,
+  "fields": {
+    "document": 10,
+    "page_number": 6,
+    "extracted_text": "4. Describe major problems associated with concurrent processing with \nexamples. What is the role of locks in avoiding these problems? \n5. How do optimistic concurrency control techniques differ from other \nconcurrency control techniques? Why are they called validation or \ncertification techniques? Discuss the three phases of an optimistic \nconcurrency control scheme. \n6. Explain timestamp-based protocol and timestamp ordering protocol. \n7. Discuss a two-phase commit (2PC) protocol and time stamp-based \nprotocol with suitable examples. How do the validation-based protocols \ndiffer from 2PC? \n8. Explain validation protocol in concurrency control. \n9. What do you mean by multiple granularity? How is it implemented in a \ntransaction system? \n10. What is multiversion concurrency control? Explain with a timestamping \nprotocol. \n11. What are multiversion schemes of concurrency control? Explain with the \nhelp of an example. Discuss the various performance tradeoffs for \nconcurrency control also. \n12. What do you mean by locking techniques of concurrency control? \nDiscuss the various locking techniques and recovery with concurrent \ntransactions also in detail. \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 198,
+  "fields": {
+    "document": 10,
+    "page_number": 7,
+    "extracted_text": "AKTU_QP20E290QP\n | 23-Feb-2021 09:13:24 | 117.55.242.131\nAKTU_QP20E290QP | 23-Feb-2021 09:13:24 | 117.55.242.131\n \nPrinted Page: 1 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \n1 | P a g e  \n \nBTECH \n(SEM V) THEORY EXAMINATION 2020-21 \nDATABASE MANAGEMENT SYSTEM \nTime: 3 Hours \n \n \n \n \n \n \n \nTotal Marks: 100 \nNote:  1. Attempt all Sections. If require any missing data; then choose suitably. \n \nSECTION A \n1. \nAttempt all questions in brief. \n \n \n \n \n \n2 x 10 = 20 \nQno. \nQuestion \nMarks \nCO \na.  \nWhat is Data Independency in DBMS? \n2 \nCO1 \nb.  \nWrite the difference between DDL and DML. \n2 \nCO1 \nc.  \nWhat are different Integrity Constraints? \n2 \nCO2 \nd.  \nExplain different Features of SQL. \n2 \nCO2 \ne.  \nWhat are advantages of normalization? \n2 \nCO3 \nf.  \nWrite different Inference Rule for Functional Dependency? \n2 \nCO3 \ng.  \nWhat are ACID properties of Transaction? \n2 \nCO4 \nh.  \nWhat are various reasons for transaction failure? \n2 \nCO4 \ni.  \nWhat are Concurrent Transactions? \n2 \nCO5 \nj.  \nWhat is Lock in Transaction Management? \n2 \nCO5 \n \nSECTION B \n2. \nAttempt any three of the following: \n \n \n \n \n3 x 10 = 30 \nQno. \nQuestion \nMarks \nCO \na. \nWhat is ER Diagram? Explain different Components of an ER \nDiagram with thier Notation. Also make an ER Diagram for Employee \nProject Management System. \n10 \nCO1 \nb. \nWhat is Relational Algebra? Explain Different Operations of \nRelational Algebra with Example. \n10 \nCO2 \nc. \n(i) What is highest normal form of the Relation R(W,X,Y,Z) with the \nset F= { WY → XZ,  X →Y } \n \n(ii) Consider a relation R(A,B,C,D,E) with set F= { A→CD, \nC→B,B→AE} What are the prime attributes of this Relation and \nDecompose the given relation in 3NF. \n \n10 \nCO3 \nd. \nExplain the method of testing the serializability. Consider the schedule \nS1 and S2 given below \n \nS1: R1(A),R2(B),W1(A),W2(B) \nS2: R2(B),R1(A),W2(B), W1(A) \n \n Check whether the given schedules are conflict equivalent or not? \n10 \nCO4 \ne. \nExplain the Validation Based protocol for concurrency control. \n10 \nCO5 \n \n \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 199,
+  "fields": {
+    "document": 10,
+    "page_number": 8,
+    "extracted_text": "AKTU_QP20E290QP\n | 23-Feb-2021 09:13:24 | 117.55.242.131\nAKTU_QP20E290QP | 23-Feb-2021 09:13:24 | 117.55.242.131\n \nPrinted Page: 2 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \n2 | P a g e  \n \nSECTION C \n3. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nWhat is Data Abstraction? How the Data Abstraction is achieved in \nDBMS? \n10 \nCO1 \nb. \nExplain the following with example \n(i) \nGeneralization \n(ii) \nSpecialization \n(iii) \nAggregation \n10 \nCO1 \n \n4. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nWhat is Aggregate Function in SQL? Write SQL query for different \nAggregate Function. \n10 \nCO2 \nb. \nExplain Procedure in SQL/PL SQL. \n10 \nCO2 \n \n \n5. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nWhat is Functional Dependency? Explain the procedure of \ncalculating the Canonical Cover of a given Functional Dependency \nSet with suitable example. \n10 \nCO3 \nb. \n(i) Consider the relation R(a,b,c,d) with Set F={a→c,b→d}.  \nDecompose this relation in 2 NF. \n(ii) Explain the Loss Less Decomposition with example. \n10 \nCO3 \n \n6. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nWhat is Conflict Serializable Schedule? Check the given Schedule S1 \nis Conflict Serializable or not? \n \nS1: R1(X), R2(X),R2(Y),W2(Y),R1(Y),W1(X) \n10 \nCO4 \nb. \nExplain Deadlock Handling with Suitable Example \n10 \nCO4 \n \n7. \nAttempt any one part of the following: \n \n \n \n \n \nQno. \nQuestion \nMarks \nCO \na. \nExplain Time Stamp Based Concurrency Control technique. \n10 \nCO5 \nb. \nExplain Recovery from Concurrent Transaction. \n10 \nCO5 \n \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 200,
+  "fields": {
+    "document": 10,
+    "page_number": 9,
+    "extracted_text": "QP22O1P_290\n | 03-Jan-2022 08:59:38 | 117.55.242.131\nQP22O1P_290 | 03-Jan-2022 08:59:38 | 117.55.242.131\n \nPrinted Page: 1 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \nB. TECH.  \n(SEM V) THEORY EXAMINATION 2021-22 \nDATABASE MANAGEMENT SYSTEM \nTime: 3 Hours \n \n \n \n \n \n \n \nTotal Marks: 100 \nNote:  1. Attempt all Sections. If require any missing data; then choose suitably. \n \n  \nSECTION A \n1. \nAttempt all questions in brief. \n \n \n \n \n \n2 x 10 = 20 \na.  What is the significance of Physical Data Independence? \nb.  List the four functions of DBA. \nc.  When a relation set is called a recursive relationship set? \nd.  What do you mean by currency with respect to database? \ne.  What is Relational Calculus? \nf.  What is Equi-Join in database? \ng.  What is a CLAUSE in terms of SQL? \nh.  Define the closure of an attribute set. \ni.  When is a transaction Rolled Back? \nj.  List the various levels of locking? \n \nSECTION B \n2. \nAttempt any three of the following: \n \n \n \n \n10 x 3 = 30 \na.  Draw the overall structure of DBMS and explain its various components. \nb.  Which relational algebra operations require the participating tables to be union- \ncompatible? Give the Reason in detail. \nc.  What do you understand by transitive dependencies?  Explain with an example \nany two problems that can arise in the database if transitive dependencies are \npresent in the database. \nd.  List ACID properties of transaction. Explain the usefulness of each. What is \nthe importance of log? \ne.  What do you mean by time stamping protocol for concurrency controlling?  \nDiscuss multi version scheme of concurrency control. \n \nSECTION C \n3. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nWhat are the different types of Data Models in DBMS? Explain them. \n(b) \nState the procedural DML and nonprocedural DML with their differences. \n \n4. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nConsider the following schema for institute library: \nStudent (RollNo, Name, Father_ Name, Branch) \nBook (ISBN, Title, Author, Publisher) \nIssue (RollNo, ISBN, Date-of –Issue) \nWrite the following queries in SQL and relational algebra: \nI. \nList roll number and name of all students of the branch ‘CSE’. \nII. \nFind the name of student who has issued a book published by ‘ABC’    \n            publisher. \nIII. \nList title of all books and their authors issued to a student ‘RAM’. \nIV. \nList title of all books issued on or before December 1, 2020. \nV. \nList all books published by publisher ‘ABC’. \n(b) \nWhat do you mean by trigger? Explain it by a suitable example. \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 201,
+  "fields": {
+    "document": 10,
+    "page_number": 10,
+    "extracted_text": "QP22O1P_290\n | 03-Jan-2022 08:59:38 | 117.55.242.131\nQP22O1P_290 | 03-Jan-2022 08:59:38 | 117.55.242.131\n \nPrinted Page: 2 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \n5. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nDescribe Armstrong’s axioms in detail. What is the role of these rules in \ndatabase development process? \n(b) \nDescribe the term MVD in the context of DBMS by giving an example. Discuss \n4NF and 5NF also. \n \n6. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nDescribe serializable schedule. Discuss conflict serializability with suitable \nexample. \n(b) \nDiscuss the procedure of deadlock detection and recovery in transaction? \n \n7. \nAttempt any one part of the following: \n \n \n \n \n10 x 1 = 10 \n(a) \nGiven a schedule S for transactions T1 and T2 with set of read and write \noperations,  \n              S: R1(X) R2(X) R2(Y) W2(Y) R1(Y) W1(X).  \nIdentify, whether given schedule is equivalent to serial schedule or not? \n(b) \nDiscuss 2 phase commit (2PC) protocol and time stamp based protocol with \nsuitable example. How the validation based protocols differ from 2PC? \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 202,
+  "fields": {
+    "document": 10,
+    "page_number": 11,
+    "extracted_text": "QP23DP1_290  \n | 12-01-2023 13:23:25 | 117.55.242.132\nQP23DP1_290   | 12-01-2023 13:23:25 | 117.55.242.132\nPrinted Pages: 02 \nSub Code:KCS-501 \n \n \n \nPaper Id:  \n231456 \n \n                                       Roll No.  \n \n \n \n \n \n \n \n \n \n \n \n \n \nB.TECH. \n(SEM V) THEORY EXAMINATION 2022-23 \nDATABASE MANAGEMENT SYSTEM \nTime: 3 Hours \n \n \n \n \n \n \n \nTotal Marks: 100 \nNote:  Attempt all Sections. If you require any missing data, then choose suitably. \n \n \nSECTION A \n1. \nAttempt all questions in brief. \n \n \n \n \n \n  2x10 = 20 \n(a) \nList any four disadvantages of file system approach over database approach. \n(b) \nDifferentiate between physical and logical data independence. \n(c) \nWhat is the difference between DROP and DELETE command? \n(d) \nWhat are different Integrity Constraints? \n(e) \nList all prime and non-prime attributes In Relation R(A,B,C,D,E) with FD set  \nF = {AB→C, B→E, C→D}. \n(f) \nExplain MVD with the help of suitable example. \n(g) \nDiscuss Consistency and Isolation property of a transaction. \n(h) \nDraw a state diagram and discuss the typical states that a transaction goesthrough \nduring execution. \n(i) \nDiscuss Conservative 2PL and Strict 2PL. \n(j) \nDescribe how view serializability is related to conflict serializability. \n \nSECTION B \n2. \nAttempt any three of the following: \n \n \n \n \n  10x3 = 30 \n(a) \nA database is being constructed to keep track of the teams and games of a sport \nleague. A team has a number of players, not all of whom participate in each \ngame. It is desired to keep track of players participating in each game for each \nteam, the positions they play in that game and the result of the game. \n(i)    Design an E-R schema diagram for this application.  \n(ii)   Map the E-R diagram into relational model \n(b) \nWhat are Joins? Discuss all types of Joins with the help of suitable examples. \n(c) \nA set of FDs for the relation R{A, B, C, D, E, F} is AB →C, C → A, BC → \nD,ACD → B, BE → C, EC → FA, CF → BD, D→ E. Find a minimum cover \nforth is set of FDs \n(d) \nWhat is a schedule? Define the concepts of recoverable, cascade less and strict \nschedules, and compare them in terms of their recoverability. \n(e) \nDiscuss the immediate update recovery technique in both single-user and \nmultiuser environments. What are the advantages and disadvantages of \nimmediate update? \n \nSECTION C \n3. \nAttempt any one part of the following: \n \n \n \n \n10x1 = 10 \n(a) \nDescribe the three-schema architecture. Why do we need mappings between \nschema levels? How do different schema definition languages support this \narchitecture? \n(b) \nWhat are the different types of Data Models in DBMS? Explain them. \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 203,
+  "fields": {
+    "document": 10,
+    "page_number": 12,
+    "extracted_text": "QP23DP1_290  \n | 12-01-2023 13:23:25 | 117.55.242.132\nQP23DP1_290   | 12-01-2023 13:23:25 | 117.55.242.132\n4. \nAttempt any one part of the following: \n \n \n \n \n 10 x1 = 10 \n(a) \nConsider the following schema for institute library: \nStudent (RollNo, Name, Father_ Name, Branch) \nBook (ISBN, Title, Author, Publisher) \nIssue (RollNo, ISBN, Date-of –Issue) \nWrite the following queries in SQL and relational algebra: \n(i) List  roll number and name of all students of the branch ‘CSE’. \n(ii) Find the name of student who has issued a book published by ‘ABC’ publisher. \n(iii) List title of all books and their authors issued to a student ‘RAM’. \n(iv)  List title of all books issued on or before December 1, 2020. \n(v)  List all books published by publisher ‘ABC’ \n(b) \nExplain different types of Triggers in SQL/PL SQL. \n \n5. \nAttempt any one part of the following: \n \n \n \n \n  10x1 = 10 \n(a) \nGiven the following set of FDs on schema R (V,W,X,Y,Z) \n{Z→V, W→Y, XY→Z, V→WX}State whether the following decomposition are \nloss-less-join decompositions or not. \n(i) R1=(V,W,X) , R2=(V,Y,Z) \n(ii) R1=(V,W,X),  R2=(X,Y,Z) \n(b) \nConsider the universal relation R = {A, B, C, D, E, F, G, H, I, J} and the set of \nfunctional dependencies F = { {A, B}→{C}, {A}→{D, E}, {B}→{F}, \n{F}→{G,H}, {D}→{I, J} }. What is the key for R? Decompose R into 2NF and \nthen3NF relations. \n \n6. \nAttempt any one part of the following: \n \n \n \n \n  10x1 = 10 \n(a) \nConsider schedules S1, S2, and S3 below. Determine whether each schedule is strict, \ncascade less, recoverable, or non recoverable. (Determine the strictest recoverability \ncondition that each schedule satisfies.) \nS1: r1 (X); r2 (Z); r1 (Z); r3 (X); r3 (Y); w1 (X); c1; w3 (Y); c3; r2 (Y); w2 (Z); w2 \n(Y); c2; \nS2: r1 (X); r2 (Z); r1 (Z); r3 (X); r3 (Y); w1 (X); w3 (Y); r2 (Y); w2 (Z); w2 (Y); \nc1;c2; c3; \nS3: r1 (X); r2 (Z); r3 (X); r1 (Z); r2 (Y); r3 (Y); w1 (X); c1; w2 (Z); w3 (Y); w2 \n(Y);c3; c2; \n(b) \nConsider the three transactions T1, T2, and T3, and the schedules S1 and S2given \nbelow. State whether each schedule is serializable or not. If a schedule is serializable, \nwrite down the equivalent serial schedule(s). \nT1: r1 (X); r1 (Z); w1 (X); \nT2: r2 (Z); r2 (Y); w2 (Z); w2 (Y); \nT3: r3 (X); r3 (Y); w3 (Y); \nS1: r1 (X); r2 (Z); r1 (Z); r3 (X); r3 (Y); w1 (X); w3 (Y); r2 (Y); w2 (Z); w2 (Y); \nS2: r1 (X); r2 (Z); r3 (X); r1 (Z); r2 (Y); r3 (Y); w1 (X); w2 (Z); w3 (Y); w2 (Y); \n \n7. \nAttempt any one part of the following: \n \n \n \n \n  10x1 = 10 \n(a) \nDiscuss the timestamp ordering protocol for concurrency control. How does strict \ntimestamp ordering differ from basic timestamp ordering? \n(b) \nHow do optimistic concurrency control techniques differ from other concurrency \ncontrol techniques? Why they are also called validation or certification techniques? \nDiscuss the typical phases of an optimistic concurrency control method. \n \nDownloaded from : uptukhabar.net\n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 204,
+  "fields": {
+    "document": 10,
+    "page_number": 13,
+    "extracted_text": "QP24DP1_290\n | 19-01-2024 13:24:14 | 117.55.242.131\nQP24DP1_290 | 19-01-2024 13:24:14 | 117.55.242.131\n \nPrinted Page: 1 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \nBTECH \n(SEM V) THEORY EXAMINATION 2023-24 \nDATA BASE MANAGEMENT SYSTEM \nTIME: 3 HRS                                                                                                                 M.MARKS: 100 \n \n1 | P a g e \n \nNote:  1. Attempt all Sections. If require any missing data; then choose suitably. \nSECTION A \n1. \nAttempt all questions in brief. \n \n \n \n \n \n2 x 10 = 20 \nQ No. \nQuestion \nMarks \nCO \na. \n \nWhat is the concept of keys in database?  \n2 \n1 \nb.  \nWhat is strong & weak entity set? \n2 \n1 \nc. \n \nExplain referential integrity. \n2 \n2 \nd.  \nExplain entity integrity constraints. \n2 \n2 \ne. \n \nWrite different inference rule for functional dependency? \n2 \n3 \nf. \n \nWhy do we normalize database? \n2 \n3 \ng.  \nWhat do you mean by testing of serializability? \n2 \n4 \nh.  \nDefine replication in distributed database. \n2 \n4 \ni. \n \nDefine concurrency control. \n2 \n5 \nj. \n \nDefine exclusive lock. \n2 \n5 \nSECTION B \n2. \nAttempt any three of the following: \n \n \n \n \n \n \na. \nDiscuss three level of abstractions or schemas architecture of DBMS. \n10 \n1 \nb. \nWhat is Aggregate function in SQL? Write SQL query for aggregate function. \n10 \n2 \nc. \nDescribe the following terms: (i) Multivalued dependency (ii) Trigger \n10 \n3 \nd. \nDiscuss the procedure of deadlock detection and recovery in transaction? \n10 \n4 \ne. \nWrite the salient features of graph based locking protocol with suitable example. \n10 \n5 \nSECTION C \n3. \nAttempt any one part of the following: \n \n \n \n \n \na. \nState the procedural DML and nonprocedural DML with their differences. \n10 \n1 \nb. \nDiscuss the role of database administrator & explain the database architecture. \n10 \n1 \n4. \nAttempt any one part of the following: \n \n \n \n \n \na. \nWhat is ER Diagram? Explain different components of an ER Diagram with employee \nproject Management system. \n10 \n2 \nb. \nWrite difference between cross join, Natural join, left outer join and right outer join with \nsuitable example. \n10 \n2 \n5. \nAttempt any one part of the following: \n \n \n \n \n \na. \nWhat is functional dependency? Explain the procedure of calculating the canonical cover of \na given functional dependency set with suitable example. \n10 \n3 \n"
+  }
+},
+{
+  "model": "documents.documentpage",
+  "pk": 205,
+  "fields": {
+    "document": 10,
+    "page_number": 14,
+    "extracted_text": "QP24DP1_290\n | 19-01-2024 13:24:14 | 117.55.242.131\nQP24DP1_290 | 19-01-2024 13:24:14 | 117.55.242.131\n \nPrinted Page: 2 of 2 \n  \nSubject Code: KCS501 \n0Roll No: 0 0 \n0 0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n0 \n \nBTECH \n(SEM V) THEORY EXAMINATION 2023-24 \nDATA BASE MANAGEMENT SYSTEM \nTIME: 3 HRS                                                                                                                 M.MARKS: 100 \n \n2 | P a g e \n \nb. \nDescribe the term MVD in the context of DBMS by giving an example. Discuss 4NF and \n5NF also. \n10 \n3 \n6. \nAttempt any one part of the following: \n \n \n \n \n \na. \nWhat is conflict serializable Schedule? Explain the difference between conflict and view \nserializable schedule using suitable example? \n10 \n4 \nb. \nWhat is Log? How is it maintained? Discuss the features of deferred database modification \nand immediate database modification in brief. \n10 \n4 \n7. \nAttempt any one part of the following: \n \n \n \n \n \na. \nDiscuss 2 phase commit (2PC) protocol and time stamp-based protocol with suitable \nexample. How the validation-based protocols differ from 2PC? \n10 \n5 \nb. \nWhat are multi version schemes of concurrency control? Describe with the help of an \nexample. Discuss the various Time stamping protocols for concurrency control also. \n10 \n5 \n \n"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-11-21T09:49:13.899Z",
+    "user": [
+      "@tusharshukla"
+    ],
+    "content_type": [
+      "documents",
+      "document"
+    ],
+    "object_id": "3",
+    "object_repr": "resume",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-11-21T09:49:21.355Z",
+    "user": [
+      "@tusharshukla"
+    ],
+    "content_type": [
+      "documents",
+      "document"
+    ],
+    "object_id": "2",
+    "object_repr": "resume",
+    "action_flag": 3,
+    "change_message": ""
+  }
+}
+]

@@ -1,0 +1,911 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask AI | EDIS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --navy: #14213d;
+            --background: #f5f7fb;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e5eaf1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button,
+        textarea {
+            font: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 250px;
+            background: var(--navy);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 42px;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-heading {
+            color: #8fa0bd;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 0 12px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .nav-group {
+            margin-bottom: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c6d0e1;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #263b61;
+            color: white;
+        }
+
+        .nav-links a.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 18px 12px 0;
+            color: #8fa0bd;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* Main */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 34px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-sources {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .answer-sources h3 {
+            margin-bottom: 14px;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        .source-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #ede9fe;
+            color: #6d28d9;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.15s;
+        }
+
+        .source-link:hover {
+            background: #ddd6fe;
+        }
+
+        .source-arrow {
+            font-size: 12px;
+        }
+
+        .btn,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #334155;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        /* Workspace */
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .panel-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .panel-help {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 16px 0 22px;
+        }
+
+        .document-icon {
+            width: 42px;
+            height: 42px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .document-details {
+            min-width: 0;
+        }
+
+        .document-details strong {
+            font-size: 13px;
+            display: block;
+            overflow-wrap: anywhere;
+        }
+
+        .document-details span {
+            font-size: 11px;
+            color: var(--muted);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .starter-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .starter-chip {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            color: #334155;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .starter-chip:hover {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: var(--primary-dark);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 105px;
+            padding: 13px 14px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .scope-note {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Answer */
+
+        .answer-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            background: #fcfdff;
+        }
+
+        .answer-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .answer-heading-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .answer-heading h3 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .ai-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .copy-btn {
+            background: #f1f5f9;
+            border: 1px solid #dce2ec;
+            color: #334155;
+            padding: 6px 11px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .copy-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .question-display {
+            background: #eff6ff;
+            border-radius: 8px;
+            padding: 13px;
+            margin-bottom: 17px;
+        }
+
+        .question-label {
+            color: #1d4ed8;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 13px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .answer-text {
+            font-size: 13.5px;
+            line-height: 1.8;
+            color: #334155;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            background: #fafbfd;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            color: var(--muted);
+            max-width: 440px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Chat History */
+
+        .history-btn {
+            background: #ede9fe;
+            color: #6d28d9;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: background 0.15s;
+        }
+
+        .history-btn:hover {
+            background: #ddd6fe;
+        }
+
+        .chat-history {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-history-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .chat-item {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 14px;
+        }
+
+        .chat-question {
+            background: #f3f4f6;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .chat-question strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+
+        .chat-answer {
+            background: #f5f3ff;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.65;
+            color: #1e293b;
+        }
+
+        .chat-answer strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #6d28d9;
+            margin-bottom: 4px;
+        }
+
+        .chat-item small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .history-empty {
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main {
+                padding: 22px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">EDI<span>S</span></div>
+
+            <div class="nav-group">
+                <p class="nav-heading">Workspace</p>
+
+                <nav class="nav-links">
+                    <a href="{% url 'home' %}">▦ &nbsp; Dashboard</a>
+                    <a href="{% url 'document_list' %}">▤ &nbsp; My Documents</a>
+                    <a href="{% url 'upload' %}">＋ &nbsp; Upload PDF</a>
+                </nav>
+            </div>
+
+            <div class="nav-group">
+                <p class="nav-heading">Search &amp; Intelligence</p>
+
+                <nav class="nav-links">
+                    <a href="{% url 'document_search' %}">⌕ &nbsp; Document Search</a>
+                    <a href="{% url 'pdf_content_search' %}">▧ &nbsp; PDF Content Search</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                Enterprise Document<br>
+                Intelligence System
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+                    <h1 class="page-title">Ask Your Document</h1>
+                    <p class="subtitle">
+                        Ask questions and get AI-generated answers from your PDF.
+                    </p>
+                </div>
+
+                <div class="topbar-actions">
+                    <a href="{% url 'view_document' document.id %}" class="btn-secondary">
+                        View PDF
+                    </a>
+
+                    <a href="{% url 'document_list' %}" class="btn-secondary">
+                        ← My Documents
+                    </a>
+                </div>
+
+            </header>
+
+            <!-- Document Information & Question Form -->
+            <section class="panel">
+
+                <h2 class="panel-title">Document Information</h2>
+
+                <p class="panel-help">
+                    The AI assistant will search only inside this selected document.
+                </p>
+
+                <div class="document-info">
+
+                    <div class="document-icon">▤</div>
+
+                    <div class="document-details">
+                        <strong>{{ document.title }}</strong>
+                        <span>Selected PDF document</span>
+                    </div>
+
+                </div>
+
+                <h2 class="panel-title">Ask a Question</h2>
+
+                <p class="panel-help">
+                    Enter a question about the contents of this PDF or pick a quick starter prompt.
+                </p>
+
+                <div class="starter-prompts" style="margin-top: 12px;">
+                    <button type="button" class="starter-chip" data-prompt="Summarize the key points in this document.">
+                        Summarize key points
+                    </button>
+                    <button type="button" class="starter-chip" data-prompt="What are the main conclusions or findings?">
+                        Main conclusions
+                    </button>
+                    <button type="button" class="starter-chip" data-prompt="List important dates, figures, or terms mentioned.">
+                        Key dates &amp; figures
+                    </button>
+                </div>
+
+                <form method="POST"
+                      action="{% url 'ask_document' document.id %}"
+                      id="askForm">
+
+                    {% csrf_token %}
+
+                    <label for="questionInput" class="field-label">
+                        Your Question
+                    </label>
+
+                    <textarea
+                        id="questionInput"
+                        name="question"
+                        placeholder="For example: What programming languages are mentioned in this document?"
+                        required>{{ question }}</textarea>
+
+                    <div class="form-footer">
+
+                        <span class="scope-note">
+                            ✦ Answers are generated using your document content.
+                        </span>
+
+                        <button type="submit" class="btn" id="askSubmitBtn">
+                            ✦ Ask AI
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Answer & Chat History Section -->
+            <section class="panel">
+
+                <div class="panel-header-row">
+                    <div>
+                        <h2 class="panel-title">AI Response</h2>
+                        <p class="panel-help">
+                            Your question and its document-based answer will appear here.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="historyBtn"
+                        class="history-btn"
+                        aria-expanded="false"
+                        aria-controls="chatHistory">
+                        🕘 Chat History ({{ chat_history|length }})
+                    </button>
+                </div>
+
+                {% if answer %}
+
+                    <div class="answer-card">
+
+                        <div class="answer-heading">
+                            <div class="answer-heading-left">
+                                <h3>AI Generated Answer</h3>
+                                <span class="ai-badge">AI RESPONSE</span>
+                            </div>
+
+                            <button type="button" id="copyAnswerBtn" class="copy-btn">
+                                Copy Answer
+                            </button>
+                        </div>
+
+                        <div class="question-display">
+                            <div class="question-label">Your Question</div>
+                            <div class="question-text">{{ question }}</div>
+                        </div>
+
+                        <div class="answer-text" id="answerText">{{ answer }}</div>
+
+                        {% if sources %}
+                        <div class="answer-sources">
+
+                            <h3>Sources from your PDF</h3>
+
+                            <div class="source-list">
+
+                                {% for source in sources %}
+
+                                <a
+                                    href="{% url 'view_document' document.id %}#page={{ source.page }}"
+                                    target="_blank"
+                                    class="source-link">
+
+                                    <span>📄</span>
+                                    View Page {{ source.page }}
+
+                                    <span class="source-arrow">↗</span>
+
+                                </a>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <h3>Ask Anything About Your PDF</h3>
+
+                        <p>
+                            Your AI-generated answer will appear here after you submit a question.
+                            Relevant source pages will also be displayed when available.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+                <!-- Chat History Section -->
+                <div class="chat-history" id="chatHistory" hidden>
+
+                    <h3 class="chat-history-title">Previous Conversations</h3>
+
+                    {% for chat in chat_history %}
+
+                        <div class="chat-item">
+
+                            <div class="chat-question">
+                                <strong>You</strong>
+                                <p>{{ chat.question }}</p>
+                            </div>
+
+                            <div class="chat-answer">
+                                <strong>AI Assistant</strong>
+                                <p>{{ chat.answer|linebreaksbr }}</p>
+                            </div>
+
+                            <small>
+                                {{ chat.created_at|date:"d M Y, h:i A" }}
+                            </small>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="history-empty">No previous conversations yet.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        (function () {
+            const askForm = document.getElementById('askForm');
+            const questionInput = document.getElementById('questionInput');
+            const askSubmitBtn = document.getElementById('askSubmitBtn');
+            const historyBtn = document.getElementById('historyBtn');
+            const chatHistory = document.getElementById('chatHistory');
+            const copyAnswerBtn = document.getElementById('copyAnswerBtn');
+            const answerText = document.getElementById('answerText');
+            const starterChips = Array.from(document.querySelectorAll('.starter-chip'));
+            const historyCount = {{ chat_history|length|default:0 }};
+
+            starterChips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    if (!questionInput) return;
+                    questionInput.value = chip.dataset.prompt || '';
+                    questionInput.focus();
+                });
+            });
+
+            if (copyAnswerBtn && answerText) {
+                copyAnswerBtn.addEventListener('click', async function () {
+                    const text = answerText.innerText.trim();
+                    if (!text) return;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        copyAnswerBtn.textContent = 'Copied!';
+                        setTimeout(function () {
+                            copyAnswerBtn.textContent = 'Copy Answer';
+                        }, 1600);
+                    } catch (e) {
+                        copyAnswerBtn.textContent = 'Copy Failed';
+                    }
+                });
+            }
+
+            if (historyBtn && chatHistory) {
+                historyBtn.addEventListener('click', function () {
+                    const isHidden = chatHistory.hasAttribute('hidden');
+                    if (isHidden) {
+                        chatHistory.removeAttribute('hidden');
+                        historyBtn.setAttribute('aria-expanded', 'true');
+                        historyBtn.textContent = '✖ Hide Chat History';
+                    } else {
+                        chatHistory.setAttribute('hidden', '');
+                        historyBtn.setAttribute('aria-expanded', 'false');
+                        historyBtn.textContent = `🕘 Chat History (${historyCount})`;
+                    }
+                });
+            }
+
+            if (askForm && askSubmitBtn) {
+                askForm.addEventListener('submit', function () {
+                    askSubmitBtn.disabled = true;
+                    askSubmitBtn.textContent = 'Searching Pages...';
+                });
+            }
+        })();
+    </script>
+    {% include 'documents/includes/universal_ai_floating.html' %}
+
+</body>
+</html>
