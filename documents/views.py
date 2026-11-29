@@ -3,6 +3,7 @@ It contains the view functions that handle requests and return responses for the
 
 import re
 from django.http import FileResponse, JsonResponse
+from django.contrib import messages
 from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
@@ -17,7 +18,11 @@ from .services import ( extract_and_save_pages,
                         create_document_chunks,
                         answer_document_question,
                         answer_universal_question)
-from .models import Document, DocumentPage, ChatHistory, UniversalChatHistory
+from .models import (Document,
+                    DocumentPage,
+                    ChatHistory,
+                    UniversalChatHistory,
+                    UniversalChatSession)
 from .forms import DocumentForm
 
 @login_required
@@ -737,79 +742,319 @@ def ask_document(request, document_id):
 
 
 
+
+
+
+
 @login_required
 def universal_ai(request):
-    """Answer questions across all PDFs belonging to the current user."""
+    """Handle separate Universal AI conversations for each user."""
 
     chat_history = UniversalChatHistory.objects.filter(
         user=request.user
-    )
+    ).order_by("-created_at", "-id")
 
-    if request.method == "POST":
-        question = request.POST.get("question", "").strip()
+    # -----------------------------------------------
+    # 1. Load history for the floating AI panel
+    # -----------------------------------------------
 
-        if question:
-            result = answer_universal_question(request.user, question)
+    if (
+        request.method == "GET"
+        and request.headers.get("X-Requested-With") == "XMLHttpRequest"
+        and request.GET.get("history") == "1"
+    ):
+        session_id = request.session.get(
+            "active_universal_chat_session_id"
+        )
 
-            answer = result.get("answer", "")
-            sources = result.get("sources", [])
+        chat_session = (
+            UniversalChatSession.objects.filter(
+                id=session_id,
+                user=request.user
+            ).first()
+            if session_id
+            else None
+        )
 
-            # Save conversation history
-            UniversalChatHistory.objects.create(
-                user=request.user,
-                question=question,
-                answer=answer,
-                sources=sources,
-            )
-            # Return JSON for the floating AI panel
-            if request.headers.get("X-Requested-With") == "XMLHttpRequest":
-                return JsonResponse({
-                    "answer": answer,
-                    "sources": sources,
-                })
+        messages = (
+            chat_session.messages.order_by("created_at", "id")
+            if chat_session
+            else UniversalChatHistory.objects.none()
+        )
 
-            # Preserve existing full-page functionality
-            request.session["latest_universal_ai"] = {
-                "question": question,
-                "answer": answer,
-                "sources": sources,
-            }
+        return JsonResponse({
+            "session_id": chat_session.id if chat_session else None,
+            "history": [
+                {
+                    "chat_id": chat.id,
+                    "question": chat.question,
+                    "answer": chat.answer,
+                    "sources": chat.sources,
+                }
+                for chat in messages
+            ],
+        })
 
-            return redirect("universal_ai")
+    # -----------------------------------------------
+    # 2. Start a new conversation
+    # -----------------------------------------------
 
-        # Empty question
-        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
-            return JsonResponse({
-                "error": "Please enter a question."
-            }, status=400)
+    if request.method == "GET" and request.GET.get("new_chat") == "1":
+
+        request.session.pop(
+            "active_universal_chat_session_id",
+            None
+        )
 
         return redirect("universal_ai")
 
-    latest_turn = request.session.pop("latest_universal_ai", None)
+    # -----------------------------------------------
+    # 3. Handle a new question
+    # -----------------------------------------------
 
-    if not latest_turn:
-        latest_chat = chat_history.last()
+    if request.method == "POST":
 
-        if latest_chat:
-            latest_turn = {
-                "question": latest_chat.question,
-                "answer": latest_chat.answer,
-                "sources": latest_chat.sources,
-            }
+        question = request.POST.get("question", "").strip()
+
+        if not question:
+
+            if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+                return JsonResponse(
+                    {"error": "Please enter a question."},
+                    status=400
+                )
+
+            return redirect("universal_ai")
+
+        session_id = request.session.get(
+            "active_universal_chat_session_id"
+        )
+
+        chat_session = (
+            UniversalChatSession.objects.filter(
+                id=session_id,
+                user=request.user
+            ).first()
+            if session_id
+            else None
+        )
+
+        # Create a new session if no active session exists
+        if not chat_session:
+
+            chat_session = UniversalChatSession.objects.create(
+                user=request.user,
+                title=question[:200],
+            )
+
+            request.session["active_universal_chat_session_id"] = (
+                chat_session.id
+            )
+
+        # Generate the AI answer using existing RAG function
+        result = answer_universal_question(
+            request.user,
+            question
+        )
+
+        answer = result.get("answer", "")
+        sources = result.get("sources", [])
+
+        # Save question and answer in the selected session
+        chat = UniversalChatHistory.objects.create(
+            user=request.user,
+            session=chat_session,
+            question=question,
+            answer=answer,
+            sources=sources,
+        )
+
+        # Update the session's last activity time
+        chat_session.save()
+
+        # Return response to floating panel
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+
+            return JsonResponse({
+                "chat_id": chat.id,
+                "session_id": chat_session.id,
+                "question": question,
+                "answer": answer,
+                "sources": sources,
+            })
+
+        return redirect("universal_ai")
+
+    # -----------------------------------------------
+    # 4. Select a conversation from chat history
+    # -----------------------------------------------
+
+    requested_session_id = request.GET.get("session_id")
+
+    if requested_session_id:
+
+        if requested_session_id.isdigit():
+
+            selected_session = UniversalChatSession.objects.filter(
+                id=int(requested_session_id),
+                user=request.user
+            ).first()
+
+            if selected_session:
+
+                request.session["active_universal_chat_session_id"] = (
+                    selected_session.id
+                )
+
+            else:
+
+                request.session.pop(
+                    "active_universal_chat_session_id",
+                    None
+                )
+
+        else:
+
+            request.session.pop(
+                "active_universal_chat_session_id",
+                None
+            )
+
+    # -----------------------------------------------
+    # 5. Select a conversation from a source link
+    # -----------------------------------------------
+
+    requested_chat_id = request.GET.get("chat_id")
+    selected_chat = None
+
+    if requested_chat_id:
+
+        if requested_chat_id.isdigit():
+
+            selected_chat = (
+                chat_history.filter(
+                    id=int(requested_chat_id)
+                )
+                .select_related("session")
+                .first()
+            )
+
+        if selected_chat and selected_chat.session_id:
+
+            request.session["active_universal_chat_session_id"] = (
+                selected_chat.session_id
+            )
+
+        else:
+
+            request.session.pop(
+                "active_universal_chat_session_id",
+                None
+            )
+
+    # -----------------------------------------------
+    # 6. Get the currently active conversation
+    # -----------------------------------------------
+
+    session_id = request.session.get(
+        "active_universal_chat_session_id"
+    )
+
+    chat_session = (
+        UniversalChatSession.objects.filter(
+            id=session_id,
+            user=request.user
+        ).first()
+        if session_id
+        else None
+    )
+
+    session_messages = (
+        chat_session.messages.order_by("created_at", "id")
+        if chat_session
+        else UniversalChatHistory.objects.none()
+    )
+
+    # -----------------------------------------------
+    # 7. Get the latest turn
+    # -----------------------------------------------
+
+    latest_turn = None
+
+    if selected_chat:
+
+        latest_turn = {
+            "chat_id": selected_chat.id,
+            "question": selected_chat.question,
+            "answer": selected_chat.answer,
+            "sources": selected_chat.sources,
+        }
+
+    elif session_messages.exists():
+
+        latest_chat = session_messages.last()
+
+        latest_turn = {
+            "chat_id": latest_chat.id,
+            "question": latest_chat.question,
+            "answer": latest_chat.answer,
+            "sources": latest_chat.sources,
+        }
 
     latest_turn = latest_turn or {}
 
-    chat_history = UniversalChatHistory.objects.filter(
+    # -----------------------------------------------
+    # 8. Get all conversations belonging to the user
+    # -----------------------------------------------
+
+    chat_sessions = UniversalChatSession.objects.filter(
         user=request.user
+    ).prefetch_related("messages")
+
+    # Older messages created before session support
+    legacy_chat_history = chat_history.filter(
+        session__isnull=True
     )
+
+    # -----------------------------------------------
+    # 9. Render the Universal AI page
+    # -----------------------------------------------
 
     return render(
         request,
         "documents/universal_ai.html",
         {
+            "chat_id": latest_turn.get("chat_id"),
             "question": latest_turn.get("question", ""),
             "answer": latest_turn.get("answer"),
             "sources": latest_turn.get("sources", []),
+
             "chat_history": chat_history,
+            "chat_sessions": chat_sessions,
+            "chat_session": chat_session,
+            "session_messages": session_messages,
+            "legacy_chat_history": legacy_chat_history,
         },
     )
+
+
+@login_required
+@require_POST
+def delete_universal_chat(request, session_id):
+    chat_session = get_object_or_404(
+        UniversalChatSession,
+        id=session_id,
+        user=request.user
+    )
+
+    chat_session.delete()
+
+    if request.session.get("active_universal_chat_session_id") == session_id:
+        request.session.pop(
+            "active_universal_chat_session_id",
+            None
+        )
+
+    messages.success(request, "Conversation deleted successfully.")
+
+    return redirect("universal_ai")

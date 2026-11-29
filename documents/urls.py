@@ -14,5 +14,6 @@ urlpatterns = [
     path('documents/bulk-document-delete/', views.bulk_document_delete, name='bulk_document_delete'),
     path('documents/<int:document_id>/ask/', views.ask_document, name='ask_document'),
     path('universal-ai/', views.universal_ai, name='universal_ai'),
+    path('universal-ai/delete/<int:session_id>/', views.delete_universal_chat, name='delete_universal_chat'),
 
 ]

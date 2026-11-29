@@ -20,7 +20,7 @@
         user-select: none;
         -webkit-tap-highlight-color: transparent;
         transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                    box-shadow 0.2s ease;
+            box-shadow 0.2s ease;
         animation: aiGlow 2.6s ease-in-out infinite;
     }
 
@@ -42,8 +42,15 @@
     }
 
     @keyframes aiGlow {
-        0%, 100% { box-shadow: 0 6px 22px rgba(79, 70, 229, 0.30); }
-        50% { box-shadow: 0 8px 30px rgba(124, 58, 237, 0.65); }
+
+        0%,
+        100% {
+            box-shadow: 0 6px 22px rgba(79, 70, 229, 0.30);
+        }
+
+        50% {
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.65);
+        }
     }
 
     .universal-ai-panel {
@@ -104,14 +111,37 @@
         text-decoration: none;
         font-size: 11px;
         font-weight: 600;
-        padding: 5px 9px;
+        padding: 6px 9px;
         border-radius: 6px;
         background: rgba(255, 255, 255, 0.14);
+        white-space: nowrap;
         transition: background 0.15s;
     }
 
     .universal-ai-expand:hover {
         background: rgba(255, 255, 255, 0.24);
+    }
+
+    .universal-ai-new-chat {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        padding: 6px 9px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s, opacity 0.15s;
+    }
+
+    .universal-ai-new-chat:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .universal-ai-new-chat:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
     }
 
     .universal-ai-close {
@@ -210,6 +240,19 @@
         background: #ddd6fe;
     }
 
+    .universal-ai-chat-link {
+        display: inline-block;
+        margin-top: 8px;
+        text-decoration: none;
+        color: #2563eb;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .universal-ai-chat-link:hover {
+        text-decoration: underline;
+    }
+
     .universal-ai-input-area {
         padding: 12px;
         border-top: 1px solid #e5eaf1;
@@ -288,11 +331,8 @@
     }
 </style>
 
-<div class="universal-ai-panel"
-     id="universalAiPanel"
-     role="dialog"
-     aria-label="Universal AI Assistant"
-     aria-hidden="true">
+<div class="universal-ai-panel" id="universalAiPanel" role="dialog" aria-label="Universal AI Assistant"
+    aria-hidden="true">
 
     <div class="universal-ai-header">
         <div>
@@ -301,22 +341,20 @@
         </div>
 
         <div class="universal-ai-header-actions">
-            <a href="{% url 'universal_ai' %}"
-               class="universal-ai-expand"
-               title="Open full Universal AI page">
+            <a href="{% url 'universal_ai' %}" class="universal-ai-expand" title="Open full Universal AI page">
                 Full View ↗
             </a>
-            <button type="button"
-                    class="universal-ai-close"
-                    id="universalAiClose"
-                    aria-label="Close Universal AI">
+            <button type="button" class="universal-ai-new-chat" id="universalAiNewChat">
+                + New Chat
+            </button>
+            <button type="button" class="universal-ai-close" id="universalAiClose" aria-label="Close Universal AI">
                 ×
             </button>
         </div>
     </div>
 
     <div class="universal-ai-messages" id="universalAiMessages">
-        <div class="universal-ai-welcome">
+        <div class="universal-ai-welcome" id="universalAiWelcome">
             <strong>Hello!</strong><br>
             Ask anything about your uploaded PDF documents.
             I'll search across your entire document library.
@@ -324,21 +362,12 @@
     </div>
 
     <div class="universal-ai-input-area">
-        <form class="universal-ai-form"
-              id="universalAiForm"
-              method="POST"
-              action="{% url 'universal_ai' %}">
+        <form class="universal-ai-form" id="universalAiForm" method="POST" action="{% url 'universal_ai' %}">
             {% csrf_token %}
-            <textarea
-                id="universalAiQuestion"
-                name="question"
-                placeholder="Ask about your documents..."
+            <textarea id="universalAiQuestion" name="question" placeholder="Ask about your documents..."
                 required></textarea>
 
-            <button type="submit"
-                    class="universal-ai-send"
-                    id="universalAiSend"
-                    aria-label="Send question">
+            <button type="submit" class="universal-ai-send" id="universalAiSend" aria-label="Send question">
                 ➤
             </button>
         </form>
@@ -346,177 +375,259 @@
 
 </div>
 
-<button type="button"
-        class="universal-ai-float"
-        id="universalAiToggle"
-        aria-label="Open Universal AI"
-        aria-expanded="false"
-        aria-controls="universalAiPanel">
+<button type="button" class="universal-ai-float" id="universalAiToggle" aria-label="Open Universal AI"
+    aria-expanded="false" aria-controls="universalAiPanel">
     <span aria-hidden="true">✦</span>
 </button>
 
 <script>
-(function () {
-    const toggle = document.getElementById("universalAiToggle");
-    const panel = document.getElementById("universalAiPanel");
-    const closeBtn = document.getElementById("universalAiClose");
-    const form = document.getElementById("universalAiForm");
-    const questionInput = document.getElementById("universalAiQuestion");
-    const sendBtn = document.getElementById("universalAiSend");
-    const messagesEl = document.getElementById("universalAiMessages");
+    (function () {
+        const toggle = document.getElementById("universalAiToggle");
+        const panel = document.getElementById("universalAiPanel");
+        const closeBtn = document.getElementById("universalAiClose");
+        const newChatBtn = document.getElementById("universalAiNewChat");
+        const form = document.getElementById("universalAiForm");
+        const questionInput = document.getElementById("universalAiQuestion");
+        const sendBtn = document.getElementById("universalAiSend");
+        const messagesEl = document.getElementById("universalAiMessages");
 
-    if (!toggle || !panel || !closeBtn || !form || !questionInput || !sendBtn || !messagesEl) {
-        return;
-    }
-
-    const fullPageUrl = form.getAttribute("action") || "/universal-ai/";
-
-    function getCsrfToken() {
-        const inputToken = form.querySelector('input[name="csrfmiddlewaretoken"]');
-        if (inputToken && inputToken.value) {
-            return inputToken.value;
+        if (!toggle || !panel || !closeBtn || !newChatBtn || !form || !questionInput || !sendBtn || !messagesEl) {
+            return;
         }
-        const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
-        return match ? decodeURIComponent(match[1]) : "";
-    }
 
-    function setPanelOpen(isOpen) {
-        panel.classList.toggle("open", isOpen);
-        panel.setAttribute("aria-hidden", String(!isOpen));
-        toggle.setAttribute("aria-expanded", String(isOpen));
-        if (isOpen) {
-            setTimeout(function () {
-                questionInput.focus();
-            }, 50);
+        const fullPageUrl = form.getAttribute("action") || "/universal-ai/";
+        let historyLoaded = false;
+
+        function getCsrfToken() {
+            const inputToken = form.querySelector('input[name="csrfmiddlewaretoken"]');
+            if (inputToken && inputToken.value) {
+                return inputToken.value;
+            }
+            const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
+            return match ? decodeURIComponent(match[1]) : "";
         }
-    }
 
-    function appendMessage(role, text, options) {
-        const opts = options || {};
-        const bubble = document.createElement("div");
-        bubble.className = "universal-ai-msg " + role + (opts.loading ? " loading" : "");
-        bubble.textContent = text;
-
-        if (Array.isArray(opts.sources) && opts.sources.length > 0) {
-            const sourcesWrap = document.createElement("div");
-            sourcesWrap.className = "universal-ai-sources";
-
-            opts.sources.forEach(function (src) {
-                if (!src || !src.document_id) return;
-                const link = document.createElement("a");
-                const pageHash = src.page ? "#page=" + encodeURIComponent(src.page) : "";
-                link.href = "/documents/" + encodeURIComponent(src.document_id) + "/view/" + pageHash;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.className = "universal-ai-source-chip";
-                const docLabel = src.document_title || src.document || "PDF";
-                link.textContent = "📄 " + docLabel + (src.page ? " · p." + src.page : "");
-                sourcesWrap.appendChild(link);
-            });
-
-            if (sourcesWrap.childNodes.length > 0) {
-                bubble.appendChild(sourcesWrap);
+        function setPanelOpen(isOpen) {
+            panel.classList.toggle("open", isOpen);
+            panel.setAttribute("aria-hidden", String(!isOpen));
+            toggle.setAttribute("aria-expanded", String(isOpen));
+            if (isOpen) {
+                setTimeout(function () {
+                    questionInput.focus();
+                }, 50);
             }
         }
 
-        if (opts.fallbackUrl) {
-            const fallbackLink = document.createElement("a");
-            fallbackLink.href = opts.fallbackUrl;
-            fallbackLink.className = "universal-ai-source-chip";
-            fallbackLink.style.marginTop = "8px";
-            fallbackLink.style.display = "inline-block";
-            fallbackLink.textContent = "Open Full Universal AI Page ↗";
-            bubble.appendChild(document.createElement("br"));
-            bubble.appendChild(fallbackLink);
+        function appendMessage(role, text, options) {
+            const opts = options || {};
+            const bubble = document.createElement("div");
+            bubble.className = "universal-ai-msg " + role + (opts.loading ? " loading" : "");
+            bubble.textContent = text;
+
+            if (Array.isArray(opts.sources) && opts.sources.length > 0) {
+                const sourcesWrap = document.createElement("div");
+                sourcesWrap.className = "universal-ai-sources";
+
+                opts.sources.forEach(function (src) {
+                    if (!src || !src.document_id) return;
+                    const sourceLink = document.createElement("a");
+
+                    sourceLink.href = opts.chatId
+                        ? fullPageUrl + "?chat_id=" + encodeURIComponent(opts.chatId)
+                        : fullPageUrl;
+
+                    sourceLink.target = "_blank";
+                    sourceLink.rel = "noopener noreferrer";
+                    sourceLink.className = "universal-ai-source-chip";
+                    const docLabel = src.document_title || src.document || "PDF";
+                    sourceLink.textContent = "📄 " + docLabel + (src.page ? " · p." + src.page : "");
+                    sourcesWrap.appendChild(sourceLink);
+                });
+
+                if (sourcesWrap.childNodes.length > 0) {
+                    bubble.appendChild(sourcesWrap);
+                }
+            }
+
+            const chatId = opts.chatId;
+            if (role === "assistant" && !opts.loading && (chatId || opts.fallbackUrl)) {
+                const link = document.createElement("a");
+                link.href = chatId
+                    ? fullPageUrl + "?chat_id=" + encodeURIComponent(chatId)
+                    : opts.fallbackUrl;
+                link.className = "universal-ai-chat-link";
+                link.textContent = chatId ? "Open saved chat in Universal AI ↗" : "Open Full Universal AI Page ↗";
+                bubble.appendChild(link);
+            }
+
+            messagesEl.appendChild(bubble);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+            return bubble;
         }
 
-        messagesEl.appendChild(bubble);
-        messagesEl.scrollTop = messagesEl.scrollHeight;
-        return bubble;
-    }
+        async function loadChatHistory() {
+            if (historyLoaded) return;
 
-    toggle.addEventListener("click", function () {
-        setPanelOpen(!panel.classList.contains("open"));
-    });
+            const sep = fullPageUrl.includes("?") ? "&" : "?";
 
-    closeBtn.addEventListener("click", function () {
-        setPanelOpen(false);
-        toggle.focus();
-    });
+            try {
+                const response = await fetch(fullPageUrl + sep + "history=1", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "Accept": "application/json"
+                    }
+                });
 
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && panel.classList.contains("open")) {
+                if (!response.ok) {
+                    throw new Error("Could not load chat history.");
+                }
+
+                const data = await response.json();
+                const historyItems = Array.isArray(data.history) ? data.history : [];
+
+                if (historyItems.length > 0) {
+                    messagesEl.innerHTML = "";
+                    historyItems.forEach(function (chat) {
+                        appendMessage("user", chat.question);
+                        appendMessage("assistant", chat.answer, {
+                            sources: chat.sources || [],
+                            chatId: chat.chat_id || chat.id || null
+                        });
+                    });
+                }
+
+                historyLoaded = true;
+            } catch (error) {
+                console.error("Universal AI history loading failed:", error);
+            }
+        }
+
+        toggle.addEventListener("click", function () {
+            const isOpening = !panel.classList.contains("open");
+            setPanelOpen(isOpening);
+            if (isOpening) {
+                loadChatHistory();
+            }
+        });
+
+        closeBtn.addEventListener("click", function () {
             setPanelOpen(false);
             toggle.focus();
-        }
-    });
+        });
 
-    questionInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter" && !event.shiftKey) {
-            event.preventDefault();
-            if (questionInput.value.trim()) {
-                form.requestSubmit ? form.requestSubmit() : form.submit();
-            }
-        }
-    });
+        newChatBtn.addEventListener("click", async function () {
+            newChatBtn.disabled = true;
 
-    form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        const question = questionInput.value.trim();
-        if (!question) return;
+            try {
+                const sep = fullPageUrl.includes("?") ? "&" : "?";
 
-        appendMessage("user", question);
-        questionInput.value = "";
-        questionInput.focus();
-
-        sendBtn.disabled = true;
-        const pendingBubble = appendMessage("assistant", "Searching across your PDFs...", { loading: true });
-
-        try {
-            const body = new URLSearchParams();
-            body.append("question", question);
-
-            const response = await fetch(fullPageUrl, {
-                method: "POST",
-                credentials: "same-origin",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-                    "X-CSRFToken": getCsrfToken(),
-                    "X-Requested-With": "XMLHttpRequest",
-                    "Accept": "application/json, text/html;q=0.9"
-                },
-                body: body.toString()
-            });
-
-            const contentType = (response.headers.get("content-type") || "").toLowerCase();
-            pendingBubble.remove();
-
-            if (contentType.includes("application/json")) {
-                const data = await response.json();
-                if (!response.ok) {
-                    appendMessage("assistant", data.error || "Could not complete your request.");
-                    return;
-                }
-                appendMessage("assistant", data.answer || "No answer returned.", {
-                    sources: data.sources || []
+                const response = await fetch(fullPageUrl + sep + "new_chat=1", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
                 });
-            } else {
+
+                if (!response.ok) {
+                    throw new Error("Could not start a new chat.");
+                }
+
+                messagesEl.innerHTML = "";
+
+                const welcome = document.createElement("div");
+                welcome.className = "universal-ai-welcome";
+                welcome.textContent = "New chat started! Ask anything about your uploaded PDF documents.";
+
+                messagesEl.appendChild(welcome);
+
+                historyLoaded = true;
+                questionInput.value = "";
+                questionInput.focus();
+            } catch (error) {
+                console.error("Could not start a new chat:", error);
+                appendMessage("assistant", "Could not start a new chat. Please try again.");
+            } finally {
+                newChatBtn.disabled = false;
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && panel.classList.contains("open")) {
+                setPanelOpen(false);
+                toggle.focus();
+            }
+        });
+
+        questionInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                if (questionInput.value.trim()) {
+                    form.requestSubmit ? form.requestSubmit() : form.submit();
+                }
+            }
+        });
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const question = questionInput.value.trim();
+            if (!question) return;
+
+            appendMessage("user", question);
+            questionInput.value = "";
+            questionInput.focus();
+
+            sendBtn.disabled = true;
+            const pendingBubble = appendMessage("assistant", "Searching across your PDFs...", { loading: true });
+
+            try {
+                const body = new URLSearchParams();
+                body.append("question", question);
+
+                const response = await fetch(fullPageUrl, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                        "X-CSRFToken": getCsrfToken(),
+                        "X-Requested-With": "XMLHttpRequest",
+                        "Accept": "application/json, text/html;q=0.9"
+                    },
+                    body: body.toString()
+                });
+
+                const contentType = (response.headers.get("content-type") || "").toLowerCase();
+                pendingBubble.remove();
+
+                if (contentType.includes("application/json")) {
+                    const data = await response.json();
+                    if (!response.ok) {
+                        appendMessage("assistant", data.error || "Could not complete your request.");
+                        return;
+                    }
+                    appendMessage("assistant", data.answer || "No answer returned.", {
+                        sources: data.sources || [],
+                        chatId: data.chat_id || data.id || null
+                    });
+                } else {
+                    appendMessage(
+                        "assistant",
+                        "Your question was received. View the full conversation and sources in Universal AI:",
+                        { fallbackUrl: fullPageUrl }
+                    );
+                }
+            } catch (err) {
+                pendingBubble.remove();
                 appendMessage(
                     "assistant",
-                    "Your question was received. View the full conversation and sources in Universal AI:",
+                    "Network error while querying Universal AI. You can also ask directly on the full page:",
                     { fallbackUrl: fullPageUrl }
                 );
+            } finally {
+                sendBtn.disabled = false;
             }
-        } catch (err) {
-            pendingBubble.remove();
-            appendMessage(
-                "assistant",
-                "Network error while querying Universal AI. You can also ask directly on the full page:",
-                { fallbackUrl: fullPageUrl }
-            );
-        } finally {
-            sendBtn.disabled = false;
-        }
-    });
-})();
+        });
+    })();
 </script>
