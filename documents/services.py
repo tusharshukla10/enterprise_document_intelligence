@@ -17,14 +17,19 @@ logger = logging.getLogger(__name__)
 
 
 
+
 def extract_and_save_pages(document):
 
     # Check whether a PDF file is attached
     if not document.file:
         raise ValueError("This document has no PDF file.")
 
-    # Open the PDF and extract text from every page
-    with pymupdf.open(document.file.path) as pdf:
+    # Read the PDF through Django's storage system
+    with document.file.open("rb") as pdf_file:
+        pdf_data = pdf_file.read()
+
+    # Open the PDF from memory and extract text from every page
+    with pymupdf.open(stream=pdf_data, filetype="pdf") as pdf:
 
         pages_data = []
 
@@ -50,6 +55,7 @@ def extract_and_save_pages(document):
         DocumentPage.objects.bulk_create(pages_data)
 
     return len(pages_data)
+
 
 
 def create_document_chunks(document):
