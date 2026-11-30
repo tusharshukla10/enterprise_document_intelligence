@@ -2,6 +2,7 @@
 It contains the view functions that handle requests and return responses for the documents app."""
 
 import re
+import json
 from django.http import FileResponse, JsonResponse
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, render, redirect
@@ -10,7 +11,7 @@ from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
 from django.db.models.functions import Lower
 from django.contrib.postgres.search import SearchVector, SearchQuery, SearchRank
-from django.db.models import Case, When, Value, IntegerField, Q
+from django.db.models import Case, When, Value, IntegerField, Q, Count
 from django.utils import timezone
 from django.utils.dateparse import parse_date
 from django.utils.html import format_html
@@ -1041,6 +1042,8 @@ def universal_ai(request):
 @login_required
 @require_POST
 def delete_universal_chat(request, session_id):
+
+
     chat_session = get_object_or_404(
         UniversalChatSession,
         id=session_id,
@@ -1058,3 +1061,83 @@ def delete_universal_chat(request, session_id):
     messages.success(request, "Conversation deleted successfully.")
 
     return redirect("universal_ai")
+
+
+@login_required
+@require_POST
+def edit_universal_chat(request, session_id):
+    chat_session = get_object_or_404(
+        UniversalChatSession,
+        id=session_id,
+        user=request.user
+    )
+
+    try:
+        data = json.loads(request.body)
+        new_title = data.get("title", "").strip()
+
+    except json.JSONDecodeError:
+        return JsonResponse(
+            {"error": "Invalid JSON"},
+            status=400
+        )
+
+    if not new_title:
+        return JsonResponse(
+            {"error": "Title cannot be empty"},
+            status=400
+        )
+
+    chat_session.title = new_title[:200]
+    chat_session.save(update_fields=["title"])
+
+    return JsonResponse({
+        "id": chat_session.id,
+        "title": chat_session.title
+    })
+
+
+@login_required
+def search_universal_ai_chat(request):
+    
+    search_query = request.GET.get("q", "").strip()
+
+    sessions = (
+        UniversalChatSession.objects
+        .filter(user=request.user)
+        .annotate(message_count=Count("messages"))
+    )
+
+    if search_query:
+        sessions = sessions.filter(
+            Q(title__icontains=search_query)
+            | Q(messages__question__icontains=search_query)
+            | Q(messages__answer__icontains=search_query)
+        ).distinct()
+
+    sessions = sessions.order_by("-updated_at")
+
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        results = [
+            {
+                "id": session.id,
+                "title": session.title,
+                "message_count": session.message_count,
+                "updated_at": session.updated_at.strftime("%d %b %Y, %I:%M %p"),
+            }
+            for session in sessions[:30]
+        ]
+
+        return JsonResponse({
+            "results": results,
+            "query": search_query
+        })
+
+    return render(
+        request,
+        "documents/universal_ai.html",
+        {
+            "chat_sessions": sessions,
+            "search_query": search_query,
+        },
+    )

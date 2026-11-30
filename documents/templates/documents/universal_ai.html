@@ -4,206 +4,361 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universal AI — Enterprise Document Intelligence System</title>
+
+    <title>Universal AI | EDIS</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg-app: #f8fafc;
-            --bg-surface: #ffffff;
-            --bg-subtle: #f1f5f9;
-            --border-hairline: #e5eaf1;
-            --text-primary: #172033;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --brand-navy: #14213d;
-            --brand-blue: #2563eb;
-            --brand-blue-hover: #1d4ed8;
-            --brand-violet: #6d28d9;
-            --brand-violet-soft: #ede9fe;
+            --app-bg: #f5f7fb;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --surface-hover: #f1f5f9;
+            --border: #e6eaf0;
+
+            --navy: #111c35;
+            --navy-light: #1d2b4a;
+            --blue: #3867e8;
+            --blue-hover: #2854cf;
+            --blue-soft: #edf2ff;
+
+            --violet: #7254d6;
+            --violet-soft: #f1edff;
+
+            --text: #172033;
+            --text-secondary: #526078;
+            --muted: #8792a5;
+
+            --danger: #dc4545;
+            --danger-soft: #fff1f1;
+
+            --shadow-sm: 0 2px 8px rgba(20, 35, 65, 0.04);
+            --shadow-md: 0 10px 30px rgba(20, 35, 65, 0.08);
         }
 
-        *, *::before, *::after {
+        * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            font-family: 'Inter', Arial, sans-serif;
-            background: var(--bg-app);
-            color: var(--text-primary);
             height: 100vh;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            background: var(--app-bg);
+            color: var(--text);
+            font-family: 'Inter', Arial, sans-serif;
         }
 
+        button, input, textarea {
+            font: inherit;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* =========================
+           TOP NAVIGATION
+        ========================= */
+
         .topbar {
-            height: 58px;
-            background: var(--brand-navy);
-            color: #ffffff;
-            padding: 0 20px;
+            height: 64px;
+            padding: 0 26px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            gap: 18px;
             flex-shrink: 0;
+            color: #fff;
+            background: var(--navy);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            z-index: 20;
+        }
+
+        .topbar-left,
+        .topbar-nav,
+        .brand-badge {
+            display: flex;
+            align-items: center;
         }
 
         .topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            gap: 15px;
             min-width: 0;
         }
 
-        .sidebar-toggle-btn {
-            display: none;
-            background: rgba(255,255,255,0.1);
-            color: #ffffff;
-            border: 1px solid rgba(255,255,255,0.18);
-            border-radius: 8px;
-            padding: 7px 10px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
         .brand-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            gap: 10px;
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: -0.3px;
             white-space: nowrap;
         }
 
-        .brand-spark {
-            color: #a78bfa;
-            font-size: 17px;
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            color: white;
+            font-size: 19px;
+            background: linear-gradient(135deg, #7658e9, #3c72ec);
+            box-shadow: 0 4px 12px rgba(91, 92, 220, 0.3);
+        }
+
+        .brand-subtitle {
+            margin-left: 2px;
+            color: #9eabc2;
+            font-size: 11px;
+            font-weight: 500;
         }
 
         .active-session-pill {
-            font-size: 12px;
-            color: #cbd5e1;
-            background: rgba(255,255,255,0.08);
-            padding: 5px 11px;
-            border-radius: 999px;
-            white-space: nowrap;
+            max-width: 300px;
+            padding: 7px 12px;
             overflow: hidden;
+            color: #d5def0;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 8px;
+            font-size: 11.5px;
             text-overflow: ellipsis;
-            max-width: 340px;
+            white-space: nowrap;
         }
 
         .topbar-nav {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-shrink: 0;
         }
 
         .nav-link {
-            color: #e2e8f0;
-            text-decoration: none;
-            font-size: 12.5px;
-            font-weight: 500;
-            padding: 7px 12px;
+            padding: 9px 12px;
             border-radius: 8px;
-            transition: background 0.15s ease, color 0.15s ease;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.18s ease;
         }
 
         .nav-link:hover {
-            background: rgba(255,255,255,0.1);
-            color: #ffffff;
+            color: #fff;
+            background: rgba(255,255,255,0.09);
         }
 
         .nav-link.primary-pill {
-            background: var(--brand-blue);
-            color: #ffffff;
-            font-weight: 600;
+            color: #fff;
+            background: var(--blue);
         }
 
         .nav-link.primary-pill:hover {
-            background: var(--brand-blue-hover);
+            background: var(--blue-hover);
         }
+
+        .sidebar-toggle-btn {
+            display: none;
+            padding: 8px 11px;
+            color: white;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* =========================
+           MAIN WORKSPACE
+        ========================= */
 
         .workspace {
-            flex: 1;
-            display: flex;
-            min-height: 0;
             position: relative;
+            display: flex;
+            flex: 1;
+            min-height: 0;
         }
 
+        /* =========================
+           CONVERSATION SIDEBAR
+        ========================= */
+
         .history-sidebar {
-            width: 320px;
-            background: var(--bg-surface);
-            border-right: 1px solid var(--border-hairline);
+            width: 305px;
+            min-width: 305px;
             display: flex;
             flex-direction: column;
-            flex-shrink: 0;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            z-index: 10;
         }
 
         .sidebar-top {
-            padding: 14px;
-            border-bottom: 1px solid var(--border-hairline);
+            min-height: 67px;
+            padding: 15px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            border-bottom: 1px solid var(--border);
         }
 
         .sidebar-heading {
-            font-size: 12px;
+            color: var(--text);
+            font-size: 13px;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
+            letter-spacing: -0.2px;
+        }
+
+        .sidebar-heading small {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 500;
         }
 
         .new-chat-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            text-decoration: none;
-            background: var(--brand-blue);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 8px 12px;
+            padding: 8px 11px;
+            color: white;
+            background: var(--blue);
             border-radius: 8px;
-            transition: background 0.15s ease;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.18s ease;
         }
 
         .new-chat-btn:hover {
-            background: var(--brand-blue-hover);
+            background: var(--blue-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Search */
+
+        .sidebar-search-box {
+            padding: 13px 13px 12px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-search-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            transition: 0.18s ease;
+        }
+
+        .sidebar-search-field:focus-within {
+            background: white;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(56,103,232,0.09);
+        }
+
+        .sidebar-search-icon {
+            padding-left: 11px;
+            display: inline-flex;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .sidebar-search-input {
+            width: 100%;
+            padding: 10px 32px 10px 9px;
+            color: var(--text);
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 11.5px;
+        }
+
+        .sidebar-search-input::placeholder {
+            color: #9aa4b5;
+        }
+
+        .sidebar-search-clear {
+            position: absolute;
+            right: 7px;
+            width: 21px;
+            height: 21px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            background: #e8edf5;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .sidebar-search-clear.visible {
+            display: inline-flex;
+        }
+
+        .sidebar-search-clear:hover {
+            background: #dce3ef;
+        }
+
+        .sidebar-search-status {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .sidebar-search-status.visible {
+            display: flex;
         }
 
         .history-list {
             flex: 1;
-            overflow-y: auto;
+            min-height: 0;
             padding: 12px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
+            overflow-y: auto;
+        }
+
+        .history-list::-webkit-scrollbar,
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .history-list::-webkit-scrollbar-thumb,
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #dce2ec;
+            border-radius: 20px;
         }
 
         .history-section-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
+            padding: 10px 5px 4px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 8px 4px 4px;
         }
 
         .history-item-wrapper {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 5px;
         }
 
         .history-item-wrapper .history-item {
@@ -213,92 +368,92 @@
 
         .history-item {
             display: block;
+            padding: 11px 11px;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 9px;
             text-decoration: none;
-            background: var(--bg-app);
-            border: 1px solid var(--border-hairline);
-            border-radius: 10px;
-            padding: 10px 12px;
-            color: var(--text-primary);
-            transition: background 0.15s ease, border-color 0.15s ease;
+            transition: 0.16s ease;
         }
 
         .history-item:hover {
-            background: var(--bg-subtle);
-            border-color: #cbd5e1;
+            background: var(--surface-soft);
+            border-color: var(--border);
         }
 
         .history-item.active {
-            background: var(--brand-violet-soft);
-            border-color: #c4b5fd;
+            background: var(--blue-soft);
+            border-color: #d8e2ff;
         }
 
         .history-item-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-primary);
-            white-space: nowrap;
             overflow: hidden;
+            margin-bottom: 6px;
+            color: #27334a;
+            font-size: 11.5px;
+            font-weight: 650;
+            line-height: 1.45;
             text-overflow: ellipsis;
-            margin-bottom: 4px;
+            white-space: nowrap;
         }
 
         .history-item.active .history-item-title {
-            color: #4c1d95;
+            color: #254db8;
         }
 
         .history-item-meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            font-size: 11px;
-            color: var(--text-muted);
+            gap: 6px;
+            color: #929caf;
+            font-size: 9.5px;
         }
+
+        /* Three-dot menu */
 
         .session-more-wrapper {
             position: relative;
-            display: inline-flex;
-            align-items: center;
             flex-shrink: 0;
         }
 
         .session-more-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: 1px solid var(--border-hairline);
-            background: var(--bg-surface);
-            color: var(--text-secondary);
-            font-size: 16px;
-            line-height: 1;
+            width: 29px;
+            height: 31px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            color: #8792a5;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 7px;
             cursor: pointer;
-            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            font-size: 17px;
+            transition: 0.15s ease;
         }
 
         .session-more-btn:hover,
         .session-more-btn[aria-expanded="true"] {
-            background: var(--brand-violet-soft);
-            border-color: #c4b5fd;
-            color: var(--brand-violet);
+            color: var(--blue);
+            background: var(--blue-soft);
+            border-color: #dce5ff;
         }
 
         .session-more-menu {
             position: absolute;
             top: calc(100% + 4px);
             right: 0;
-            min-width: 170px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            border-radius: 10px;
-            box-shadow: 0 10px 26px rgba(15,23,42,0.14);
+            z-index: 100;
+            min-width: 175px;
             padding: 5px;
-            z-index: 600;
             display: none;
             flex-direction: column;
             gap: 2px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
         }
 
         .session-more-menu.open {
@@ -307,130 +462,165 @@
 
         .session-more-item {
             width: 100%;
-            border: none;
-            background: transparent;
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 500;
-            text-align: left;
-            text-decoration: none;
-            padding: 8px 10px;
-            border-radius: 7px;
-            cursor: pointer;
+            padding: 9px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: background 0.12s ease, color 0.12s ease;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            border-radius: 7px;
+            text-align: left;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
         }
 
         .session-more-item:hover {
-            background: var(--bg-subtle);
-            color: var(--brand-blue);
+            color: var(--blue);
+            background: var(--surface-hover);
         }
 
         .session-more-form {
-            margin: 0;
             width: 100%;
+            margin: 0;
         }
 
         .session-more-item.delete-item {
-            color: #dc2626;
+            color: var(--danger);
         }
 
         .session-more-item.delete-item:hover {
-            background: #fef2f2;
-            color: #b91c1c;
+            color: #b42323;
+            background: var(--danger-soft);
         }
 
         .empty-history {
-            font-size: 12.5px;
-            color: var(--text-muted);
+            padding: 28px 12px;
+            color: var(--muted);
             text-align: center;
-            padding: 28px 14px;
-            line-height: 1.5;
+            font-size: 11.5px;
+            line-height: 1.7;
         }
+
+        /* =========================
+           CHAT AREA
+        ========================= */
 
         .chat-main {
             flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
-            min-width: 0;
-            background: var(--bg-app);
+            background: var(--app-bg);
         }
 
         .chat-scroll {
             flex: 1;
+            min-height: 0;
+            padding: 34px 26px 28px;
             overflow-y: auto;
-            padding: 28px 20px 24px;
+            scroll-behavior: smooth;
         }
 
         .chat-container {
-            max-width: 820px;
+            width: 100%;
+            max-width: 850px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 23px;
         }
 
+        /* Empty state */
+
         .empty-state {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            border-radius: 16px;
-            padding: 32px 28px;
+            margin-top: 45px;
+            padding: 48px 32px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-sm);
             text-align: center;
         }
 
+        .empty-state-icon {
+            width: 57px;
+            height: 57px;
+            margin: 0 auto 19px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg, #7658e9, #3975ed);
+            border-radius: 17px;
+            box-shadow: 0 8px 20px rgba(85, 92, 210, 0.2);
+            font-size: 27px;
+        }
+
         .empty-state h1 {
-            margin: 0 0 8px;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--brand-navy);
+            margin: 0 0 10px;
+            color: var(--navy);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
         }
 
         .empty-state p {
-            margin: 0 auto 20px;
             max-width: 520px;
-            font-size: 13.5px;
-            line-height: 1.6;
+            margin: 0 auto 25px;
             color: var(--text-secondary);
+            font-size: 12.5px;
+            line-height: 1.8;
+        }
+
+        .suggestion-heading {
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
         }
 
         .prompt-suggestions {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
+            gap: 9px;
         }
 
         .suggestion-chip {
-            background: var(--bg-app);
-            border: 1px solid var(--border-hairline);
-            color: var(--text-primary);
-            border-radius: 999px;
-            padding: 8px 14px;
-            font-size: 12px;
-            font-weight: 500;
+            padding: 10px 13px;
+            color: #43516a;
+            background: #f8faff;
+            border: 1px solid #e4eaf5;
+            border-radius: 9px;
+            font-size: 10.5px;
+            font-weight: 600;
             cursor: pointer;
-            transition: border-color 0.15s ease, background 0.15s ease;
+            transition: 0.16s ease;
         }
 
         .suggestion-chip:hover {
-            background: var(--brand-violet-soft);
-            border-color: #c4b5fd;
-            color: #4c1d95;
+            color: var(--blue);
+            background: var(--blue-soft);
+            border-color: #d6e1ff;
+            transform: translateY(-1px);
         }
+
+        /* Chat turns */
 
         .turn-block {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 13px;
         }
 
         .msg-row {
             display: flex;
-            gap: 12px;
             align-items: flex-start;
+            gap: 11px;
         }
 
         .msg-row.user-row {
@@ -438,35 +628,37 @@
         }
 
         .msg-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
+            width: 33px;
+            height: 33px;
+            flex-shrink: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
-            font-weight: 700;
-            flex-shrink: 0;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
         }
 
         .assistant-avatar {
-            background: linear-gradient(135deg, var(--brand-violet), var(--brand-blue));
-            color: #ffffff;
+            color: white;
+            background: linear-gradient(135deg, #7658e9, #3975ed);
+            box-shadow: 0 3px 8px rgba(85, 92, 210, 0.16);
         }
 
         .user-avatar {
-            background: var(--brand-navy);
-            color: #ffffff;
+            color: white;
+            background: var(--navy-light);
         }
 
         .user-bubble {
-            max-width: 78%;
-            background: var(--brand-blue);
-            color: #ffffff;
+            max-width: 76%;
             padding: 12px 16px;
-            border-radius: 16px 16px 4px 16px;
-            font-size: 14px;
-            line-height: 1.6;
+            color: white;
+            background: var(--blue);
+            border-radius: 14px 14px 4px 14px;
+            box-shadow: 0 3px 9px rgba(56,103,232,0.13);
+            font-size: 12.5px;
+            line-height: 1.7;
             white-space: pre-line;
             overflow-wrap: anywhere;
         }
@@ -474,23 +666,100 @@
         .assistant-card {
             flex: 1;
             min-width: 0;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            border-radius: 14px;
-            padding: 16px 18px;
+            padding: 17px 19px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: var(--shadow-sm);
         }
 
         .assistant-card.highlighted {
-            border-color: #8b5cf6;
-            box-shadow: 0 0 0 3px rgba(109,40,217,0.12);
+            border-color: #d9d2ff;
+            box-shadow: 0 0 0 3px rgba(114,84,214,0.07);
         }
+
+        .assistant-answer {
+            color: #29364d;
+            font-size: 12.5px;
+            line-height: 1.85;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .assistant-footer {
+            margin-top: 14px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .copy-answer-btn {
+            padding: 6px 10px;
+            color: #66748b;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+
+        .copy-answer-btn:hover {
+            color: var(--blue);
+            background: var(--blue-soft);
+            border-color: #d9e3ff;
+        }
+
+        /* Source citations */
+
+        .sources-bar {
+            margin-top: 15px;
+            padding-top: 13px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            border-top: 1px solid var(--border);
+        }
+
+        .sources-label {
+            margin-right: 3px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        .source-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 9px;
+            color: #5b48b4;
+            background: var(--violet-soft);
+            border: 1px solid #e7e0ff;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 650;
+            transition: 0.15s ease;
+        }
+
+        .source-chip:hover {
+            color: #45339b;
+            background: #e8e1ff;
+            border-color: #d8ccff;
+        }
+
+        /* Thinking state */
 
         .assistant-card.thinking-card {
             display: flex;
             align-items: center;
             gap: 10px;
             color: var(--text-secondary);
-            font-size: 13.5px;
+            font-size: 11.5px;
         }
 
         .thinking-dots {
@@ -501,8 +770,8 @@
         .thinking-dots span {
             width: 6px;
             height: 6px;
+            background: var(--violet);
             border-radius: 50%;
-            background: var(--brand-violet);
             animation: dotPulse 1.2s infinite ease-in-out;
         }
 
@@ -516,8 +785,8 @@
 
         .thinking-elapsed {
             margin-left: auto;
-            font-size: 11.5px;
-            color: var(--text-muted);
+            color: var(--muted);
+            font-size: 10px;
             font-variant-numeric: tabular-nums;
         }
 
@@ -528,111 +797,85 @@
             }
             40% {
                 opacity: 1;
-                transform: translateY(-2px);
+                transform: translateY(-3px);
             }
         }
 
-        .assistant-answer {
-            font-size: 14px;
-            line-height: 1.7;
-            color: var(--text-primary);
-            white-space: pre-line;
-            overflow-wrap: anywhere;
-        }
-
-        .sources-bar {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-hairline);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .sources-label {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
-            margin-right: 4px;
-        }
-
-        .source-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            text-decoration: none;
-            background: var(--brand-violet-soft);
-            color: var(--brand-violet);
-            font-size: 11.5px;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 7px;
-            transition: background 0.15s ease;
-        }
-
-        .source-chip:hover {
-            background: #ddd6fe;
-        }
+        /* =========================
+           MESSAGE COMPOSER
+        ========================= */
 
         .composer-dock {
-            background: var(--bg-app);
-            border-top: 1px solid var(--border-hairline);
-            padding: 14px 20px 18px;
             flex-shrink: 0;
+            padding: 15px 25px 17px;
+            background: rgba(255,255,255,0.82);
+            border-top: 1px solid var(--border);
         }
 
         .composer-box {
-            max-width: 820px;
+            max-width: 850px;
             margin: 0 auto;
-            background: var(--bg-surface);
-            border: 1px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 10px 12px;
+            padding: 9px 10px 9px 15px;
             display: flex;
             align-items: flex-end;
             gap: 10px;
-            box-shadow: 0 4px 16px rgba(20,33,61,0.05);
+            background: white;
+            border: 1px solid #dce2ec;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(20,35,65,0.045);
+            transition: 0.18s ease;
         }
 
         .composer-box:focus-within {
-            border-color: var(--brand-blue);
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(56,103,232,0.09);
         }
 
         .composer-box textarea {
             flex: 1;
+            min-width: 0;
+            min-height: 40px;
+            max-height: 150px;
+            padding: 9px 3px;
+            resize: none;
+            color: var(--text);
+            background: transparent;
             border: none;
             outline: none;
-            resize: none;
             font-family: inherit;
-            font-size: 14px;
-            line-height: 1.5;
-            color: var(--text-primary);
-            background: transparent;
-            min-height: 42px;
-            max-height: 160px;
-            padding: 8px 4px;
+            font-size: 12.5px;
+            line-height: 1.6;
+        }
+
+        .composer-box textarea::placeholder {
+            color: #9aa4b5;
         }
 
         .send-btn {
-            background: var(--brand-violet);
-            color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            padding: 0 18px;
-            height: 42px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
+            height: 40px;
+            min-width: 76px;
+            padding: 0 16px;
             flex-shrink: 0;
-            transition: background 0.15s ease, opacity 0.15s ease;
+            color: white;
+            background: var(--blue);
+            border: none;
+            border-radius: 9px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.16s ease;
         }
 
         .send-btn:hover:not(:disabled) {
-            background: #5b21b6;
+            background: var(--blue-hover);
+        }
+
+        .send-btn.stop-mode {
+            background: var(--danger);
+        }
+
+        .send-btn.stop-mode:hover {
+            background: #b92e2e;
         }
 
         .send-btn:disabled {
@@ -641,18 +884,26 @@
         }
 
         .composer-hint {
-            max-width: 820px;
-            margin: 7px auto 0;
-            font-size: 11.5px;
-            color: var(--text-muted);
+            max-width: 850px;
+            margin: 8px auto 0;
+            color: #98a2b3;
             text-align: center;
+            font-size: 9.5px;
         }
 
-        @media (max-width: 860px) {
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 900px) {
+            .topbar {
+                padding: 0 15px;
+            }
+
             .sidebar-toggle-btn {
                 display: inline-flex;
                 align-items: center;
-                gap: 5px;
+                gap: 6px;
             }
 
             .active-session-pill {
@@ -661,13 +912,15 @@
 
             .history-sidebar {
                 position: fixed;
-                top: 58px;
-                left: 0;
+                top: 64px;
                 bottom: 0;
-                z-index: 500;
-                transform: translateX(-100%);
-                transition: transform 0.2s ease;
-                box-shadow: 0 12px 32px rgba(15,23,42,0.18);
+                left: 0;
+                z-index: 30;
+                width: 305px;
+                min-width: 305px;
+                transform: translateX(-105%);
+                transition: transform 0.22s ease;
+                box-shadow: var(--shadow-md);
             }
 
             .history-sidebar.open {
@@ -675,196 +928,303 @@
             }
 
             .user-bubble {
+                max-width: 86%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                height: 58px;
+                gap: 8px;
+                padding: 0 10px;
+            }
+
+            .brand-badge {
+                gap: 7px;
+                font-size: 12px;
+            }
+
+            .brand-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+
+            .brand-subtitle {
+                display: none;
+            }
+
+            .topbar-nav {
+                gap: 2px;
+            }
+
+            .nav-link {
+                padding: 8px 7px;
+                font-size: 10px;
+            }
+
+            .nav-link:nth-child(2),
+            .nav-link:nth-child(3) {
+                display: none;
+            }
+
+            .history-sidebar {
+                top: 58px;
+            }
+
+            .chat-scroll {
+                padding: 22px 12px;
+            }
+
+            .chat-container {
+                gap: 18px;
+            }
+
+            .empty-state {
+                margin-top: 20px;
+                padding: 32px 17px;
+            }
+
+            .empty-state h1 {
+                font-size: 19px;
+            }
+
+            .empty-state p {
+                font-size: 11.5px;
+            }
+
+            .msg-avatar {
+                width: 29px;
+                height: 29px;
+                border-radius: 8px;
+                font-size: 10px;
+            }
+
+            .user-bubble {
                 max-width: 88%;
+                padding: 10px 12px;
+                font-size: 11.5px;
+            }
+
+            .assistant-card {
+                padding: 13px;
+            }
+
+            .assistant-answer {
+                font-size: 11.5px;
+            }
+
+            .composer-dock {
+                padding: 11px 10px 13px;
+            }
+
+            .composer-box {
+                padding: 7px 7px 7px 11px;
+            }
+
+            .composer-box textarea {
+                font-size: 11.5px;
+            }
+
+            .send-btn {
+                min-width: 62px;
+                padding: 0 10px;
             }
         }
     </style>
 </head>
 
-<body>
+<body
+    data-universal-ai-url="{% url 'universal_ai' %}"
+    data-search-chat-url="{% url 'search_universal_ai_chat' %}"
+    data-delete-url-template="{% url 'delete_universal_chat' 0 %}"
+    data-rename-url-template="{% url 'edit_universal_chat' 0 %}"
+    data-active-session-id="{{ chat_session.id|default:'' }}">
 
-<header class="topbar">
-    <div class="topbar-left">
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
 
-        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn">
-            ☰ Chats
-        </button>
+    <header class="topbar">
 
-        <div class="brand-badge">
-            <span class="brand-spark">✦</span>
-            <span>EDIS Universal AI</span>
+        <div class="topbar-left">
+
+            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn">
+                ☰ Chats
+            </button>
+
+            <div class="brand-badge">
+                <span class="brand-icon">✦</span>
+                <span>
+                    EDIS
+                    <span class="brand-subtitle">Universal AI</span>
+                </span>
+            </div>
+
+            {% if chat_session %}
+                <span class="active-session-pill" id="activeSessionPill">
+                    {{ chat_session.title }}
+                </span>
+            {% else %}
+                <span class="active-session-pill" id="activeSessionPill" style="display:none;"></span>
+            {% endif %}
+
         </div>
 
-        {% if chat_session %}
-            <span class="active-session-pill" id="activeSessionPill">{{ chat_session.title }}</span>
-        {% else %}
-            <span class="active-session-pill" id="activeSessionPill" style="display:none;"></span>
-        {% endif %}
+        <nav class="topbar-nav">
+            <a href="{% url 'home' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'document_list' %}" class="nav-link">Documents</a>
+            <a href="{% url 'pdf_content_search' %}" class="nav-link">PDF Search</a>
+            <a href="{% url 'universal_ai' %}?new_chat=1" class="nav-link primary-pill">+ New Chat</a>
+        </nav>
 
-    </div>
+    </header>
 
-    <nav class="topbar-nav">
-        <a href="{% url 'home' %}" class="nav-link">Dashboard</a>
-        <a href="{% url 'document_list' %}" class="nav-link">Documents</a>
-        <a href="{% url 'pdf_content_search' %}" class="nav-link">PDF Search</a>
-        <a href="{% url 'universal_ai' %}?new_chat=1" class="nav-link primary-pill">+ New Chat</a>
-    </nav>
-</header>
+    <!-- =========================
+         WORKSPACE
+    ========================== -->
 
-<div class="workspace">
+    <div class="workspace">
 
-    <aside class="history-sidebar" id="historySidebar">
+        <!-- CONVERSATION SIDEBAR -->
 
-        <div class="sidebar-top">
-            <span class="sidebar-heading">Conversations</span>
-            <a href="{% url 'universal_ai' %}?new_chat=1" class="new-chat-btn">
-                + New Chat
-            </a>
-        </div>
+        <aside class="history-sidebar" id="historySidebar">
 
-        <div class="history-list" id="historyList">
+            <div class="sidebar-top">
 
-            {% if chat_sessions %}
-                {% for session in chat_sessions %}
+                <div class="sidebar-heading">
+                    Conversations
+                    <small>Your AI chat history</small>
+                </div>
 
-                    <div class="history-item-wrapper" data-session-id="{{ session.id }}">
+                <a href="{% url 'universal_ai' %}?new_chat=1" class="new-chat-btn">
+                    <span>＋</span> New Chat
+                </a>
 
-                        <a
-                            href="{% url 'universal_ai' %}?session_id={{ session.id }}"
-                            class="history-item {% if chat_session.id == session.id %}active{% endif %}">
+            </div>
 
-                            <div class="history-item-title">{{ session.title }}</div>
+            <!-- Search conversations -->
 
-                            <div class="history-item-meta">
-                                <span>{{ session.messages.count }} messages</span>
-                                <span>{{ session.updated_at|date:"d M Y, h:i A" }}</span>
-                            </div>
+            <form
+                method="GET"
+                action="{% url 'search_universal_ai_chat' %}"
+                class="sidebar-search-box"
+                id="chatSearchForm"
+                role="search">
 
-                        </a>
+                <div class="sidebar-search-field">
 
-                        <div class="session-more-wrapper">
+                    <span class="sidebar-search-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
 
-                            <button
-                                type="button"
-                                class="session-more-btn"
-                                aria-label="Conversation options"
-                                aria-expanded="false">
-                                ⋮
-                            </button>
+                    <input
+                        type="search"
+                        id="chatSearchInput"
+                        name="q"
+                        value="{{ search_query|default:'' }}"
+                        class="sidebar-search-input"
+                        placeholder="Search conversations..."
+                        autocomplete="off"
+                        aria-label="Search conversations">
 
-                            <div class="session-more-menu" role="menu">
+                    <button
+                        type="button"
+                        id="chatSearchClearBtn"
+                        class="sidebar-search-clear {% if search_query %}visible{% endif %}"
+                        title="Clear search"
+                        aria-label="Clear search">
+                        ×
+                    </button>
 
-                                <a
-                                    href="{% url 'universal_ai' %}?session_id={{ session.id }}"
-                                    class="session-more-item"
-                                    role="menuitem">
-                                    Open Conversation
-                                </a>
+                </div>
 
-                                <form
-                                    method="POST"
-                                    action="{% url 'delete_universal_chat' session.id %}"
-                                    class="session-more-form"
-                                    onsubmit="return confirm('Are you sure you want to delete this conversation and all its messages?');">
+                <div
+                    class="sidebar-search-status {% if search_query %}visible{% endif %}"
+                    id="chatSearchStatus">
 
-                                    {% csrf_token %}
+                    <span id="chatSearchStatusText">
+                        {% if search_query %}Showing matches for "{{ search_query }}"{% endif %}
+                    </span>
+
+                    <span id="chatSearchCount"></span>
+
+                </div>
+
+            </form>
+
+            <!-- Conversation history -->
+
+            <div class="history-list" id="historyList">
+
+                {% if chat_sessions %}
+
+                    {% for session in chat_sessions %}
+
+                        <div class="history-item-wrapper" data-session-id="{{ session.id }}">
+
+                            <a
+                                href="{% url 'universal_ai' %}?session_id={{ session.id }}"
+                                class="history-item {% if chat_session.id == session.id %}active{% endif %}">
+
+                                <div class="history-item-title">{{ session.title }}</div>
+
+                                <div class="history-item-meta">
+                                    <span>{{ session.message_count|default:session.messages.count }} messages</span>
+                                    <span>{{ session.updated_at|date:"d M Y, h:i A" }}</span>
+                                </div>
+
+                            </a>
+
+                            <div class="session-more-wrapper">
+
+                                <button
+                                    type="button"
+                                    class="session-more-btn"
+                                    aria-label="Conversation options"
+                                    aria-expanded="false">
+                                    ⋮
+                                </button>
+
+                                <div class="session-more-menu" role="menu">
+
+                                    <a
+                                        href="{% url 'universal_ai' %}?session_id={{ session.id }}"
+                                        class="session-more-item"
+                                        role="menuitem">
+                                        Open Conversation
+                                    </a>
 
                                     <button
-                                        type="submit"
-                                        class="session-more-item delete-item"
+                                        type="button"
+                                        class="session-more-item rename-chat-btn"
+                                        data-session-id="{{ session.id }}"
+                                        data-session-title="{{ session.title }}"
                                         role="menuitem">
-                                        Delete Chat
+                                        Rename Chat
                                     </button>
 
-                                </form>
+                                    <form
+                                        method="POST"
+                                        action="{% url 'delete_universal_chat' session.id %}"
+                                        class="session-more-form"
+                                        onsubmit="return confirm('Are you sure you want to delete this conversation and all its messages?');">
 
-                            </div>
+                                        {% csrf_token %}
 
-                        </div>
+                                        <button
+                                            type="submit"
+                                            class="session-more-item delete-item"
+                                            role="menuitem">
+                                            Delete Chat
+                                        </button>
 
-                    </div>
-
-                {% endfor %}
-            {% endif %}
-
-            {% if legacy_chat_history %}
-
-                <div class="history-section-label">Earlier Chats</div>
-
-                {% for item in legacy_chat_history %}
-
-                    <a
-                        href="{% url 'universal_ai' %}?chat_id={{ item.id }}"
-                        class="history-item {% if chat_id == item.id %}active{% endif %}">
-
-                        <div class="history-item-title">{{ item.question }}</div>
-
-                        <div class="history-item-meta">
-                            <span>Legacy Q&amp;A</span>
-                            <span>{{ item.created_at|date:"d M Y, h:i A" }}</span>
-                        </div>
-
-                    </a>
-
-                {% endfor %}
-
-            {% endif %}
-
-            {% if not chat_sessions and not legacy_chat_history %}
-                <div class="empty-history" id="emptyHistoryNote">
-                    No conversations yet.<br>
-                    Ask a question below to start your first session.
-                </div>
-            {% endif %}
-
-        </div>
-
-    </aside>
-
-    <main class="chat-main">
-
-        <div class="chat-scroll" id="chatScroll">
-
-            <div class="chat-container" id="chatContainer">
-
-                {% if session_messages %}
-
-                    {% for msg in session_messages %}
-
-                        <div class="turn-block">
-
-                            <div class="msg-row user-row">
-                                <div class="user-bubble">{{ msg.question }}</div>
-                                <div class="msg-avatar user-avatar">You</div>
-                            </div>
-
-                            <div class="msg-row">
-
-                                <div class="msg-avatar assistant-avatar">✦</div>
-
-                                <div class="assistant-card {% if chat_id == msg.id %}highlighted{% endif %}">
-
-                                    <div class="assistant-answer">{{ msg.answer }}</div>
-
-                                    {% if msg.sources %}
-                                        <div class="sources-bar">
-                                            <span class="sources-label">Sources</span>
-
-                                            {% for src in msg.sources %}
-                                                {% if src.document_id %}
-                                                    <a
-                                                        href="/documents/{{ src.document_id }}/view/{% if src.page %}#page={{ src.page }}{% endif %}"
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        class="source-chip">
-
-                                                        📄 {{ src.document_title|default:src.document|default:"PDF" }}{% if src.page %} · p.{{ src.page }}{% endif %}
-
-                                                    </a>
-                                                {% endif %}
-                                            {% endfor %}
-                                        </div>
-                                    {% endif %}
+                                    </form>
 
                                 </div>
 
@@ -874,689 +1234,1529 @@
 
                     {% endfor %}
 
-                {% elif answer %}
+                {% endif %}
 
-                    <div class="turn-block">
+                {% if legacy_chat_history %}
 
-                        <div class="msg-row user-row">
-                            <div class="user-bubble">{{ question }}</div>
-                            <div class="msg-avatar user-avatar">You</div>
-                        </div>
+                    <div class="history-section-label">Earlier Chats</div>
 
-                        <div class="msg-row">
+                    {% for item in legacy_chat_history %}
 
-                            <div class="msg-avatar assistant-avatar">✦</div>
+                        <a
+                            href="{% url 'universal_ai' %}?chat_id={{ item.id }}"
+                            class="history-item {% if chat_id == item.id %}active{% endif %}">
 
-                            <div class="assistant-card highlighted">
+                            <div class="history-item-title">{{ item.question }}</div>
 
-                                <div class="assistant-answer">{{ answer }}</div>
-
-                                {% if sources %}
-                                    <div class="sources-bar">
-                                        <span class="sources-label">Sources</span>
-
-                                        {% for src in sources %}
-                                            {% if src.document_id %}
-                                                <a
-                                                    href="/documents/{{ src.document_id }}/view/{% if src.page %}#page={{ src.page }}{% endif %}"
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    class="source-chip">
-
-                                                    📄 {{ src.document_title|default:src.document|default:"PDF" }}{% if src.page %} · p.{{ src.page }}{% endif %}
-
-                                                </a>
-                                            {% endif %}
-                                        {% endfor %}
-                                    </div>
-                                {% endif %}
-
+                            <div class="history-item-meta">
+                                <span>Legacy Q&A</span>
+                                <span>{{ item.created_at|date:"d M Y, h:i A" }}</span>
                             </div>
 
-                        </div>
+                        </a>
 
-                    </div>
+                    {% endfor %}
 
-                {% else %}
+                {% endif %}
 
-                    <div class="empty-state" id="emptyStateCard">
+                {% if not chat_sessions and not legacy_chat_history %}
 
-                        <h1>Ask Across Your Document Library</h1>
-
-                        <p>
-                            Search facts, policy clauses, or study notes across all your uploaded PDFs with cited page references.
-                        </p>
-
-                        <div class="prompt-suggestions">
-
-                            <button
-                                type="button"
-                                class="suggestion-chip"
-                                data-prompt="Summarize the key points across my recent documents.">
-                                Summarize key points
-                            </button>
-
-                            <button
-                                type="button"
-                                class="suggestion-chip"
-                                data-prompt="Find all important dates, deadlines, or numbers mentioned in my PDFs.">
-                                Extract dates &amp; numbers
-                            </button>
-
-                            <button
-                                type="button"
-                                class="suggestion-chip"
-                                data-prompt="Compare the main definitions or rules covered across my files.">
-                                Compare definitions &amp; rules
-                            </button>
-
-                        </div>
-
+                    <div class="empty-history" id="emptyHistoryNote">
+                        {% if search_query %}
+                            No conversations matched "{{ search_query }}".
+                        {% else %}
+                            No conversations yet.<br>
+                            Ask a question below to start your first session.
+                        {% endif %}
                     </div>
 
                 {% endif %}
 
             </div>
 
-        </div>
+        </aside>
 
-        <div class="composer-dock">
+        <!-- =========================
+             CHAT MAIN AREA
+        ========================== -->
 
-            <form
-                method="POST"
-                action="{% url 'universal_ai' %}"
-                class="composer-box"
-                id="universalAiPageForm">
+        <main class="chat-main">
 
-                {% csrf_token %}
+            <div class="chat-scroll" id="chatScroll">
 
-                <textarea
-                    id="pageQuestionInput"
-                    name="question"
-                    rows="1"
-                    placeholder="Ask anything about your uploaded PDFs..."
-                    required></textarea>
+                <div class="chat-container" id="chatContainer">
 
-                <button type="submit" class="send-btn" id="pageSendBtn">
-                    Send
-                </button>
+                    {% if session_messages %}
 
-            </form>
+                        {% for msg in session_messages %}
 
-            <div class="composer-hint">
-                Press Enter to send · Shift + Enter for a new line
+                            <div class="turn-block">
+
+                                <div class="msg-row user-row">
+                                    <div class="user-bubble">{{ msg.question }}</div>
+                                    <div class="msg-avatar user-avatar">You</div>
+                                </div>
+
+                                <div class="msg-row">
+
+                                    <div class="msg-avatar assistant-avatar">✦</div>
+
+                                    <div class="assistant-card {% if chat_id == msg.id %}highlighted{% endif %}">
+
+                                        <div class="assistant-answer">{{ msg.answer }}</div>
+
+                                        {% if msg.sources %}
+
+                                            <div class="sources-bar">
+                                                <span class="sources-label">Sources</span>
+
+                                                {% for src in msg.sources %}
+
+                                                    {% if src.document_id %}
+
+                                                        <a
+                                                            href="/documents/{{ src.document_id }}/view/{% if src.page %}#page={{ src.page }}{% endif %}"
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            class="source-chip">
+
+                                                            📄 {{ src.document_title|default:src.document|default:"PDF" }}{% if src.page %} · p.{{ src.page }}{% endif %}
+
+                                                        </a>
+
+                                                    {% endif %}
+
+                                                {% endfor %}
+
+                                            </div>
+
+                                        {% endif %}
+
+                                        <div class="assistant-footer">
+                                            <button type="button" class="copy-answer-btn">Copy</button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% elif answer %}
+
+                        <div class="turn-block">
+
+                            <div class="msg-row user-row">
+                                <div class="user-bubble">{{ question }}</div>
+                                <div class="msg-avatar user-avatar">You</div>
+                            </div>
+
+                            <div class="msg-row">
+
+                                <div class="msg-avatar assistant-avatar">✦</div>
+
+                                <div class="assistant-card highlighted">
+
+                                    <div class="assistant-answer">{{ answer }}</div>
+
+                                    {% if sources %}
+
+                                        <div class="sources-bar">
+                                            <span class="sources-label">Sources</span>
+
+                                            {% for src in sources %}
+
+                                                {% if src.document_id %}
+
+                                                    <a
+                                                        href="/documents/{{ src.document_id }}/view/{% if src.page %}#page={{ src.page }}{% endif %}"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="source-chip">
+
+                                                        📄 {{ src.document_title|default:src.document|default:"PDF" }}{% if src.page %} · p.{{ src.page }}{% endif %}
+
+                                                    </a>
+
+                                                {% endif %}
+
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                    <div class="assistant-footer">
+                                        <button type="button" class="copy-answer-btn">Copy</button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="empty-state" id="emptyStateCard">
+
+                            <div class="empty-state-icon">✦</div>
+
+                            <h1>Ask Across Your Document Library</h1>
+
+                            <p>
+                                Your intelligent document assistant is ready.
+                                Ask questions, find important information, compare
+                                concepts, and get answers grounded in your uploaded PDFs
+                                with relevant page references.
+                            </p>
+
+                            <div class="suggestion-heading">Try asking something</div>
+
+                            <div class="prompt-suggestions">
+
+                                <button
+                                    type="button"
+                                    class="suggestion-chip"
+                                    data-prompt="Summarize the key points across my recent documents.">
+                                    Summarize key points
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="suggestion-chip"
+                                    data-prompt="Find all important dates, deadlines, or numbers mentioned in my PDFs.">
+                                    Extract dates & numbers
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="suggestion-chip"
+                                    data-prompt="Compare the main definitions or rules covered across my files.">
+                                    Compare definitions
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
             </div>
 
-        </div>
+            <!-- MESSAGE COMPOSER -->
 
-    </main>
+            <div class="composer-dock">
 
-</div>
+                <form
+                    method="POST"
+                    action="{% url 'universal_ai' %}"
+                    class="composer-box"
+                    id="universalAiPageForm">
 
-{% include "documents/includes/universal_ai_floating.html" %}
+                    {% csrf_token %}
 
-<script>
-(function () {
+                    <textarea
+                        id="pageQuestionInput"
+                        name="question"
+                        rows="1"
+                        placeholder="Ask anything about your uploaded PDFs..."
+                        required></textarea>
 
-    const scrollArea = document.getElementById("chatScroll");
-    const chatContainer = document.getElementById("chatContainer");
-    const historyList = document.getElementById("historyList");
-    const activeSessionPill = document.getElementById("activeSessionPill");
+                    <button type="submit" class="send-btn" id="pageSendBtn">
+                        Send ↑
+                    </button>
 
-    function scrollToBottom() {
-        if (scrollArea) {
-            scrollArea.scrollTop = scrollArea.scrollHeight;
+                </form>
+
+                <div class="composer-hint">
+                    Press Enter to send · Shift + Enter for a new line
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    {% include "documents/includes/universal_ai_floating.html" %}
+
+    <script>
+    (function () {
+
+        const bodyEl = document.body;
+
+        const universalAiUrl = bodyEl.dataset.universalAiUrl || "/universal-ai/";
+        const searchChatUrl = bodyEl.dataset.searchChatUrl || "/universal-ai/search/";
+        const deleteUrlTemplate = bodyEl.dataset.deleteUrlTemplate || "";
+        const renameUrlTemplate = bodyEl.dataset.renameUrlTemplate || "";
+
+        let activeSessionId = bodyEl.dataset.activeSessionId || "";
+
+        const scrollArea = document.getElementById("chatScroll");
+        const chatContainer = document.getElementById("chatContainer");
+        const historyList = document.getElementById("historyList");
+        const activeSessionPill = document.getElementById("activeSessionPill");
+
+        const textarea = document.getElementById("pageQuestionInput");
+        const sendBtn = document.getElementById("pageSendBtn");
+        const form = document.getElementById("universalAiPageForm");
+
+        const chatSearchForm = document.getElementById("chatSearchForm");
+        const chatSearchInput = document.getElementById("chatSearchInput");
+        const chatSearchClearBtn = document.getElementById("chatSearchClearBtn");
+        const chatSearchStatus = document.getElementById("chatSearchStatus");
+        const chatSearchStatusText = document.getElementById("chatSearchStatusText");
+        const chatSearchCount = document.getElementById("chatSearchCount");
+
+        let activeController = null;
+        let searchController = null;
+        let searchDebounceTimer = null;
+
+        /* =========================
+           BASIC HELPERS
+        ========================== */
+
+        function scrollToBottom() {
+            if (scrollArea) {
+                scrollArea.scrollTop = scrollArea.scrollHeight;
+            }
         }
-    }
 
-    scrollToBottom();
+        scrollToBottom();
 
-    /* Mobile sidebar */
-    const sidebar = document.getElementById("historySidebar");
-    const sidebarToggle = document.getElementById("sidebarToggleBtn");
+        function getCsrfToken() {
 
-    if (sidebar && sidebarToggle) {
-        sidebarToggle.addEventListener("click", function () {
-            sidebar.classList.toggle("open");
-        });
-    }
+            if (form) {
+                const inputToken = form.querySelector(
+                    'input[name="csrfmiddlewaretoken"]'
+                );
 
-    /* Three-dot menus */
-    function closeSessionMenus(exceptMenu) {
-
-        document.querySelectorAll(".session-more-menu.open").forEach(function (menu) {
-
-            if (menu !== exceptMenu) {
-                menu.classList.remove("open");
-
-                const btn = menu.parentElement.querySelector(".session-more-btn");
-
-                if (btn) {
-                    btn.setAttribute("aria-expanded", "false");
+                if (inputToken && inputToken.value) {
+                    return inputToken.value;
                 }
             }
 
-        });
+            const match = document.cookie.match(
+                /(?:^|;\s*)csrftoken=([^;]+)/
+            );
 
-    }
-
-    function setupSessionMenu(button) {
-
-        if (button.dataset.menuInitialized === "true") return;
-
-        button.dataset.menuInitialized = "true";
-
-        button.addEventListener("click", function (event) {
-
-            event.stopPropagation();
-
-            const menu = button.parentElement.querySelector(".session-more-menu");
-
-            if (!menu) return;
-
-            const willOpen = !menu.classList.contains("open");
-
-            closeSessionMenus(menu);
-
-            menu.classList.toggle("open", willOpen);
-
-            button.setAttribute("aria-expanded", String(willOpen));
-
-        });
-
-    }
-
-    document.querySelectorAll(".session-more-btn").forEach(setupSessionMenu);
-
-    document.addEventListener("click", function () {
-        closeSessionMenus(null);
-    });
-
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            closeSessionMenus(null);
-        }
-    });
-
-    /* Build a conversation sidebar item dynamically */
-    function createConversationItem(sessionId, question) {
-
-        const wrapper = document.createElement("div");
-        wrapper.className = "history-item-wrapper";
-        wrapper.dataset.sessionId = sessionId;
-
-        const link = document.createElement("a");
-        link.className = "history-item active";
-        link.href = "{% url 'universal_ai' %}?session_id=" + encodeURIComponent(sessionId);
-
-        const title = document.createElement("div");
-        title.className = "history-item-title";
-        title.textContent = question.slice(0, 200);
-
-        const meta = document.createElement("div");
-        meta.className = "history-item-meta";
-
-        const count = document.createElement("span");
-        count.textContent = "1 messages";
-
-        const date = document.createElement("span");
-        date.textContent = "Just now";
-
-        meta.appendChild(count);
-        meta.appendChild(date);
-
-        link.appendChild(title);
-        link.appendChild(meta);
-
-        const moreWrapper = document.createElement("div");
-        moreWrapper.className = "session-more-wrapper";
-
-        const moreButton = document.createElement("button");
-        moreButton.type = "button";
-        moreButton.className = "session-more-btn";
-        moreButton.setAttribute("aria-label", "Conversation options");
-        moreButton.setAttribute("aria-expanded", "false");
-        moreButton.textContent = "⋮";
-
-        const menu = document.createElement("div");
-        menu.className = "session-more-menu";
-        menu.setAttribute("role", "menu");
-
-        const openLink = document.createElement("a");
-        openLink.href = link.href;
-        openLink.className = "session-more-item";
-        openLink.setAttribute("role", "menuitem");
-        openLink.textContent = "Open Conversation";
-
-        const deleteForm = document.createElement("form");
-        deleteForm.method = "POST";
-        deleteForm.action = "{% url 'universal_ai' %}".replace(/\/$/, "") +
-            "/delete/" + encodeURIComponent(sessionId) + "/";
-        deleteForm.className = "session-more-form";
-
-        const csrfInput = document.querySelector(
-            '#universalAiPageForm input[name="csrfmiddlewaretoken"]'
-        );
-
-        const csrfToken = document.createElement("input");
-        csrfToken.type = "hidden";
-        csrfToken.name = "csrfmiddlewaretoken";
-        csrfToken.value = csrfInput ? csrfInput.value : "";
-
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "submit";
-        deleteButton.className = "session-more-item delete-item";
-        deleteButton.setAttribute("role", "menuitem");
-        deleteButton.textContent = "Delete Chat";
-
-        deleteForm.addEventListener("submit", function (event) {
-            if (!confirm("Are you sure you want to delete this conversation and all its messages?")) {
-                event.preventDefault();
-            }
-        });
-
-        deleteForm.appendChild(csrfInput ? csrfToken : document.createElement("span"));
-        deleteForm.appendChild(deleteButton);
-
-        menu.appendChild(openLink);
-        menu.appendChild(deleteForm);
-
-        moreWrapper.appendChild(moreButton);
-        moreWrapper.appendChild(menu);
-
-        wrapper.appendChild(link);
-        wrapper.appendChild(moreWrapper);
-
-        setupSessionMenu(moreButton);
-
-        return wrapper;
-    }
-
-    /* Update sidebar immediately after AJAX response */
-    function updateConversationSidebar(sessionId, question) {
-
-        if (!sessionId || !historyList) return;
-
-        let wrapper = historyList.querySelector(
-            '[data-session-id="' + sessionId + '"]'
-        );
-
-        if (!wrapper) {
-
-            wrapper = createConversationItem(sessionId, question);
-
-        } else {
-
-            const count = wrapper.querySelector(".history-item-meta span");
-
-            if (count) {
-                const currentCount = parseInt(count.textContent, 10) || 0;
-                count.textContent = (currentCount + 1) + " messages";
-            }
-
-            const date = wrapper.querySelectorAll(".history-item-meta span")[1];
-
-            if (date) {
-                date.textContent = "Just now";
-            }
-
+            return match ? decodeURIComponent(match[1]) : "";
         }
 
-        document.querySelectorAll("#historyList .history-item.active").forEach(function (item) {
-            item.classList.remove("active");
-        });
+        function buildUrlWithId(template, id) {
 
-        const historyLink = wrapper.querySelector(".history-item");
+            if (!template) return "";
 
-        if (historyLink) {
-            historyLink.classList.add("active");
+            return template.replace(
+                /\/0\/?$/,
+                "/" + encodeURIComponent(id) + "/"
+            );
         }
 
-        historyList.insertBefore(wrapper, historyList.firstChild);
+        /* =========================
+           MOBILE SIDEBAR
+        ========================== */
 
-        const emptyNote = document.getElementById("emptyHistoryNote");
+        const sidebar = document.getElementById("historySidebar");
+        const sidebarToggle = document.getElementById("sidebarToggleBtn");
 
-        if (emptyNote) {
-            emptyNote.remove();
-        }
+        if (sidebar && sidebarToggle) {
 
-        if (activeSessionPill && !activeSessionPill.textContent.trim()) {
-            activeSessionPill.textContent = question.slice(0, 80);
-            activeSessionPill.style.display = "";
-        }
-    }
+            sidebarToggle.addEventListener("click", function () {
+                sidebar.classList.toggle("open");
+            });
 
-    /* Textarea and AJAX */
-    const textarea = document.getElementById("pageQuestionInput");
-    const sendBtn = document.getElementById("pageSendBtn");
-    const form = document.getElementById("universalAiPageForm");
+            document.addEventListener("click", function (event) {
 
-    function autoResize() {
-        if (!textarea) return;
-
-        textarea.style.height = "auto";
-        textarea.style.height = Math.min(textarea.scrollHeight, 160) + "px";
-    }
-
-    function getCsrfToken() {
-
-        if (!form) return "";
-
-        const inputToken = form.querySelector('input[name="csrfmiddlewaretoken"]');
-
-        if (inputToken && inputToken.value) {
-            return inputToken.value;
-        }
-
-        const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
-
-        return match ? decodeURIComponent(match[1]) : "";
-    }
-
-    function removeEmptyState() {
-
-        const emptyCard = document.getElementById("emptyStateCard");
-
-        if (emptyCard) {
-            emptyCard.remove();
-        }
-    }
-
-    function appendUserTurn(questionText) {
-
-        removeEmptyState();
-
-        const turnBlock = document.createElement("div");
-        turnBlock.className = "turn-block";
-
-        const userRow = document.createElement("div");
-        userRow.className = "msg-row user-row";
-
-        const bubble = document.createElement("div");
-        bubble.className = "user-bubble";
-        bubble.textContent = questionText;
-
-        const avatar = document.createElement("div");
-        avatar.className = "msg-avatar user-avatar";
-        avatar.textContent = "You";
-
-        userRow.appendChild(bubble);
-        userRow.appendChild(avatar);
-
-        turnBlock.appendChild(userRow);
-        chatContainer.appendChild(turnBlock);
-
-        scrollToBottom();
-
-        return turnBlock;
-    }
-
-    function appendThinkingCard(turnBlock) {
-
-        const aiRow = document.createElement("div");
-        aiRow.className = "msg-row";
-
-        const avatar = document.createElement("div");
-        avatar.className = "msg-avatar assistant-avatar";
-        avatar.textContent = "✦";
-
-        const card = document.createElement("div");
-        card.className = "assistant-card thinking-card";
-
-        const dots = document.createElement("div");
-        dots.className = "thinking-dots";
-        dots.innerHTML = "<span></span><span></span><span></span>";
-
-        const statusText = document.createElement("span");
-        statusText.textContent = "Searching across your PDFs...";
-
-        const elapsedEl = document.createElement("span");
-        elapsedEl.className = "thinking-elapsed";
-        elapsedEl.textContent = "0s";
-
-        card.appendChild(dots);
-        card.appendChild(statusText);
-        card.appendChild(elapsedEl);
-
-        aiRow.appendChild(avatar);
-        aiRow.appendChild(card);
-
-        turnBlock.appendChild(aiRow);
-
-        scrollToBottom();
-
-        const startTime = Date.now();
-
-        const timerId = setInterval(function () {
-
-            const sec = Math.floor((Date.now() - startTime) / 1000);
-
-            elapsedEl.textContent = sec + "s";
-
-            if (sec >= 4 && sec < 12) {
-                statusText.textContent = "Synthesizing grounded answer & citations...";
-            } else if (sec >= 12) {
-                statusText.textContent = "Still working on larger document context...";
-            }
-
-        }, 1000);
-
-        return {
-            row: aiRow,
-            stop: function () {
-                clearInterval(timerId);
-            }
-        };
-    }
-
-    function renderAssistantAnswer(aiRow, answerText, sources) {
-
-        aiRow.innerHTML = "";
-
-        const avatar = document.createElement("div");
-        avatar.className = "msg-avatar assistant-avatar";
-        avatar.textContent = "✦";
-
-        const card = document.createElement("div");
-        card.className = "assistant-card highlighted";
-
-        const answerEl = document.createElement("div");
-        answerEl.className = "assistant-answer";
-        answerEl.textContent = answerText || "No answer returned.";
-
-        card.appendChild(answerEl);
-
-        if (Array.isArray(sources) && sources.length > 0) {
-
-            const sourcesBar = document.createElement("div");
-            sourcesBar.className = "sources-bar";
-
-            const label = document.createElement("span");
-            label.className = "sources-label";
-            label.textContent = "Sources";
-
-            sourcesBar.appendChild(label);
-
-            sources.forEach(function (src) {
-
-                if (!src || !src.document_id) return;
-
-                const pageHash = src.page
-                    ? "#page=" + encodeURIComponent(src.page)
-                    : "";
-
-                const chip = document.createElement("a");
-
-                chip.href = "/documents/" +
-                    encodeURIComponent(src.document_id) +
-                    "/view/" + pageHash;
-
-                chip.target = "_blank";
-                chip.rel = "noopener noreferrer";
-                chip.className = "source-chip";
-
-                const title = src.document_title || src.document || "PDF";
-
-                chip.textContent = "📄 " + title +
-                    (src.page ? " · p." + src.page : "");
-
-                sourcesBar.appendChild(chip);
+                if (
+                    window.innerWidth <= 900 &&
+                    sidebar.classList.contains("open") &&
+                    !sidebar.contains(event.target) &&
+                    !sidebarToggle.contains(event.target)
+                ) {
+                    sidebar.classList.remove("open");
+                }
 
             });
 
-            if (sourcesBar.childElementCount > 1) {
-                card.appendChild(sourcesBar);
-            }
         }
 
-        aiRow.appendChild(avatar);
-        aiRow.appendChild(card);
+        /* =========================
+           THREE-DOT MENUS
+        ========================== */
 
-        scrollToBottom();
-    }
+        function closeSessionMenus(exceptMenu) {
 
-    if (textarea && form) {
+            document.querySelectorAll(".session-more-menu.open").forEach(
+                function (menu) {
 
-        textarea.addEventListener("input", autoResize);
+                    if (menu !== exceptMenu) {
 
-        textarea.addEventListener("keydown", function (event) {
+                        menu.classList.remove("open");
 
-            if (event.key === "Enter" && !event.shiftKey) {
+                        const button = menu.parentElement &&
+                            menu.parentElement.querySelector(".session-more-btn");
 
-                event.preventDefault();
+                        if (button) {
+                            button.setAttribute("aria-expanded", "false");
+                        }
 
-                if (textarea.value.trim() && !(sendBtn && sendBtn.disabled)) {
-
-                    if (form.requestSubmit) {
-                        form.requestSubmit();
-                    } else {
-                        form.dispatchEvent(
-                            new Event("submit", { cancelable: true })
-                        );
                     }
 
                 }
-            }
+            );
 
-        });
+        }
 
-        form.addEventListener("submit", async function (event) {
+        /* =========================
+           RENAME CONVERSATION
+        ========================== */
 
-            event.preventDefault();
+        async function handleRenameSession(sessionId, currentTitle, titleEl) {
 
-            const question = textarea.value.trim();
+            const nextTitle = window.prompt(
+                "Rename conversation:",
+                currentTitle || ""
+            );
 
-            if (!question) return;
+            if (nextTitle === null) return;
 
-            if (sendBtn) sendBtn.disabled = true;
+            const trimmed = nextTitle.trim();
 
-            textarea.value = "";
-            autoResize();
-            textarea.focus();
+            if (!trimmed || trimmed === currentTitle) return;
 
-            const turnBlock = appendUserTurn(question);
-            const thinking = appendThinkingCard(turnBlock);
+            const renameUrl = buildUrlWithId(renameUrlTemplate, sessionId);
+
+            if (!renameUrl) return;
 
             try {
 
-                const body = new URLSearchParams();
-                body.append("question", question);
+                const response = await fetch(renameUrl, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCsrfToken(),
+                        "X-Requested-With": "XMLHttpRequest",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        title: trimmed
+                    })
+                });
 
-                const response = await fetch(
-                    form.getAttribute("action") || window.location.href,
-                    {
-                        method: "POST",
-                        credentials: "same-origin",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-                            "X-CSRFToken": getCsrfToken(),
-                            "X-Requested-With": "XMLHttpRequest",
-                            "Accept": "application/json, text/html;q=0.9"
-                        },
-                        body: body.toString()
-                    }
-                );
+                const data = await response.json();
 
-                thinking.stop();
+                if (!response.ok) {
+                    alert(data.error || "Could not rename conversation.");
+                    return;
+                }
 
-                const contentType = (
-                    response.headers.get("content-type") || ""
-                ).toLowerCase();
+                if (titleEl) {
+                    titleEl.textContent = data.title || trimmed;
+                }
 
-                if (contentType.includes("application/json")) {
-
-                    const data = await response.json();
-
-                    if (!response.ok) {
-
-                        renderAssistantAnswer(
-                            thinking.row,
-                            data.error || "Could not process your question.",
-                            []
-                        );
-
-                        return;
-                    }
-
-                    /* Update sidebar using backend session ID */
-                    updateConversationSidebar(
-                        data.session_id,
-                        question
+                const wrapper = historyList &&
+                    historyList.querySelector(
+                        '[data-session-id="' + sessionId + '"]'
                     );
 
-                    renderAssistantAnswer(
-                        thinking.row,
-                        data.answer || "No answer returned.",
-                        data.sources || []
-                    );
+                const renameBtn = wrapper &&
+                    wrapper.querySelector(".rename-chat-btn");
 
-                } else {
+                if (renameBtn) {
+                    renameBtn.dataset.sessionTitle = data.title || trimmed;
+                }
 
-                    window.location.reload();
-
+                if (
+                    activeSessionPill &&
+                    wrapper &&
+                    wrapper.querySelector(".history-item.active")
+                ) {
+                    activeSessionPill.textContent = data.title || trimmed;
+                    activeSessionPill.style.display = "";
                 }
 
             } catch (err) {
 
-                thinking.stop();
+                console.error("Rename session failed:", err);
+                alert("Could not rename conversation.");
 
-                renderAssistantAnswer(
-                    thinking.row,
-                    "Network error while querying Universal AI. Please try again.",
-                    []
-                );
+            }
 
-            } finally {
+        }
 
-                if (sendBtn) sendBtn.disabled = false;
+        /* =========================
+           WIRE SESSION ACTIONS
+        ========================== */
 
-                textarea.focus();
+        function wireSessionActions(wrapper) {
 
+            if (!wrapper) return;
+
+            const button = wrapper.querySelector(".session-more-btn");
+
+            if (
+                button &&
+                button.dataset.menuInitialized !== "true"
+            ) {
+
+                button.dataset.menuInitialized = "true";
+
+                button.addEventListener("click", function (event) {
+
+                    event.stopPropagation();
+
+                    const menu = button.parentElement &&
+                        button.parentElement.querySelector(".session-more-menu");
+
+                    if (!menu) return;
+
+                    const willOpen = !menu.classList.contains("open");
+
+                    closeSessionMenus(menu);
+
+                    menu.classList.toggle("open", willOpen);
+
+                    button.setAttribute(
+                        "aria-expanded",
+                        String(willOpen)
+                    );
+
+                });
+
+            }
+
+            const renameBtn = wrapper.querySelector(".rename-chat-btn");
+
+            if (
+                renameBtn &&
+                renameBtn.dataset.renameInitialized !== "true"
+            ) {
+
+                renameBtn.dataset.renameInitialized = "true";
+
+                renameBtn.addEventListener("click", function (event) {
+
+                    event.stopPropagation();
+
+                    closeSessionMenus(null);
+
+                    const sessionId =
+                        renameBtn.dataset.sessionId ||
+                        wrapper.dataset.sessionId;
+
+                    const titleEl = wrapper.querySelector(
+                        ".history-item-title"
+                    );
+
+                    const currentTitle =
+                        renameBtn.dataset.sessionTitle ||
+                        (titleEl ? titleEl.textContent.trim() : "");
+
+                    handleRenameSession(
+                        sessionId,
+                        currentTitle,
+                        titleEl
+                    );
+
+                });
+
+            }
+
+        }
+
+        document.querySelectorAll(".history-item-wrapper").forEach(
+            wireSessionActions
+        );
+
+        document.addEventListener("click", function () {
+            closeSessionMenus(null);
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeSessionMenus(null);
             }
 
         });
 
-        /* Suggestion buttons */
-        document.querySelectorAll(".suggestion-chip").forEach(function (chip) {
+        /* =========================
+           COPY ANSWER
+        ========================== */
 
-            chip.addEventListener("click", function () {
+        if (chatContainer) {
 
-                const prompt = chip.getAttribute("data-prompt") || "";
+            chatContainer.addEventListener("click", function (event) {
 
-                textarea.value = prompt;
+                const copyBtn = event.target.closest(".copy-answer-btn");
+
+                if (!copyBtn) return;
+
+                const card = copyBtn.closest(".assistant-card");
+
+                const answerEl = card &&
+                    card.querySelector(".assistant-answer");
+
+                if (!answerEl || !navigator.clipboard) return;
+
+                navigator.clipboard.writeText(
+                    answerEl.textContent || ""
+                ).then(function () {
+
+                    const previousText = copyBtn.textContent;
+
+                    copyBtn.textContent = "Copied";
+
+                    setTimeout(function () {
+                        copyBtn.textContent = previousText;
+                    }, 1400);
+
+                }).catch(function () {});
+
+            });
+
+        }
+
+        /* =========================
+           CREATE SIDEBAR ITEM
+        ========================== */
+
+        function createConversationItem(sessionData) {
+
+            const sessionId = String(sessionData.id);
+
+            const sessionTitle =
+                sessionData.title || "Untitled Conversation";
+
+            const messageCount =
+                typeof sessionData.message_count === "number"
+                    ? sessionData.message_count
+                    : 1;
+
+            const updatedAtText =
+                sessionData.updated_at || "Just now";
+
+            const isActive = sessionData.active !== undefined
+                ? Boolean(sessionData.active)
+                : (
+                    activeSessionId &&
+                    String(activeSessionId) === sessionId
+                );
+
+            const sessionHref =
+                universalAiUrl +
+                (universalAiUrl.includes("?") ? "&" : "?") +
+                "session_id=" +
+                encodeURIComponent(sessionId);
+
+            const wrapper = document.createElement("div");
+
+            wrapper.className = "history-item-wrapper";
+            wrapper.dataset.sessionId = sessionId;
+
+            const link = document.createElement("a");
+
+            link.className =
+                "history-item" + (isActive ? " active" : "");
+
+            link.href = sessionHref;
+
+            const title = document.createElement("div");
+
+            title.className = "history-item-title";
+            title.textContent = sessionTitle.slice(0, 200);
+
+            const meta = document.createElement("div");
+
+            meta.className = "history-item-meta";
+
+            const count = document.createElement("span");
+            count.textContent = messageCount + " messages";
+
+            const date = document.createElement("span");
+            date.textContent = updatedAtText;
+
+            meta.appendChild(count);
+            meta.appendChild(date);
+
+            link.appendChild(title);
+            link.appendChild(meta);
+
+            const moreWrapper = document.createElement("div");
+
+            moreWrapper.className = "session-more-wrapper";
+
+            const moreButton = document.createElement("button");
+
+            moreButton.type = "button";
+            moreButton.className = "session-more-btn";
+            moreButton.setAttribute(
+                "aria-label",
+                "Conversation options"
+            );
+            moreButton.setAttribute("aria-expanded", "false");
+            moreButton.textContent = "⋮";
+
+            const menu = document.createElement("div");
+
+            menu.className = "session-more-menu";
+            menu.setAttribute("role", "menu");
+
+            const openLink = document.createElement("a");
+
+            openLink.href = sessionHref;
+            openLink.className = "session-more-item";
+            openLink.setAttribute("role", "menuitem");
+            openLink.textContent = "Open Conversation";
+
+            const renameButton = document.createElement("button");
+
+            renameButton.type = "button";
+            renameButton.className =
+                "session-more-item rename-chat-btn";
+
+            renameButton.dataset.sessionId = sessionId;
+            renameButton.dataset.sessionTitle =
+                sessionTitle.slice(0, 200);
+
+            renameButton.setAttribute("role", "menuitem");
+            renameButton.textContent = "Rename Chat";
+
+            const deleteForm = document.createElement("form");
+
+            deleteForm.method = "POST";
+            deleteForm.action = buildUrlWithId(
+                deleteUrlTemplate,
+                sessionId
+            );
+            deleteForm.className = "session-more-form";
+
+            const csrfToken = document.createElement("input");
+
+            csrfToken.type = "hidden";
+            csrfToken.name = "csrfmiddlewaretoken";
+            csrfToken.value = getCsrfToken();
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "submit";
+            deleteButton.className =
+                "session-more-item delete-item";
+
+            deleteButton.setAttribute("role", "menuitem");
+            deleteButton.textContent = "Delete Chat";
+
+            deleteForm.addEventListener("submit", function (event) {
+
+                if (
+                    !confirm(
+                        "Are you sure you want to delete this conversation and all its messages?"
+                    )
+                ) {
+                    event.preventDefault();
+                }
+
+            });
+
+            deleteForm.appendChild(csrfToken);
+            deleteForm.appendChild(deleteButton);
+
+            menu.appendChild(openLink);
+            menu.appendChild(renameButton);
+            menu.appendChild(deleteForm);
+
+            moreWrapper.appendChild(moreButton);
+            moreWrapper.appendChild(menu);
+
+            wrapper.appendChild(link);
+            wrapper.appendChild(moreWrapper);
+
+            wireSessionActions(wrapper);
+
+            return wrapper;
+
+        }
+
+        /* =========================
+           LIVE SEARCH STATUS
+        ========================== */
+
+        function updateSearchStatusUI(query, count, isLoading) {
+
+            if (
+                !chatSearchStatus ||
+                !chatSearchStatusText ||
+                !chatSearchCount
+            ) {
+                return;
+            }
+
+            if (!query && !isLoading) {
+
+                chatSearchStatus.classList.remove("visible");
+                chatSearchStatusText.textContent = "";
+                chatSearchCount.textContent = "";
+
+                return;
+
+            }
+
+            chatSearchStatus.classList.add("visible");
+
+            if (isLoading) {
+
+                chatSearchStatusText.textContent =
+                    "Searching conversations...";
+
+                chatSearchCount.textContent = "";
+
+                return;
+
+            }
+
+            chatSearchStatusText.textContent =
+                "Matches in title, question & answer";
+
+            chatSearchCount.textContent =
+                count + (count === 1 ? " chat" : " chats");
+
+        }
+
+        /* =========================
+           RENDER SEARCH RESULTS
+        ========================== */
+
+        function renderSearchResults(results, query) {
+
+            if (!historyList) return;
+
+            historyList.innerHTML = "";
+
+            if (!Array.isArray(results) || results.length === 0) {
+
+                const emptyDiv = document.createElement("div");
+
+                emptyDiv.className = "empty-history";
+                emptyDiv.id = "emptyHistoryNote";
+
+                emptyDiv.textContent = query
+                    ? 'No conversations matched "' + query +
+                      '" in title, question, or answer.'
+                    : "No conversations yet. Ask a question below to start your first session.";
+
+                historyList.appendChild(emptyDiv);
+
+                return;
+
+            }
+
+            results.forEach(function (item) {
+
+                const wrapper = createConversationItem({
+                    id: item.id,
+                    title: item.title,
+                    message_count: item.message_count,
+                    updated_at: item.updated_at,
+                    active: String(item.id) === String(activeSessionId)
+                });
+
+                historyList.appendChild(wrapper);
+
+            });
+
+        }
+
+        /* =========================
+           EXECUTE CHAT SEARCH
+        ========================== */
+
+        async function executeChatSearch(rawQuery) {
+
+            const query = (rawQuery || "").trim();
+
+            if (searchController) {
+                searchController.abort();
+            }
+
+            searchController = new AbortController();
+
+            updateSearchStatusUI(query, 0, Boolean(query));
+
+            try {
+
+                const url = new URL(
+                    searchChatUrl,
+                    window.location.origin
+                );
+
+                if (query) {
+                    url.searchParams.set("q", query);
+                }
+
+                const response = await fetch(url.toString(), {
+
+                    method: "GET",
+                    credentials: "same-origin",
+                    signal: searchController.signal,
+
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "Accept": "application/json"
+                    }
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Search request failed.");
+                }
+
+                const data = await response.json();
+
+                const results = Array.isArray(data.results)
+                    ? data.results
+                    : [];
+
+                const returnedQuery = data.query || query;
+
+                renderSearchResults(results, returnedQuery);
+
+                updateSearchStatusUI(
+                    returnedQuery,
+                    results.length,
+                    false
+                );
+
+            } catch (err) {
+
+                if (err && err.name === "AbortError") return;
+
+                console.error("Chat search failed:", err);
+
+                if (chatSearchStatusText) {
+                    chatSearchStatusText.textContent =
+                        "Could not search conversations.";
+                }
+
+            }
+
+        }
+
+        /* =========================
+           SEARCH INPUT EVENTS
+        ========================== */
+
+        if (chatSearchInput && chatSearchForm) {
+
+            const syncClearButton = function () {
+
+                if (!chatSearchClearBtn) return;
+
+                chatSearchClearBtn.classList.toggle(
+                    "visible",
+                    chatSearchInput.value.trim().length > 0
+                );
+
+            };
+
+            syncClearButton();
+
+            chatSearchInput.addEventListener("input", function () {
+
+                syncClearButton();
+
+                clearTimeout(searchDebounceTimer);
+
+                searchDebounceTimer = setTimeout(function () {
+
+                    executeChatSearch(chatSearchInput.value);
+
+                }, 250);
+
+            });
+
+            chatSearchInput.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Escape" &&
+                    chatSearchInput.value
+                ) {
+
+                    event.stopPropagation();
+
+                    chatSearchInput.value = "";
+
+                    syncClearButton();
+
+                    clearTimeout(searchDebounceTimer);
+
+                    executeChatSearch("");
+
+                }
+
+            });
+
+            chatSearchForm.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                clearTimeout(searchDebounceTimer);
+
+                executeChatSearch(chatSearchInput.value);
+
+            });
+
+            if (chatSearchClearBtn) {
+
+                chatSearchClearBtn.addEventListener("click", function () {
+
+                    chatSearchInput.value = "";
+
+                    syncClearButton();
+
+                    clearTimeout(searchDebounceTimer);
+
+                    executeChatSearch("");
+
+                    chatSearchInput.focus();
+
+                });
+
+            }
+
+        }
+
+        /* =========================
+           UPDATE SIDEBAR AFTER RESPONSE
+        ========================== */
+
+        function updateConversationSidebar(sessionId, question) {
+
+            if (!sessionId || !historyList) return;
+
+            activeSessionId = String(sessionId);
+
+            bodyEl.dataset.activeSessionId = activeSessionId;
+
+            /*
+             * A new response can change the session's title,
+             * message count and updated time.
+             *
+             * Clear any active search and reload the full history
+             * so the latest conversation appears in the correct order.
+             */
+
+            if (chatSearchInput) {
+
+                chatSearchInput.value = "";
+
+                if (chatSearchClearBtn) {
+                    chatSearchClearBtn.classList.remove("visible");
+                }
+
+            }
+
+            clearTimeout(searchDebounceTimer);
+
+            if (searchController) {
+                searchController.abort();
+            }
+
+            if (activeSessionPill && !activeSessionPill.textContent.trim()) {
+
+                activeSessionPill.textContent = question.slice(0, 80);
+                activeSessionPill.style.display = "";
+
+            }
+
+            executeChatSearch("");
+
+        }
+
+        /* =========================
+           COMPOSER GENERATING STATE
+        ========================== */
+
+        function setComposerGenerating(isGenerating) {
+
+            if (!sendBtn) return;
+
+            if (isGenerating) {
+
+                sendBtn.type = "button";
+                sendBtn.textContent = "Stop";
+                sendBtn.classList.add("stop-mode");
+                sendBtn.disabled = false;
+
+            } else {
+
+                sendBtn.type = "submit";
+                sendBtn.textContent = "Send ↑";
+                sendBtn.classList.remove("stop-mode");
+                sendBtn.disabled = false;
+
+            }
+
+        }
+
+        if (sendBtn) {
+
+            sendBtn.addEventListener("click", function () {
+
+                if (
+                    activeController &&
+                    sendBtn.classList.contains("stop-mode")
+                ) {
+                    activeController.abort();
+                }
+
+            });
+
+        }
+
+        /* =========================
+           COMPOSER HELPERS
+        ========================== */
+
+        function autoResize() {
+
+            if (!textarea) return;
+
+            textarea.style.height = "auto";
+
+            textarea.style.height =
+                Math.min(textarea.scrollHeight, 150) + "px";
+
+        }
+
+        function removeEmptyState() {
+
+            const emptyCard = document.getElementById("emptyStateCard");
+
+            if (emptyCard) {
+                emptyCard.remove();
+            }
+
+        }
+
+        function appendUserTurn(questionText) {
+
+            removeEmptyState();
+
+            const turnBlock = document.createElement("div");
+
+            turnBlock.className = "turn-block";
+
+            const userRow = document.createElement("div");
+
+            userRow.className = "msg-row user-row";
+
+            const bubble = document.createElement("div");
+
+            bubble.className = "user-bubble";
+            bubble.textContent = questionText;
+
+            const avatar = document.createElement("div");
+
+            avatar.className = "msg-avatar user-avatar";
+            avatar.textContent = "You";
+
+            userRow.appendChild(bubble);
+            userRow.appendChild(avatar);
+
+            turnBlock.appendChild(userRow);
+
+            chatContainer.appendChild(turnBlock);
+
+            scrollToBottom();
+
+            return turnBlock;
+
+        }
+
+        /* =========================
+           THINKING CARD
+        ========================== */
+
+        function appendThinkingCard(turnBlock) {
+
+            const aiRow = document.createElement("div");
+
+            aiRow.className = "msg-row";
+
+            const avatar = document.createElement("div");
+
+            avatar.className = "msg-avatar assistant-avatar";
+            avatar.textContent = "✦";
+
+            const card = document.createElement("div");
+
+            card.className = "assistant-card thinking-card";
+
+            const dots = document.createElement("div");
+
+            dots.className = "thinking-dots";
+            dots.innerHTML = "<span></span><span></span><span></span>";
+
+            const statusText = document.createElement("span");
+
+            statusText.textContent =
+                "Searching across your PDFs...";
+
+            const elapsedEl = document.createElement("span");
+
+            elapsedEl.className = "thinking-elapsed";
+            elapsedEl.textContent = "0s";
+
+            card.appendChild(dots);
+            card.appendChild(statusText);
+            card.appendChild(elapsedEl);
+
+            aiRow.appendChild(avatar);
+            aiRow.appendChild(card);
+
+            turnBlock.appendChild(aiRow);
+
+            scrollToBottom();
+
+            const startTime = Date.now();
+
+            const timerId = setInterval(function () {
+
+                const seconds = Math.floor(
+                    (Date.now() - startTime) / 1000
+                );
+
+                elapsedEl.textContent = seconds + "s";
+
+                if (seconds >= 4 && seconds < 12) {
+
+                    statusText.textContent =
+                        "Synthesizing grounded answer & citations...";
+
+                } else if (seconds >= 12) {
+
+                    statusText.textContent =
+                        "Still working on larger document context...";
+
+                }
+
+            }, 1000);
+
+            return {
+
+                row: aiRow,
+
+                stop: function () {
+                    clearInterval(timerId);
+                }
+
+            };
+
+        }
+
+        /* =========================
+           RENDER AI ANSWER
+        ========================== */
+
+        function renderAssistantAnswer(aiRow, answerText, sources) {
+
+            aiRow.innerHTML = "";
+
+            const avatar = document.createElement("div");
+
+            avatar.className = "msg-avatar assistant-avatar";
+            avatar.textContent = "✦";
+
+            const card = document.createElement("div");
+
+            card.className = "assistant-card highlighted";
+
+            const answerEl = document.createElement("div");
+
+            answerEl.className = "assistant-answer";
+
+            answerEl.textContent =
+                answerText || "No answer returned.";
+
+            card.appendChild(answerEl);
+
+            if (Array.isArray(sources) && sources.length > 0) {
+
+                const sourcesBar = document.createElement("div");
+
+                sourcesBar.className = "sources-bar";
+
+                const label = document.createElement("span");
+
+                label.className = "sources-label";
+                label.textContent = "Sources";
+
+                sourcesBar.appendChild(label);
+
+                sources.forEach(function (src) {
+
+                    if (!src || !src.document_id) return;
+
+                    const pageHash = src.page
+                        ? "#page=" + encodeURIComponent(src.page)
+                        : "";
+
+                    const chip = document.createElement("a");
+
+                    chip.href =
+                        "/documents/" +
+                        encodeURIComponent(src.document_id) +
+                        "/view/" +
+                        pageHash;
+
+                    chip.target = "_blank";
+                    chip.rel = "noopener noreferrer";
+                    chip.className = "source-chip";
+
+                    const title =
+                        src.document_title ||
+                        src.document ||
+                        "PDF";
+
+                    chip.textContent =
+                        "📄 " +
+                        title +
+                        (src.page ? " · p." + src.page : "");
+
+                    sourcesBar.appendChild(chip);
+
+                });
+
+                if (sourcesBar.childElementCount > 1) {
+                    card.appendChild(sourcesBar);
+                }
+
+            }
+
+            const footer = document.createElement("div");
+
+            footer.className = "assistant-footer";
+
+            const copyBtn = document.createElement("button");
+
+            copyBtn.type = "button";
+            copyBtn.className = "copy-answer-btn";
+            copyBtn.textContent = "Copy";
+
+            footer.appendChild(copyBtn);
+
+            card.appendChild(footer);
+
+            aiRow.appendChild(avatar);
+            aiRow.appendChild(card);
+
+            scrollToBottom();
+
+        }
+
+        /* =========================
+           SEND QUESTION
+        ========================== */
+
+        if (textarea && form) {
+
+            textarea.addEventListener("input", autoResize);
+
+            textarea.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Enter" &&
+                    !event.shiftKey
+                ) {
+
+                    event.preventDefault();
+
+                    if (
+                        textarea.value.trim() &&
+                        !activeController
+                    ) {
+
+                        if (form.requestSubmit) {
+                            form.requestSubmit();
+                        } else {
+                            form.dispatchEvent(
+                                new Event("submit", {
+                                    cancelable: true
+                                })
+                            );
+                        }
+
+                    }
+
+                }
+
+            });
+
+            form.addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                if (activeController) return;
+
+                const question = textarea.value.trim();
+
+                if (!question) return;
+
+                activeController = new AbortController();
+
+                setComposerGenerating(true);
+
+                textarea.value = "";
 
                 autoResize();
 
                 textarea.focus();
 
+                const turnBlock = appendUserTurn(question);
+
+                const thinking = appendThinkingCard(turnBlock);
+
+                try {
+
+                    const body = new URLSearchParams();
+
+                    body.append("question", question);
+
+                    const response = await fetch(
+                        form.getAttribute("action") || universalAiUrl,
+                        {
+
+                            method: "POST",
+
+                            credentials: "same-origin",
+
+                            signal: activeController.signal,
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/x-www-form-urlencoded;charset=UTF-8",
+
+                                "X-CSRFToken": getCsrfToken(),
+
+                                "X-Requested-With": "XMLHttpRequest",
+
+                                "Accept": "application/json, text/html;q=0.9"
+
+                            },
+
+                            body: body.toString()
+
+                        }
+                    );
+
+                    thinking.stop();
+
+                    const contentType = (
+                        response.headers.get("content-type") || ""
+                    ).toLowerCase();
+
+                    if (contentType.includes("application/json")) {
+
+                        const data = await response.json();
+
+                        if (!response.ok) {
+
+                            renderAssistantAnswer(
+                                thinking.row,
+                                data.error || "Could not process your question.",
+                                []
+                            );
+
+                            return;
+
+                        }
+
+                        updateConversationSidebar(
+                            data.session_id,
+                            question
+                        );
+
+                        renderAssistantAnswer(
+                            thinking.row,
+                            data.answer || "No answer returned.",
+                            data.sources || []
+                        );
+
+                    } else {
+
+                        window.location.reload();
+
+                    }
+
+                } catch (err) {
+
+                    thinking.stop();
+
+                    if (err && err.name === "AbortError") {
+
+                        renderAssistantAnswer(
+                            thinking.row,
+                            "Response generation stopped.",
+                            []
+                        );
+
+                    } else {
+
+                        console.error("Universal AI request failed:", err);
+
+                        renderAssistantAnswer(
+                            thinking.row,
+                            "Network error while querying Universal AI. Please try again.",
+                            []
+                        );
+
+                    }
+
+                } finally {
+
+                    activeController = null;
+
+                    setComposerGenerating(false);
+
+                    textarea.focus();
+
+                }
+
             });
 
-        });
+            /* Prompt suggestion buttons */
 
-    }
+            document.querySelectorAll(".suggestion-chip").forEach(
+                function (chip) {
 
-})();
-</script>
+                    chip.addEventListener("click", function () {
+
+                        const prompt =
+                            chip.getAttribute("data-prompt") || "";
+
+                        textarea.value = prompt;
+
+                        autoResize();
+
+                        textarea.focus();
+
+                    });
+
+                }
+            );
+
+        }
+
+    })();
+    </script>
 
 </body>
 </html>
