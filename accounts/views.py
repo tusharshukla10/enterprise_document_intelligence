@@ -75,31 +75,35 @@ def register(request):
     )
 
 
-def user_login(request):
+def register(request):
 
     if request.method == 'POST':
 
-        username = request.POST['username']
-        password = request.POST['password']
+        form = RegisterForm(request.POST)
 
-        user = authenticate(
-            request,
-            username=username,
-            password=password
-        )
+        if form.is_valid():
 
-        if user is not None:
-            auth_login(request, user)
-            return redirect('home')
+            # Create and activate the user immediately
+            user = form.save(commit=False)
+            user.is_active = True
+            user.save()
 
-        else:
-            return render(
+            messages.success(
                 request,
-                'accounts/login.html',
-                {'error': 'Invalid username or password'}
+                'Registration successful! You can now log in.'
             )
 
-    return render(request, 'accounts/login.html')
+            return redirect('login')
+
+    else:
+        form = RegisterForm()
+
+    return render(
+        request,
+        'accounts/register.html',
+        {'form': form}
+    )
+
 
 
 def activate(request, uidb64, token):
