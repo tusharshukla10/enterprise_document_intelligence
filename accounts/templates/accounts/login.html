@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -150,7 +150,7 @@
         }
 
         .form-header {
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .form-header h1 {
@@ -163,6 +163,63 @@
         .form-header p {
             font-size: 13.5px;
             color: #64748b;
+        }
+
+        /* Django Flash Messages */
+        .messages-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .alert-message {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            border: 1px solid #bbf7d0;
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .alert-message.error,
+        .alert-message.danger {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #b91c1c;
+        }
+
+        .alert-message.warning {
+            background: #fffbeb;
+            border-color: #fde68a;
+            color: #b45309;
+        }
+
+        .alert-message.info {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1d4ed8;
+        }
+
+        .alert-close {
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0.7;
+            padding: 0 2px;
+            flex-shrink: 0;
+        }
+
+        .alert-close:hover {
+            opacity: 1;
         }
 
         .error-box {
@@ -346,6 +403,23 @@
                 <h1>Welcome back</h1>
                 <p>Sign in to access your private PDF library.</p>
             </div>
+
+            {% if messages %}
+            <div class="messages-stack" role="status" aria-live="polite">
+                {% for message in messages %}
+                <div class="alert-message {% if message.tags %}{{ message.tags }}{% endif %}">
+                    <span>{{ message }}</span>
+                    <button
+                        type="button"
+                        class="alert-close"
+                        aria-label="Dismiss message"
+                        onclick="this.parentElement.remove()">
+                        &times;
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
 
             {% if form.non_field_errors %}
             <div class="error-box">

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email | EDIS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            text-align: center;
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        h2 { color: #172033; }
+
+        p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Check Your Email</h2>
+
+        <p>
+            Your EDIS account has been created successfully.
+            We have sent an account activation link to:
+        </p>
+
+        <strong>{{ email }}</strong>
+
+        <p>
+            Please open your email and click the verification
+            link to activate your account.
+        </p>
+
+        <a href="{% url 'login' %}">Back to Login</a>
+    </div>
+
+</body>
+</html>
