@@ -11,6 +11,7 @@ from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
 from django.db.models.functions import Lower
 from django.contrib.postgres.search import SearchVector, SearchQuery, SearchRank
+from django.db import transaction
 from django.db.models import Case, When, Value, IntegerField, Q, Count
 from django.utils import timezone
 from django.utils.dateparse import parse_date
@@ -25,6 +26,7 @@ from .models import (Document,
                     UniversalChatHistory,
                     UniversalChatSession)
 from .forms import DocumentForm
+from .tasks import process_document
 
 @login_required
 def home(request):
@@ -53,8 +55,8 @@ def home(request):
 
 @login_required
 def upload_document(request):
-    
-    """Handle the upload of a new document by the current user. Extract text from the PDF and generate chunks for search."""
+
+    """Handle document uploads and schedule background processing."""
 
     if request.method == 'POST':
         form = DocumentForm(request.POST, request.FILES)
@@ -64,11 +66,9 @@ def upload_document(request):
             document.uploaded_by = request.user
             document.save()
 
-            # Extract text from every PDF page
-            extract_and_save_pages(document)
-
-            # Generate chunks from extracted page text
-            create_document_chunks(document)
+            transaction.on_commit(
+                lambda: process_document.delay(document.id)
+            )
 
             return redirect('document_list')
 
@@ -181,15 +181,16 @@ def document_list(request):
 
     query = request.GET.get('q', '').strip()
 
-    documents_qs = Document.objects.filter(  # pylint: disable=E1101
-        uploaded_by=request.user
+    documents_qs = Document.objects.filter(
+        uploaded_by=request.user,
+        is_current=True
     )
     if query:
             documents_qs = documents_qs.filter(
                 Q(title__icontains=query) |
                 Q(description__icontains=query)
             )
-    
+
 
     sort_by = request.GET.get('sort', 'oldest').strip()
     if sort_by not in ['oldest', 'newest', 'Title(A-Z)', 'Title(Z-A)']:
@@ -203,7 +204,7 @@ def document_list(request):
         documents_qs = documents_qs.order_by(Lower('title'), 'pk')
     elif sort_by == 'Title(Z-A)':
         documents_qs = documents_qs.order_by(Lower('title').desc(), 'pk')
-    
+
     total_count = documents_qs.count()
     selection_mode = request.GET.get('mode') == 'select'
     if selection_mode:
@@ -389,7 +390,7 @@ def pdf_content_search(request): # pylint: disable=too-many-locals, too-many-bra
         uploaded_by=request.user
     ).order_by('-uploaded_at')
 
-    page_results = DocumentPage.objects.none() # pylint: disable=E1101 
+    page_results = DocumentPage.objects.none() # pylint: disable=E1101
     page_obj = None
 
     if query:
@@ -1099,7 +1100,7 @@ def edit_universal_chat(request, session_id):
 
 @login_required
 def search_universal_ai_chat(request):
-    
+
     search_query = request.GET.get("q", "").strip()
 
     sessions = (
@@ -1140,4 +1141,31 @@ def search_universal_ai_chat(request):
             "chat_sessions": sessions,
             "search_query": search_query,
         },
+    )
+
+@login_required
+def document_version_history(request, document_id):
+    """Display all versions belonging to a document."""
+
+    selected_document = get_object_or_404(
+        Document,
+        id=document_id,
+        uploaded_by=request.user
+    )
+
+    versions = Document.objects.filter(
+        document_group=selected_document.document_group,
+        uploaded_by=request.user
+    ).order_by('-version_number')
+
+    context = {
+        'document': selected_document,
+        'versions': versions,
+        'total_versions': versions.count(),
+    }
+
+    return render(
+        request,
+        'documents/document_versions.html',
+        context
     )

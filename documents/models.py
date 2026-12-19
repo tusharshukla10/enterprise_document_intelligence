@@ -2,12 +2,43 @@ from django.db import models
 from django.conf import settings
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector
+import uuid
 
 class Document(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     file = models.FileField(upload_to='documents/')
     uploaded_at = models.DateField(auto_now_add=True)
+
+    PROCESSING_STATUS = [
+        ('PENDING', 'Pending'),
+        ('PROCESSING', 'Processing'),
+        ('COMPLETED', 'Completed'),
+        ('FAILED', 'Failed'),
+    ]
+
+    processing_status = models.CharField(
+        max_length=20,
+        choices=PROCESSING_STATUS,
+        default='PENDING'
+    )
+    root_document = models.ForeignKey(
+        'self',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='versions'
+    )
+
+    version_number = models.PositiveIntegerField(default=1)
+
+    is_current = models.BooleanField(default=True)
+
+    document_group = models.UUIDField(
+        default=uuid.uuid4,
+        editable=False,
+        db_index=True
+    )
 
     uploaded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,

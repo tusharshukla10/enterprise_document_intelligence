@@ -117,22 +117,14 @@ def create_document_chunks(document):
 
     for chunk in new_chunks.iterator(chunk_size=20):
 
-        try:
-            embedding = generate_text_embedding(
-                chunk.content,
-                task_type="RETRIEVAL_DOCUMENT"
-            )
+        embedding = generate_text_embedding(
+            chunk.content,
+            task_type="RETRIEVAL_DOCUMENT"
+        )
 
-            chunk.embedding = embedding
+        chunk.embedding = embedding
 
-            chunk.save(update_fields=["embedding"])
-
-        except Exception:
-            logger.exception(
-                "Embedding generation failed for Chunk ID %s",
-                chunk.id
-            )
-
+        chunk.save(update_fields=["embedding"])
     return len(chunks_to_create)
 
 

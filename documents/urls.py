@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from . import views
 
 urlpatterns = [
@@ -17,5 +17,7 @@ urlpatterns = [
     path('universal-ai/delete/<int:session_id>/', views.delete_universal_chat, name='delete_universal_chat'),
     path('universal-ai/edit/<int:session_id>/', views.edit_universal_chat, name='edit_universal_chat'),
     path('universal-ai/search/', views.search_universal_ai_chat, name='search_universal_ai_chat'),
+    path('documents/<int:document_id>/versions/', views.document_version_history, name='document_version_history'),
+    path("api/", include('documents.api.urls'))
 
 ]
