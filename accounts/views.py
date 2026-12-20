@@ -75,36 +75,6 @@ def register(request):
     )
 
 
-def register(request):
-
-    if request.method == 'POST':
-
-        form = RegisterForm(request.POST)
-
-        if form.is_valid():
-
-            # Create and activate the user immediately
-            user = form.save(commit=False)
-            user.is_active = True
-            user.save()
-
-            messages.success(
-                request,
-                'Registration successful! You can now log in.'
-            )
-
-            return redirect('login')
-
-    else:
-        form = RegisterForm()
-
-    return render(
-        request,
-        'accounts/register.html',
-        {'form': form}
-    )
-
-
 
 def activate(request, uidb64, token):
 
