@@ -10,6 +10,7 @@ from .forms import RegisterForm
 from .tokens import account_activation_token
 
 
+
 def register(request):
 
     if request.method == 'POST':
@@ -18,52 +19,16 @@ def register(request):
 
         if form.is_valid():
 
-            # Create user without saving immediately
             user = form.save(commit=False)
-
-            # Keep account inactive until email verification
-            user.is_active = False
+            user.is_active = True
             user.save()
 
-            # Generate secure verification details
-            uid = urlsafe_base64_encode(force_bytes(user.pk))
-            token = account_activation_token.make_token(user)
-
-            # Build verification URL
-            activation_url = request.build_absolute_uri(
-                reverse(
-                    'activate',
-                    kwargs={
-                        'uidb64': uid,
-                        'token': token
-                    }
-                )
-            )
-
-            # Send verification email
-            subject = 'Activate Your EDIS Account'
-
-            message = (
-                f'Hello {user.username},\n\n'
-                f'Thank you for registering with EDIS.\n'
-                f'Click the link below to activate your account:\n\n'
-                f'{activation_url}\n\n'
-                f'If you did not create this account, ignore this email.'
-            )
-
-            send_mail(
-                subject,
-                message,
-                None,
-                [user.email],
-                fail_silently=False
-            )
-
-            return render(
+            messages.success(
                 request,
-                'accounts/verification_sent.html',
-                {'email': user.email}
+                'Registration successful! You can now log in.'
             )
+
+            return redirect('login')
 
     else:
         form = RegisterForm()

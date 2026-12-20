@@ -20,9 +20,9 @@ urlpatterns = [
         auth_views.LogoutView.as_view(),
         name='logout'
     ),
-    path(
-        'activate/<uidb64>/<token>/',
-        views.activate,
-        name='activate'
-    ),
+    # path(
+    #     'activate/<uidb64>/<token>/',
+    #     views.activate,
+    #     name='activate'
+    # ),
 ]
